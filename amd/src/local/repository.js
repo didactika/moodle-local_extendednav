@@ -35,12 +35,20 @@ import Ajax from 'core/ajax';
 const call = (name, args = {}) => Ajax.call([{methodname: `local_extendednav_${name}`, args}])[0];
 
 /**
+ * The arguments of a list with its search as the web services take it: plain text, where a < would start a tag.
+ *
+ * @param {Object} args The arguments.
+ * @returns {Object}
+ */
+const searching = (args) => ({...args, search: (args.search ?? '').replaceAll('<', '')});
+
+/**
  * The nodes of a navigation.
  *
  * @param {Object} args The scope, the search, the filters, the page and the rows per page.
  * @returns {Promise<Object>}
  */
-export const getNodes = (args) => call('get_nodes', args);
+export const getNodes = (args) => call('get_nodes', searching(args));
 
 /**
  * One page of the activity log of a navigation.
@@ -48,7 +56,7 @@ export const getNodes = (args) => call('get_nodes', args);
  * @param {Object} args The navigation, the search, the filters, the order, the page and the rows per page.
  * @returns {Promise<Object>}
  */
-export const getActivity = (args) => call('get_activity', args);
+export const getActivity = (args) => call('get_activity', searching(args));
 
 /**
  * One page of the categories, courses and activities that change a navigation.
@@ -56,7 +64,7 @@ export const getActivity = (args) => call('get_activity', args);
  * @param {Object} args The search, the kinds, the page and the rows per page.
  * @returns {Promise<Object>}
  */
-export const getExceptions = (args) => call('get_exceptions', args);
+export const getExceptions = (args) => call('get_exceptions', searching(args));
 
 /**
  * One page of the kinds of activity.
@@ -64,7 +72,7 @@ export const getExceptions = (args) => call('get_exceptions', args);
  * @param {Object} args What each kind opens, the search, the page and the rows per page.
  * @returns {Promise<Object>}
  */
-export const getKinds = (args) => call('get_kinds', args);
+export const getKinds = (args) => call('get_kinds', searching(args));
 
 /**
  * Shows or hides nodes.

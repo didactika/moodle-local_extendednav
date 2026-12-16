@@ -44,7 +44,7 @@ final class get_kinds extends node_service {
                 VALUE_DEFAULT,
                 'manage'
             ),
-            'search' => new external_value(PARAM_RAW, 'Words of the name of a kind.', VALUE_DEFAULT, ''),
+            'search' => new external_value(PARAM_TEXT, 'Words of the name of a kind.', VALUE_DEFAULT, ''),
             'page' => new external_value(PARAM_INT, 'Page, from 0.', VALUE_DEFAULT, 0),
             'perpage' => new external_value(PARAM_INT, 'Rows per page, from 1 to 100, or 0 for all.', VALUE_DEFAULT, 12),
         ]);

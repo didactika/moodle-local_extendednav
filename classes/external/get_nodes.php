@@ -40,7 +40,7 @@ final class get_nodes extends node_service {
         return new external_function_parameters([
             'menu' => new external_value(PARAM_ALPHANUMEXT, 'Navigation key.'),
             'contextid' => new external_value(PARAM_INT, 'Context of the scope, 0 for the whole site.', VALUE_DEFAULT, 0),
-            'search' => new external_value(PARAM_RAW, 'Text to find in the key, the title and the link.', VALUE_DEFAULT, ''),
+            'search' => new external_value(PARAM_TEXT, 'Text to find in the key, the title and the link.', VALUE_DEFAULT, ''),
             'visibility' => new external_value(PARAM_TEXT, '0, 1 and 2, separated by commas, or empty.', VALUE_DEFAULT, ''),
             'parent' => new external_value(PARAM_ALPHANUMEXT, 'Key of a parent node, or empty.', VALUE_DEFAULT, ''),
             'page' => new external_value(PARAM_INT, 'Zero-based page.', VALUE_DEFAULT, 0),
