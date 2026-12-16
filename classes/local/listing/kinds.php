@@ -122,10 +122,11 @@ final class kinds {
         [$insql, $params] = $DB->get_in_or_equal($keys, SQL_PARAMS_NAMED);
         // The exceptions: how many contexts change each navigation, and when they last did.
         $exceptions = $DB->get_records_sql(
-            "SELECT menu, COUNT(DISTINCT contextid) AS contexts, MAX(timemodified) AS lastchange
-               FROM {local_extendednav}
-              WHERE menu $insql AND contextid > 0
-           GROUP BY menu",
+            "SELECT n.menu, COUNT(DISTINCT n.contextid) AS contexts, MAX(n.timemodified) AS lastchange
+               FROM {local_extendednav} n
+               JOIN {context} ctx ON ctx.id = n.contextid
+              WHERE n.menu $insql
+           GROUP BY n.menu",
             $params
         );
         // The rows of the site, few for each kind: what they change is read from them.

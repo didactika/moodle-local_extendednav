@@ -72,6 +72,7 @@ A veces una categoría, un curso o una actividad necesitan otro orden, otros nom
 | RN-014 | Eliminar un nodo del sitio elimina sus excepciones. |
 | RN-036 | En una categoría, un curso o una actividad cada tipo de cambio tiene su propia capacidad; un usuario tiene solo las de organizar su propia página. |
 | RN-039 | Un nodo de un ámbito igual al que hereda no es una excepción y no conserva fila. |
+| RN-040 | Eliminar una categoría, un curso o una actividad elimina sus excepciones y las de todo lo que contiene; reiniciar un curso las conserva. |
 
 ## Especificación
 

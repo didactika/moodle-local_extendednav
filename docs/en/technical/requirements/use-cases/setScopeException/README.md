@@ -72,6 +72,7 @@ A category, a course or an activity sometimes needs another order, other names o
 | RN-014 | Deleting a node of the site deletes its exceptions. |
 | RN-036 | In a category, a course or an activity each kind of change has its own capability; a user holds only the ones to arrange their own page. |
 | RN-039 | A node of a scope equal to the one it inherits is not an exception and keeps no row. |
+| RN-040 | Deleting a category, a course or an activity deletes its exceptions and the ones of everything inside it; resetting a course keeps them. |
 
 ## Specification
 

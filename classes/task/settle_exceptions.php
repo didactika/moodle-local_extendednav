@@ -17,6 +17,7 @@
 namespace local_extendednav\task;
 
 use local_extendednav\local\node\inheritance;
+use local_extendednav\local\node\manager;
 
 /**
  * Finds out what the exceptions made by the versions up to 2.1.0 really change, once, after the upgrade.
@@ -24,7 +25,7 @@ use local_extendednav\local\node\inheritance;
  * Those versions copied every node of a navigation into the context that moved one, and kept the copy of a node hidden and shown
  * again. The copies still equal to the node around them are deleted, or left with nothing but their place. The contexts are read
  * from the outermost in, some hundreds at a time, and each group is saved on its own: a run that stops halfway is repeated
- * without harm. Until a context is reached, its pages are as they were.
+ * without harm. Until a context is reached, its pages are as they were. The rows of the contexts deleted since are deleted first.
  *
  * @package    local_extendednav
  * @copyright  2026 Didactika.org
@@ -60,6 +61,7 @@ class settle_exceptions extends \core\task\adhoc_task {
     public function execute(): void {
         global $DB;
 
+        $orphans = manager::delete_orphans();
         $scopes = $DB->get_records_sql(
             'SELECT MIN(n.id) AS id, n.menu, n.contextid, ctx.depth
                FROM {local_extendednav} n
@@ -76,6 +78,7 @@ class settle_exceptions extends \core\task\adhoc_task {
                 $batch
             ));
         }
-        mtrace('Exceptions of the navigation: ' . $changed . ' rows settled in ' . count($scopes) . ' contexts.');
+        mtrace('Exceptions of the navigation: ' . $changed . ' rows settled in ' . count($scopes) . ' contexts, '
+            . $orphans . ' rows of deleted contexts removed.');
     }
 }

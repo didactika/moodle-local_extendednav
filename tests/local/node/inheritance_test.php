@@ -330,6 +330,24 @@ final class inheritance_test extends \advanced_testcase {
     }
 
     /**
+     * The task also deletes what is left of the contexts deleted before the plugin did it.
+     */
+    public function test_the_contexts_deleted_before(): void {
+        global $DB;
+
+        [$contextid] = $this->prepare();
+        $this->copy_as_before($contextid, ['one' => ['title' => 'Other title']], false);
+        $DB->insert_record('local_extendednav', ['menu' => 'course', 'nodekey' => 'one', 'contextid' => $contextid + 100000]);
+
+        settle_exceptions::start();
+        $this->expectOutputRegex('/1 rows of deleted contexts removed/');
+        $this->runAdhocTasks(settle_exceptions::class);
+
+        $rows = $DB->get_fieldset_select('local_extendednav', 'contextid', 'contextid <> 0');
+        $this->assertSame([$contextid], array_map('intval', $rows));
+    }
+
+    /**
      * A context the task has not reached yet is settled by the first change made in it.
      */
     public function test_a_change_settles_its_context(): void {

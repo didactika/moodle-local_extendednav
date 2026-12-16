@@ -88,6 +88,7 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-037 | The changes from before the plugin kept its own log are copied once from the log of Moodle, which is only read. | ActivityRecord | `copy_activity_log::copy` |
 | RN-038 | Deleting the data of a user keeps their entries of the activity log, without the user and their address. | ActivityRecord | `provider::delete_data_for_user` |
 | RN-039 | A node of a scope equal to the one it inherits is not an exception and keeps no row. | Node, Scope | `inheritance::drop_content`, `inheritance::settle` |
+| RN-040 | Deleting a category, a course or an activity deletes its exceptions and the ones of everything inside it; resetting a course keeps them. | Node, Scope | `observer::context_deleted`, `manager::delete_orphans` |
 
 ## Lifecycles
 

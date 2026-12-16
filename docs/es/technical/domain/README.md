@@ -88,6 +88,7 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 | RN-037 | Los cambios de antes de que el plugin guardara su propio registro se copian una sola vez desde el registro de Moodle, que solo se lee. | ActivityRecord | `copy_activity_log::copy` |
 | RN-038 | Eliminar los datos de un usuario conserva sus entradas del registro de actividad, sin el usuario ni su dirección. | ActivityRecord | `provider::delete_data_for_user` |
 | RN-039 | Un nodo de un ámbito igual al que hereda no es una excepción y no conserva fila. | Node, Scope | `inheritance::drop_content`, `inheritance::settle` |
+| RN-040 | Eliminar una categoría, un curso o una actividad elimina sus excepciones y las de todo lo que contiene; reiniciar un curso las conserva. | Node, Scope | `observer::context_deleted`, `manager::delete_orphans` |
 
 ## Ciclos de vida
 
