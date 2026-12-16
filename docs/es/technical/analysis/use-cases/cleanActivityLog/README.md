@@ -21,7 +21,7 @@ Requisitos: [README](../../../requirements/use-cases/cleanActivityLog/README.md)
 | --- | --- | --- |
 | LogSettings | boundary | La página de los ajustes del registro de actividad. |
 | CleanTask | control | Se activa y desactiva con los ajustes y elimina las entradas antiguas. |
-| StandardLog | entity | El registro de Moodle, donde están las entradas. |
+| ActivityLog | entity | El registro del plugin, donde están las entradas. |
 
 ## Colaboración
 
@@ -29,4 +29,4 @@ Requisitos: [README](../../../requirements/use-cases/cleanActivityLog/README.md)
 
 ## Notas
 
-El avance se guarda en el ajuste `logretention_done`; cambiar el tiempo conservado no hace que la tarea lea el registro de nuevo desde el principio.
+Los eventos que el registro de Moodle conserva de los mismos cambios siguen la retención de ese registro.

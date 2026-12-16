@@ -41,7 +41,7 @@ The vertical position of an entity expresses its importance to the project objec
 | Submenu | 3 | The nodes shown under a parent node, one level deep. | `parentkey` | |
 | Folder | 3 | A node with no URL that groups others: a submenu, a section of the preferences, a category or a tab of the site administration. | `url` empty, `parentkey` of its children | |
 | Scope | 3 | The place a change applies to: the whole site, a category, a course, an activity or a user. The nearest one to a page wins. | `contextid` | It is Moodle's context. |
-| ActivityRecord | 4 | An event of the log of Moodle written when a node is created, changed or deleted. | event, user, time | It is Moodle's log. |
+| ActivityRecord | 4 | An entry of the activity log, written when a node is created, changed or deleted. | `menu`, `nodekey`, `action`, `userid`, `changes`, `timecreated` | The rest are in the [data model](../design/data-model/data-model.svg). |
 | ImportFile | 4 | A YAML file that carries nodes between sites. | the list `nodes` | It is not stored. |
 
 ## Business rules
@@ -74,9 +74,9 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-024 | The way to arrange the page is never hidden. | Node | `access::is_protected` |
 | RN-025 | A section with no option to show is not shown; the options outside every section are a section of their own, Miscellaneous, ordered like any other. | Node, Folder | `preferences_injector::apply` |
 | RN-026 | On their own page a user shows, hides, orders, renames and moves options; they never change where an option leads. | Node, Scope | `context_scope::PERSONAL` |
-| RN-027 | Only the entries of the plugin older than the time kept are deleted, never the entries of another component. | ActivityRecord | `clean_activity_log::clean` |
+| RN-027 | Only the entries of the activity log of the plugin older than the time kept are deleted, never an entry of the log of Moodle. | ActivityRecord | `clean_activity_log::clean` |
 | RN-028 | The clean-up task is on only while the clean-up is on and has a time; saving either setting turns it on or off. | ActivityRecord | `clean_activity_log::sync` |
-| RN-029 | The log is read by time, a day at a time and in batches, through the index on the time. | ActivityRecord | `clean_activity_log::clean` |
+| RN-029 | The activity log is read from the table of the plugin, through its index on the navigation and the time, never from the log of Moodle. | ActivityRecord | `activity::get` |
 | RN-030 | While Moodle's restricted access is turned off, the access restrictions of a node let everyone through, as those of an activity do: a node restricted only by them is shown to everyone and its URL is not blocked, and one with roles too is restricted by its roles alone. Saving a node meanwhile keeps its restrictions, which apply again when restricted access is turned on. | Node, Condition | `availability::allows`, `node_form::availability_of` |
 | RN-030 | Whether the changes of a course go in a backup and come back with a restore is decided by two defaults of Moodle. | Node, Scope | `settings.php` |
 | RN-031 | Restoring into an existing course keeps what the course already sets. | Node, Scope | `restore_local_extendednav_plugin` |
@@ -85,6 +85,8 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-034 | A node without a URL groups others: a submenu, a section, a category or a tab; only a group is offered as the parent of another node. | Node, Folder | `validator::validate`, `node_form` |
 | RN-035 | A search or a filter of the list looks in every level of the folders. | Node, Folder | `nodes::get` |
 | RN-036 | In a category, a course or an activity each kind of change has its own capability; a user holds only the ones to arrange their own page. | Scope | `context_scope::can` |
+| RN-037 | The changes from before the plugin kept its own log are copied once from the log of Moodle, which is only read. | ActivityRecord | `copy_activity_log::copy` |
+| RN-038 | Deleting the data of a user keeps their entries of the activity log, without the user and their address. | ActivityRecord | `provider::delete_data_for_user` |
 
 ## Lifecycles
 

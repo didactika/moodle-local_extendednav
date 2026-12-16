@@ -68,7 +68,8 @@ The users who hold `local/extendednav:manage` find the management page in the sa
 | Task | When | What it does |
 |---|---|---|
 | **Find the items of the navigation of each kind of activity** | Once a day, at night | Builds, as an administrator, the navigation of the most recent activities of each kind and lists the items Moodle and its plugins add to them, so they can be changed before anyone opens such an activity. It sends nothing to the browser and changes nothing on the activities |
-| **Clean up the activity log of the navigation** | Once a day, only while the clean-up is on | Deletes the old entries of the activity log, a day of the log at a time and in batches, and goes on from where it stopped |
+| **Clean up the activity log of the navigation** | Once a day, only while the clean-up is on | Deletes the old entries of the activity log |
+| **Copy the activity log of the navigation from the log of Moodle** | Once, after upgrading from a version without its own log | Copies the earlier changes a day at a time, from the newest to the oldest, in as many runs of cron as it needs. It only reads the log of Moodle |
 | **Import a menu setting of Moodle into the navigation** | On demand | Imports again the custom menu items or the user menu items after an administrator changes that setting of Moodle |
 
 Their schedule is set in **Site administration > Server > Tasks > Scheduled tasks**.
@@ -83,7 +84,7 @@ The functions of the plugin are gathered in the external service **Extended navi
 
 ## Privacy
 
-The only personal data the plugin keeps is how a user arranged their own Preferences page. The plugin implements the Privacy API: the arrangement is listed, exported and deleted with the user.
+The plugin keeps how a user arranged their own Preferences page and, in the activity log, who made each change and from which IP address. It implements the Privacy API: both are listed and exported; the arrangement is deleted with the user, and the entries of the log stay without the user and their address.
 
 ## Backup
 

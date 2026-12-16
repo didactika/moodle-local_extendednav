@@ -41,7 +41,7 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 | Submenu | 3 | Los nodos que se muestran bajo un nodo padre, a un nivel de profundidad. | `parentkey` | |
 | Folder | 3 | Un nodo sin URL que agrupa otros: un submenú, una sección de las preferencias, una categoría o una pestaña de la administración del sitio. | `url` vacía, `parentkey` de sus hijos | |
 | Scope | 3 | El lugar al que se aplica un cambio: todo el sitio, una categoría, un curso, una actividad o un usuario. El más cercano a una página prevalece. | `contextid` | Es el contexto de Moodle. |
-| ActivityRecord | 4 | Un evento del registro de Moodle escrito cuando un nodo se crea, cambia o elimina. | evento, usuario, hora | Es el registro de Moodle. |
+| ActivityRecord | 4 | Una entrada del registro de actividad, escrita cuando un nodo se crea, cambia o elimina. | `menu`, `nodekey`, `action`, `userid`, `changes`, `timecreated` | El resto está en el [modelo de datos](../design/data-model/data-model.svg). |
 | ImportFile | 4 | Un archivo YAML que lleva nodos entre sitios. | la lista `nodes` | No se almacena. |
 
 ## Reglas de negocio
@@ -74,9 +74,9 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 | RN-024 | La opción para organizar la página nunca se oculta. | Node | `access::is_protected` |
 | RN-025 | Una sección sin opciones que mostrar no se muestra; las opciones que no están en ninguna sección forman una sección propia, Miscelánea, que se ordena como cualquier otra. | Node, Folder | `preferences_injector::apply` |
 | RN-026 | En su propia página un usuario muestra, oculta, ordena, renombra y mueve opciones; nunca cambia adónde lleva una opción. | Node, Scope | `context_scope::PERSONAL` |
-| RN-027 | Solo se eliminan las entradas del plugin más antiguas que el tiempo conservado, nunca las de otro componente. | ActivityRecord | `clean_activity_log::clean` |
+| RN-027 | Solo se eliminan las entradas del registro de actividad del plugin más antiguas que el tiempo conservado, nunca una entrada del registro de Moodle. | ActivityRecord | `clean_activity_log::clean` |
 | RN-028 | La tarea de depuración solo está activa mientras la depuración está activada y tiene un tiempo; guardar cualquiera de los dos ajustes la activa o la desactiva. | ActivityRecord | `clean_activity_log::sync` |
-| RN-029 | El registro se lee por tiempo, un día cada vez y por lotes, a través del índice del tiempo. | ActivityRecord | `clean_activity_log::clean` |
+| RN-029 | El registro de actividad se lee de la tabla del plugin, por su índice de la navegación y el tiempo, nunca del registro de Moodle. | ActivityRecord | `activity::get` |
 | RN-030 | Mientras la restricción de acceso de Moodle está desactivada, las restricciones de acceso de un nodo dejan pasar a todos, como las de una actividad: un nodo restringido solo por ellas se muestra a todos y su URL no se bloquea, y uno que también tiene roles queda restringido solo por sus roles. Guardar un nodo mientras tanto conserva sus restricciones, que vuelven a aplicarse al activar la restricción de acceso. | Node, Condition | `availability::allows`, `node_form::availability_of` |
 | RN-030 | Si los cambios de un curso van en una copia de seguridad y vuelven con una restauración lo deciden dos valores predeterminados de Moodle. | Node, Scope | `settings.php` |
 | RN-031 | Restaurar en un curso existente conserva lo que el curso ya establece. | Node, Scope | `restore_local_extendednav_plugin` |
@@ -85,6 +85,8 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 | RN-034 | Un nodo sin URL agrupa otros: un submenú, una sección, una categoría o una pestaña; solo un grupo se ofrece como padre de otro nodo. | Node, Folder | `validator::validate`, `node_form` |
 | RN-035 | Una búsqueda o un filtro de la lista mira en todos los niveles de las carpetas. | Node, Folder | `nodes::get` |
 | RN-036 | En una categoría, un curso o una actividad cada tipo de cambio tiene su propia capacidad; un usuario tiene solo las de organizar su propia página. | Scope | `context_scope::can` |
+| RN-037 | Los cambios de antes de que el plugin guardara su propio registro se copian una sola vez desde el registro de Moodle, que solo se lee. | ActivityRecord | `copy_activity_log::copy` |
+| RN-038 | Eliminar los datos de un usuario conserva sus entradas del registro de actividad, sin el usuario ni su dirección. | ActivityRecord | `provider::delete_data_for_user` |
 
 ## Ciclos de vida
 

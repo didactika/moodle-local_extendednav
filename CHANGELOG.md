@@ -16,6 +16,9 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 ### Changed
 
 - The list of the kinds of activity comes in pages, loaded by the new web service local_extendednav_get_kinds, like the other lists of the plugin, and its search looks in every page.
+- The activity log has a table of its own, local_extendednav_log, with an index on the navigation and the time, instead of reading the log of Moodle, which has every action of the site and no index on the plugin: the longer the log of the site, the longer the page took to load. It records the changes even while the standard log is off, so local_extendednav_get_activity always returns haslog as true. An upgrade only creates the table; a task then copies the earlier changes from the log of Moodle, the newest first and a part in each run of cron, and the page says so until it ends. Nothing is deleted from the log of Moodle.
+- The clean-up of the activity log deletes the entries of the plugin's table only; the events in the log of Moodle follow the retention of that log.
+- The privacy API exports the changes of the activity log that a user made and, when their data is deleted, keeps the entries without the user and their address.
 
 ### Fixed
 

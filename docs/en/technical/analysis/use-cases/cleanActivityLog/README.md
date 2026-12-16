@@ -21,7 +21,7 @@ Requirements: [README](../../../requirements/use-cases/cleanActivityLog/README.m
 | --- | --- | --- |
 | LogSettings | boundary | The page of the settings of the activity log. |
 | CleanTask | control | Turns itself on and off with the settings and deletes the old entries. |
-| StandardLog | entity | The log of Moodle, where the entries are. |
+| ActivityLog | entity | The log of the plugin, where the entries are. |
 
 ## Collaboration
 
@@ -29,4 +29,4 @@ Requirements: [README](../../../requirements/use-cases/cleanActivityLog/README.m
 
 ## Notes
 
-The progress is kept in the setting `logretention_done`; changing the time kept does not make the task read the log again from the start.
+The events that the log of Moodle keeps of the same changes follow the retention of that log.

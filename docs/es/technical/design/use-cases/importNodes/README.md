@@ -39,3 +39,4 @@ Análisis: [README](../../../analysis/use-cases/importNodes/README.md)
 | --- | --- |
 | `local_extendednav` | inserción, actualización |
 | `logstore_standard_log` | inserción |
+| `local_extendednav_log` | inserción |

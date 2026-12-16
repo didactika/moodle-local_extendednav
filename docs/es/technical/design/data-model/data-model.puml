@@ -28,4 +28,19 @@ entity local_extendednav {
   timemodified : int
 }
 
+entity local_extendednav_log {
+  * id : int
+  --
+  menu : char
+  nodekey : char
+  nodeid : int
+  action : char
+  userid : int
+  ip : char
+  changes : text
+  timecreated : int
+}
+
+local_extendednav |o..o{ local_extendednav_log : nodeid
+
 @enduml

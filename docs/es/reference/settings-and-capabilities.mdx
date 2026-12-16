@@ -68,7 +68,8 @@ Los usuarios que tienen `local/extendednav:manage` encuentran la página de gest
 | Tarea | Cuándo | Qué hace |
 |---|---|---|
 | **Buscar los elementos de la navegación de cada tipo de actividad** | Una vez al día, por la noche | Construye, como administrador, la navegación de las actividades más recientes de cada tipo y enumera los elementos que Moodle y sus plugins añaden, para poder cambiarlos antes de que alguien abra una actividad así. No envía nada al navegador y no cambia nada en las actividades |
-| **Limpiar el registro de actividad de la navegación** | Una vez al día, solo mientras la limpieza está activada | Elimina las entradas antiguas del registro de actividad, un día del registro cada vez y por lotes, y continúa donde se detuvo |
+| **Limpiar el registro de actividad de la navegación** | Una vez al día, solo mientras la limpieza está activada | Elimina las entradas antiguas del registro de actividad |
+| **Copiar el registro de actividad de la navegación desde el registro de Moodle** | Una sola vez, al actualizar desde una versión sin registro propio | Copia los cambios anteriores un día cada vez, del más reciente al más antiguo, en tantas ejecuciones del cron como necesite. Solo lee el registro de Moodle |
 | **Importar un ajuste de menú de Moodle a la navegación** | Bajo demanda | Importa de nuevo los elementos del menú personalizado o del menú de usuario después de que un administrador cambie ese ajuste de Moodle |
 
 Su horario se establece en **Administración del sitio > Servidor > Tareas > Tareas programadas**.
@@ -83,7 +84,7 @@ Las funciones del plugin están reunidas en el servicio externo **Navegación am
 
 ## Privacidad
 
-Los únicos datos personales que conserva el plugin son la forma en que un usuario organizó su propia página Preferencias. El plugin implementa la API de privacidad: la organización se enumera, se exporta y se elimina con el usuario.
+El plugin conserva la forma en que un usuario organizó su propia página Preferencias y, en el registro de actividad, quién hizo cada cambio y desde qué dirección IP. Implementa la API de privacidad: ambos se enumeran y se exportan; la organización se elimina con el usuario, y las entradas del registro se quedan sin el usuario ni su dirección.
 
 ## Copia de seguridad
 

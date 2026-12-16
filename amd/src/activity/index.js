@@ -34,7 +34,7 @@ import Selectors from 'local_extendednav/local/selectors';
 import {loadStrings} from 'local_extendednav/local/strings';
 
 /** Strings of the page. */
-const STRINGS = ['activity_empty_title', 'activity_empty_text', 'activity_nolog', {key: 'changes_of', param: '{key}'},
+const STRINGS = ['activity_empty_title', 'activity_empty_text', {key: 'changes_of', param: '{key}'},
     {key: 'changes_title', param: '{key}'}];
 
 /**
@@ -51,7 +51,6 @@ export const init = async(selector) => {
     const filters = root.querySelector(Selectors.regions.filters);
     const reset = filters.querySelector(Selectors.actions.clearfilters);
     const t = await loadStrings(STRINGS);
-    let haslog = true;
     let list = null;
     // When the menus do not fit beside the search they are grouped in one menu, Filters.
     const group = filterGroup(filters);
@@ -74,17 +73,12 @@ export const init = async(selector) => {
             page: state.page,
             perpage: state.perpage,
         }),
-        context: (response) => {
-            haslog = response.haslog;
-            return {rows: response.rows.map((row) => ({...row, changeslabel: t.changes_of.replace('{key}', row.nodekey)}))};
-        },
+        context: (response) => ({
+            rows: response.rows.map((row) => ({...row, changeslabel: t.changes_of.replace('{key}', row.nodekey)})),
+        }),
         isFiltered: (state) => Boolean(state.search || state.status || state.datefrom || state.dateto),
         cleared: {status: '', datefrom: '', dateto: ''},
-        empty: () => ({
-            icon: 'i/report',
-            title: t.activity_empty_title,
-            text: haslog ? t.activity_empty_text : t.activity_nolog,
-        }),
+        empty: () => ({icon: 'i/report', title: t.activity_empty_title, text: t.activity_empty_text}),
         // The button that clears every filter is enabled while any of them is applied.
         onRender: (response, {state}) => {
             const dated = dates.paint();

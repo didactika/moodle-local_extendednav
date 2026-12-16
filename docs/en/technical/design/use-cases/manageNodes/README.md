@@ -40,3 +40,4 @@ Analysis: [README](../../../analysis/use-cases/manageNodes/README.md)
 | --- | --- |
 | `local_extendednav` | insert, update, delete |
 | `logstore_standard_log` | insert (one event per change) |
+| `local_extendednav_log` | insert (one event per change) |

@@ -28,6 +28,7 @@ sourceOfTruth: code
 | Capacidades del plugin | archivo | `db/access.php` | sí |
 | Privacidad | clase | `classes/privacy/provider.php` (los cambios de cada usuario en su página de preferencias) | sí |
 | Página de preferencias | clases | `classes/menu/preferences.php`, `classes/local/navigation/preferences_injector.php`, `lib.php` | sí |
+| Registro de actividad | tabla y clases | `db/install.xml` (`local_extendednav_log`), `classes/local/node/log.php`, `classes/local/listing/activity.php`, `classes/observer.php`, `classes/task/copy_activity_log.php` | sí |
 | Depuración del registro de actividad | archivos | `classes/task/clean_activity_log.php`, `db/tasks.php`, `settings.php` | sí |
 | Formulario de exportación y su búsqueda | archivos | `classes/form/export_form.php`, `classes/external/search_export.php`, `amd/src/form/export_search.js` | sí |
 | Ajustes de menú de Moodle | clases | `classes/local/support/menu_config.php`, `classes/task/sync_custom_menu.php`, `classes/observer.php` | sí |
