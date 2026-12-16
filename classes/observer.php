@@ -94,4 +94,13 @@ class observer {
             repository::purge();
         }
     }
+
+    /**
+     * Writes in the activity log of the plugin what was done to a node.
+     *
+     * @param \core\event\base $event One of the events of the nodes.
+     */
+    public static function node_changed(\core\event\base $event): void {
+        \local_extendednav\local\node\log::record($event);
+    }
 }

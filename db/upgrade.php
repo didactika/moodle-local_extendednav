@@ -225,5 +225,34 @@ function xmldb_local_extendednav_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112611, 'local', 'extendednav');
     }
 
+    if ($oldversion < 2026112715) {
+        // The activity log has a table of its own, with an index on the navigation and the time: the log of Moodle has every action
+        // of the site and none on either, so reading it took longer as the site grew.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_extendednav_log');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE);
+        $table->add_field('menu', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL);
+        $table->add_field('nodekey', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL);
+        $table->add_field('nodeid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('action', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL);
+        $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('ip', XMLDB_TYPE_CHAR, '45');
+        $table->add_field('changes', XMLDB_TYPE_TEXT);
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('userid', XMLDB_KEY_FOREIGN, ['userid'], 'user', ['id']);
+        $table->add_index('menu_time', XMLDB_INDEX_NOTUNIQUE, ['menu', 'timecreated']);
+        $table->add_index('timecreated', XMLDB_INDEX_NOTUNIQUE, ['timecreated']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+            // From now on the entries are written there; a task copies the ones from before, however long the log of Moodle is.
+            \local_extendednav\task\copy_activity_log::start(time());
+        }
+        // How far the clean-up had read the log of Moodle, which it no longer reads.
+        unset_config('logretention_done', 'local_extendednav');
+
+        upgrade_plugin_savepoint(true, 2026112715, 'local', 'extendednav');
+    }
+
     return true;
 }

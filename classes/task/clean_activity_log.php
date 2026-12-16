@@ -16,14 +16,13 @@
 
 namespace local_extendednav\task;
 
+use local_extendednav\local\node\log;
+
 /**
  * Deletes the entries of the activity log of the plugin older than the site keeps them.
  *
- * The entries are in the standard log of Moodle, which has no index on the component but one on the time. The task walks the
- * log by time, one day at a time, on that index: it reads the ids of the entries of the plugin of each day in batches and
- * deletes them by their primary key, and it remembers how far it got. The first run goes through the history in pieces, as
- * long as its time allows, and the next ones resume where it stopped; once the history is clean, a run only reads the day that
- * has just passed its retention.
+ * The entries are in the table of the plugin, which has an index on the time. The events that the log of Moodle keeps of the same
+ * changes follow the retention of that log.
  *
  * @package    local_extendednav
  * @copyright  2026 Didactika.org
@@ -35,18 +34,6 @@ class clean_activity_log extends \core\task\scheduled_task {
 
     /** @var string Setting that keeps how long the entries are kept, in seconds. */
     public const RETENTION = 'logretention';
-
-    /** @var string Setting that keeps up to when the log is clean. */
-    public const DONE = 'logretention_done';
-
-    /** @var int Width of each piece of time read, in seconds. */
-    public const WINDOW = DAYSECS;
-
-    /** @var int Entries read and deleted at once. */
-    public const BATCH = 1000;
-
-    /** @var int Seconds a run may take before it leaves the rest to the next one. */
-    public const TIME_LIMIT = 300;
 
     /**
      * Returns the name of the task.
@@ -82,58 +69,35 @@ class clean_activity_log extends \core\task\scheduled_task {
     }
 
     /**
-     * Deletes the entries older than the retention.
+     * The time from which the entries are kept.
+     *
+     * @return int The time, or 0 when the clean-up is off and every entry is kept.
      */
-    public function execute(): void {
-        if (!self::is_wanted()) {
-            return;
-        }
-        $deleted = self::clean(time() - (int)get_config('local_extendednav', self::RETENTION), time() + self::TIME_LIMIT);
-        mtrace('Activity log of the navigation: ' . $deleted . ' entries deleted.');
+    public static function keeps_from(): int {
+        return self::is_wanted() ? time() - (int)get_config('local_extendednav', self::RETENTION) : 0;
     }
 
     /**
-     * Deletes the entries of the plugin older than a time, a day of the log at a time.
+     * Deletes the entries older than the retention.
+     */
+    public function execute(): void {
+        if (self::is_wanted()) {
+            mtrace('Activity log of the navigation: ' . self::clean(self::keeps_from()) . ' entries deleted.');
+        }
+    }
+
+    /**
+     * Deletes the entries older than a time.
      *
      * @param int $before Entries created before this time are deleted.
-     * @param int $until The run stops after this time, and the next one goes on from there.
      * @return int Entries deleted.
      */
-    public static function clean(int $before, int $until = PHP_INT_MAX): int {
+    public static function clean(int $before): int {
         global $DB;
 
-        $from = (int)get_config('local_extendednav', self::DONE);
-        if ($from === 0) {
-            // The oldest entry of the log, read from the index on the time.
-            $from = (int)$DB->get_field_sql('SELECT MIN(timecreated) FROM {logstore_standard_log}');
-            if ($from === 0) {
-                return 0;
-            }
-        }
-        $deleted = 0;
-        while ($from < $before && time() < $until) {
-            $to = min($from + self::WINDOW, $before);
-            do {
-                // The ids of the entries of the plugin in the piece of time, through the index on the time, a batch at once.
-                $ids = array_keys($DB->get_records_sql(
-                    'SELECT id
-                       FROM {logstore_standard_log}
-                      WHERE timecreated >= :from AND timecreated < :to AND component = :component',
-                    ['from' => $from, 'to' => $to, 'component' => 'local_extendednav'],
-                    0,
-                    self::BATCH
-                ));
-                if ($ids) {
-                    $DB->delete_records_list('logstore_standard_log', 'id', $ids);
-                    $deleted += count($ids);
-                }
-            } while (count($ids) === self::BATCH && time() < $until);
-            if (count($ids) === self::BATCH) {
-                // The time ran out in the middle of a piece: the next run goes on with it.
-                break;
-            }
-            $from = $to;
-            set_config(self::DONE, $from, 'local_extendednav');
+        $deleted = $DB->count_records_select(log::TABLE, 'timecreated < :before', ['before' => $before]);
+        if ($deleted > 0) {
+            $DB->delete_records_select(log::TABLE, 'timecreated < :before', ['before' => $before]);
         }
         return $deleted;
     }

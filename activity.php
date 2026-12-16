@@ -69,6 +69,8 @@ echo $OUTPUT->render_from_template('local_extendednav/activity/page', [
     'name' => $menu->get_name(),
     'origins' => $groups['origins'],
     'originoptions' => $groups['originoptions'],
+    // After an upgrade, a task copies the entries from before the plugin kept its own log.
+    'copying' => \local_extendednav\task\copy_activity_log::is_pending(),
 ]);
 $PAGE->requires->js_call_amd('local_extendednav/activity/index', 'init', ['#len-activity']);
 echo $OUTPUT->footer();

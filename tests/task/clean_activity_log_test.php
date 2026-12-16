@@ -16,6 +16,8 @@
 
 namespace local_extendednav\task;
 
+use local_extendednav\local\node\log;
+
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\task\clean_activity_log::class)]
 /**
  * Tests for the task that cleans the activity log.
@@ -28,60 +30,38 @@ namespace local_extendednav\task;
  */
 final class clean_activity_log_test extends \advanced_testcase {
     /**
-     * Writes entries in the standard log, as old as asked.
+     * Writes entries, as old as asked.
      *
-     * @param string $component Component of the entries.
      * @param int[] $days How many days old each entry is.
      */
-    private function log(string $component, array $days): void {
+    private function log(array $days): void {
         global $DB;
 
-        $records = [];
-        foreach ($days as $age) {
-            $records[] = (object)[
-                'eventname' => '\\' . $component . '\\event\\node_updated', 'component' => $component, 'action' => 'updated',
-                'target' => 'node', 'crud' => 'u', 'edulevel' => 0, 'contextid' => 1, 'contextlevel' => CONTEXT_SYSTEM,
-                'contextinstanceid' => 0, 'userid' => 2, 'anonymous' => 0, 'timecreated' => time() - $age * DAYSECS,
-            ];
-        }
-        $DB->insert_records('logstore_standard_log', $records);
+        $DB->insert_records(log::TABLE, array_map(
+            static fn(int $age): \stdClass => log::entry('updated', 1, 2, time() - $age * DAYSECS, '', ['menu' => 'primary']),
+            $days
+        ));
     }
 
     /**
-     * Counts the entries of a component.
-     *
-     * @param string $component Component.
-     * @return int
+     * Only the entries older than the retention are deleted, and only while the clean-up is on.
      */
-    private function entries(string $component): int {
-        global $DB;
-
-        return $DB->count_records('logstore_standard_log', ['component' => $component]);
-    }
-
-    /**
-     * Only the entries of the plugin older than the retention are deleted, a run goes on from where the last one stopped, and
-     * a batch larger than one read is deleted whole.
-     */
-    public function test_old_entries_of_the_plugin_are_deleted(): void {
+    public function test_old_entries_are_deleted(): void {
         global $DB;
 
         $this->resetAfterTest();
-        $DB->delete_records('logstore_standard_log');
-        $this->log('local_extendednav', array_merge([400, 380, 10, 1], array_fill(0, clean_activity_log::BATCH + 5, 200)));
-        $this->log('core', [400, 200, 1]);
+        $this->log([400, 380, 101, 99, 1]);
+        set_config(clean_activity_log::RETENTION, 100 * DAYSECS, 'local_extendednav');
+        $task = new clean_activity_log();
 
-        $deleted = clean_activity_log::clean(time() - 100 * DAYSECS);
-        $this->assertSame(clean_activity_log::BATCH + 7, $deleted);
-        $this->assertSame(2, $this->entries('local_extendednav'), 'The recent entries stay.');
-        $this->assertSame(3, $this->entries('core'), 'The entries of other components are never touched.');
-        $done = (int)get_config('local_extendednav', clean_activity_log::DONE);
-        $this->assertGreaterThan(0, $done, 'The task remembers how far it got.');
+        $task->execute();
+        $this->assertSame(5, $DB->count_records(log::TABLE), 'While the clean-up is off nothing is deleted.');
 
-        // A run with no time left stops, and the next one goes on from there.
-        $this->log('local_extendednav', [50]);
-        $this->assertSame(0, clean_activity_log::clean(time() - 20 * DAYSECS, time() - 1));
-        $this->assertSame(1, clean_activity_log::clean(time() - 20 * DAYSECS));
+        set_config(clean_activity_log::ENABLED, 1, 'local_extendednav');
+        $this->expectOutputRegex('/3 entries deleted/');
+        $task->execute();
+        $this->assertSame(2, $DB->count_records(log::TABLE));
+        $this->assertSame(0, clean_activity_log::clean(clean_activity_log::keeps_from()));
     }
 
     /**
@@ -100,27 +80,5 @@ final class clean_activity_log_test extends \advanced_testcase {
         set_config(clean_activity_log::ENABLED, 0, 'local_extendednav');
         clean_activity_log::sync();
         $this->assertTrue($task()->get_disabled());
-    }
-
-    /**
-     * The task reads the log through the index on the time, never the whole table.
-     */
-    public function test_the_log_is_read_through_its_index(): void {
-        global $DB;
-
-        $this->resetAfterTest();
-        if ($DB->get_dbfamily() !== 'postgres') {
-            $this->markTestSkipped('The plan is read from PostgreSQL.');
-        }
-        // A table of a few rows is read whole whatever its indexes: the planner is asked to use an index whenever one serves.
-        $DB->execute('SET enable_seqscan = off');
-        $plan = implode("\n", $DB->get_fieldset_sql(
-            'EXPLAIN SELECT id FROM {logstore_standard_log}
-              WHERE timecreated >= ? AND timecreated < ? AND component = ? LIMIT 1000',
-            [time() - DAYSECS, time(), 'local_extendednav']
-        ));
-        $DB->execute('SET enable_seqscan = on');
-        $this->assertStringContainsString('timecreated', $plan);
-        $this->assertStringNotContainsString('Seq Scan', $plan);
     }
 }

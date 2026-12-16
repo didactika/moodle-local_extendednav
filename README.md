@@ -128,8 +128,8 @@ Users with this capability find the management page in the same place as adminis
 
 ### Privacy and backup
 
-- **Privacy:** the plugin stores navigation items, not personal data, and implements the Privacy API as a null provider.
-- **Activity:** changes to items are recorded as events in the site's log store, which the activity log reads, so they follow your log retention settings.
+- **Privacy:** the plugin stores how each user arranged their own Preferences page and who made each change of the activity log, with their IP address. Both are exported by the Privacy API; on deletion, the entries of the log stay without the user.
+- **Activity:** changes to items are kept in a table of the plugin, which the activity log reads, with a retention of its own. They are also events in the site's log store, which follow your log retention settings.
 - **Backup:** items are site configuration and are not part of course backups. Use the YAML export to copy them.
 
 ## Troubleshooting
