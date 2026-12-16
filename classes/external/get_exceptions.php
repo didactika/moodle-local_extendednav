@@ -46,7 +46,7 @@ final class get_exceptions extends node_service {
                 ''
             ),
             'page' => new external_value(PARAM_INT, 'Page, from 0.', VALUE_DEFAULT, 0),
-            'perpage' => new external_value(PARAM_INT, 'Rows per page, from 1 to 100.', VALUE_DEFAULT, 12),
+            'perpage' => new external_value(PARAM_INT, 'Rows per page, from 1 to 100, or 0 for all.', VALUE_DEFAULT, 12),
         ]);
     }
 
@@ -56,14 +56,14 @@ final class get_exceptions extends node_service {
      * @param string $search Part of a name.
      * @param string $kind Kinds of context.
      * @param int $page Page, from 0.
-     * @param int $perpage Rows per page.
+     * @param int $perpage Rows per page, 0 for every row.
      * @return array
      */
     public static function execute(string $search = '', string $kind = '', int $page = 0, int $perpage = 12): array {
         $params = self::validate_parameters(self::execute_parameters(), compact('search', 'kind', 'page', 'perpage'));
         self::require_manage();
-        if ($params['page'] < 0 || $params['perpage'] < 1 || $params['perpage'] > exceptions::MAX_PAGE_SIZE) {
-            throw new \invalid_parameter_exception('Page must be non-negative and perpage between 1 and 100.');
+        if ($params['page'] < 0 || $params['perpage'] < 0 || $params['perpage'] > exceptions::MAX_PAGE_SIZE) {
+            throw new \invalid_parameter_exception('Page must be non-negative and perpage between 0 and 100.');
         }
         return exceptions::get($params['search'], $params['kind'], $params['page'], $params['perpage']);
     }
