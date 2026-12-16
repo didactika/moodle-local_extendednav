@@ -22,7 +22,7 @@ Diseño: [README](../../../design/use-cases/setScopeException/README.md)
 | `get_scopes` | servicio web | `classes/external/get_scopes.php` | sí |
 | `repository` | clase | `classes/local/node/repository.php` | sí |
 | `manager` | clase | `classes/local/node/manager.php` | sí |
-| Menú del ámbito | AMD | `amd/src/manage.js` | sí |
+| Menú del ámbito | AMD | `amd/src/manage/index.js` | sí |
 
 ## Pruebas
 

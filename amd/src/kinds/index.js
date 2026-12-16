@@ -18,7 +18,7 @@
  * The list of the kinds of activity: the search keeps the kinds whose name holds every word typed, whatever their case and
  * accents, and says so when none does. The list is short, so it is searched in the page.
  *
- * @module     local_extendednav/kinds
+ * @module     local_extendednav/kinds/index
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -18,7 +18,7 @@ sourceOfTruth: code
 | Clase de análisis | Clase de diseño | Notas |
 | --- | --- | --- |
 | PreferencesPage | `local_extendednav_extend_navigation_user_settings` (`lib.php`) | Llama al inyector cuando Moodle construye los ajustes de un usuario. |
-| NavigationPage | `context.php`, `templates/manage/page.mustache`, `amd/src/manage.js` | La misma lista que las demás navegaciones, en carpetas. |
+| NavigationPage | `context.php`, `templates/manage/page.mustache`, `amd/src/manage/index.js` | La misma lista que las demás navegaciones, en carpetas. |
 | PreferencesInjector | `local_extendednav\local\navigation\preferences_injector` | `read()`, `record()`, `apply()`, `order()`. |
 | ContextScope | `local_extendednav\local\navigation\context_scope` | `is_user()`, `can()`, `PERSONAL`. |
 | Node | tabla `local_extendednav` | Filas del sitio y del contexto del usuario, del menú `preferences`. |

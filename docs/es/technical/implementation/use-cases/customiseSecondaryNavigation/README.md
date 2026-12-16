@@ -23,7 +23,7 @@ Diseño: [README](../../../design/use-cases/customiseSecondaryNavigation/README.
 | `nodes` | clase | `classes/local/listing/nodes.php` | sí |
 | `secondary` | menú | `classes/menu/secondary.php` | sí |
 | `injector` | clase | `classes/local/navigation/injector.php` | sí |
-| Página de gestión | AMD y plantilla | `amd/src/manage.js`, `templates/manage/page.mustache`, `templates/list/nodes_table.mustache` | sí |
+| Página de gestión | AMD y plantilla | `amd/src/manage/index.js`, `templates/manage/page.mustache`, `templates/list/nodes_table.mustache` | sí |
 
 ## Pruebas
 

@@ -17,7 +17,7 @@
  * The activity log of a navigation, newest first, narrowed by a search (a node key or the name of a person), by the menu of the
  * actions and by a menu of the date whose two days never go the wrong way round, as every list of the design system.
  *
- * @module     local_extendednav/activity
+ * @module     local_extendednav/activity/index
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

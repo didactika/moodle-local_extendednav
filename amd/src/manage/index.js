@@ -19,7 +19,7 @@
  * button that turns the navigation on or off (manage/power) and the menu of the exports. Every action
  * changes the page in place through a web service; nothing reloads it but the choice of another navigation or scope.
  *
- * @module     local_extendednav/manage
+ * @module     local_extendednav/manage/index
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

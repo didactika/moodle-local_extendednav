@@ -17,7 +17,7 @@
  * The overview of the categories and courses that change a navigation: a search, the menu of the kinds and the list, page
  * by page, as every list of the design system.
  *
- * @module     local_extendednav/exceptions
+ * @module     local_extendednav/exceptions/index
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

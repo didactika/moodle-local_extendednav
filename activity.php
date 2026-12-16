@@ -45,7 +45,7 @@ if ($menukey === menu_manager::ACTIVITIES) {
         'originoptions' => $groups['originoptions'],
         'rows' => menu_manager::get_kind_rows('/local/extendednav/activity.php'),
     ]);
-    $PAGE->requires->js_call_amd('local_extendednav/kinds', 'init', ['[data-region="kinds"]']);
+    $PAGE->requires->js_call_amd('local_extendednav/kinds/index', 'init', ['[data-region="kinds"]']);
     $PAGE->requires->js_call_amd('local_extendednav/local/select_menu', 'init');
     echo $OUTPUT->footer();
     die();
@@ -70,5 +70,5 @@ echo $OUTPUT->render_from_template('local_extendednav/activity/page', [
     'origins' => $groups['origins'],
     'originoptions' => $groups['originoptions'],
 ]);
-$PAGE->requires->js_call_amd('local_extendednav/activity', 'init', ['#len-activity']);
+$PAGE->requires->js_call_amd('local_extendednav/activity/index', 'init', ['#len-activity']);
 echo $OUTPUT->footer();
