@@ -14,18 +14,14 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * What the screens of the plugin share: a debounce, toasts, the confirmation of a destructive action and the Moodle forms
- * that create and edit delegations.
+ * What the screens of the plugin share: a debounce, toasts, what a failed call says and the pages of the lists.
  *
  * @module     local_extendednav/local/ui
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import ModalForm from 'core_form/modalform';
 import {add as addToast} from 'core/toast';
-import {getString} from 'core/str';
-import {normalise} from 'local_extendednav/form/form_layout';
 import {init as initSearchClear} from 'local_extendednav/local/search_clear';
 
 // Every page of the plugin loads this module, so its search fields get the button that empties them.
@@ -68,32 +64,6 @@ export const describeError = (error) => {
         return error.message || error.error || String(error);
     }
     return String(error);
-};
-
-/**
- * Opens one of the Moodle forms of the plugin in a dialog.
- *
- * @param {Object} options The form.
- * @param {string} options.formClass Class of the dynamic form.
- * @param {Object} options.args Arguments of the form.
- * @param {string} options.title Title of the dialog, the same words as the button that opens it.
- * @param {HTMLElement} options.trigger Element that gets the focus back.
- * @param {Function} options.onSubmitted Called with the result of the form.
- */
-export const openForm = ({formClass, args, title, trigger, onSubmitted}) => {
-    const modalForm = new ModalForm({
-        modalConfig: {title, large: true},
-        formClass,
-        args,
-        saveButtonText: getString('savechanges'),
-        returnFocus: trigger,
-    });
-    modalForm.addEventListener(modalForm.events.LOADED, () => {
-        const root = modalForm.modal.getRoot()[0];
-        normalise(root);
-    });
-    modalForm.addEventListener(modalForm.events.FORM_SUBMITTED, (event) => onSubmitted(event.detail || {}));
-    modalForm.show();
 };
 
 /** The sizes a page of a list may have, 0 being every row at once. */
