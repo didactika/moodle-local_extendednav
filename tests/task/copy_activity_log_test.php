@@ -19,6 +19,8 @@ namespace local_extendednav\task;
 use local_extendednav\external\get_activity;
 use local_extendednav\local\node\log;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\task\copy_activity_log::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\node\log::class)]
 /**
  * Tests for the task that copies the activity log from the log of Moodle.
  *

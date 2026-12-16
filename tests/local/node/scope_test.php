@@ -19,6 +19,9 @@ namespace local_extendednav\local\node;
 use local_extendednav\menu_manager;
 use local_extendednav\local\listing\nodes;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\node\repository::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\node\manager::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\listing\nodes::class)]
 /**
  * Tests for the nodes of a category or a course, which change what the site sets.
  *

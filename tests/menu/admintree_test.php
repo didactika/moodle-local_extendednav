@@ -22,6 +22,7 @@ use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
 use local_extendednav\menu_manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\menu\admintree::class)]
 /**
  * Tests for the site administration, shaped through every category and page of its tree.
  *

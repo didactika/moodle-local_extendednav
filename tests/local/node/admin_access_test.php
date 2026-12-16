@@ -16,6 +16,7 @@
 
 namespace local_extendednav\local\node;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\node\access::class)]
 /**
  * Tests for what a site administrator sees: every node, unless the plugin or the node says otherwise.
  *

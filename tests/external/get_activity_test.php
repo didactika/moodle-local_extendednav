@@ -20,6 +20,8 @@ use core_external\external_api;
 use local_extendednav\local\listing\activity;
 use local_extendednav\local\node\manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\external\get_activity::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\listing\activity::class)]
 /**
  * Tests for the activity log of a navigation.
  *

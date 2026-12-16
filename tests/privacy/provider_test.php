@@ -23,6 +23,7 @@ use core_privacy\local\request\writer;
 use local_extendednav\local\node\log;
 use local_extendednav\local\node\manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\privacy\provider::class)]
 /**
  * Tests for what the privacy API does with the activity log. The preferences of a user are tested with their navigation.
  *

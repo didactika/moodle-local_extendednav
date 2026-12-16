@@ -19,6 +19,8 @@ namespace local_extendednav\external;
 use core_external\external_api;
 use local_extendednav\local\node\manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\external\get_kinds::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\listing\kinds::class)]
 /**
  * Tests for the list of the kinds of activity.
  *

@@ -20,6 +20,9 @@ use core_external\external_api;
 use local_extendednav\local\node\access;
 use local_extendednav\menu_manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\external\get_nodes::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\external\get_exceptions::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\external\change_nodes::class)]
 /**
  * Tests for the web services of the management page.
  *

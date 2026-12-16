@@ -188,7 +188,7 @@ final class observer_test extends \advanced_testcase {
         $change('mod_page', \context_module::instance($deleted->cmid));
         $this->assertCount(8, $left());
 
-        course_delete_module($deleted->cmid);
+        \core_courseformat\formatactions::cm($deleted->course)->delete($deleted->cmid);
         $this->assertCount(7, $left(), 'The activity deleted.');
         remove_course_contents($emptied->id, false);
         $this->assertCount(6, $left(), 'The activity of the course emptied.');
