@@ -61,7 +61,7 @@ A user who opens a blocked URL is sent to the first of these pages they are allo
 
 ## Installation
 
-**Requirements:** Moodle 5.3, with the PHP version your Moodle release requires, and a theme based on Boost.
+**Requirements:** Moodle 5.3, with the PHP version your Moodle release requires, and a theme based on Boost. The changes apply to the website; the Moodle app keeps its own menus.
 
 **From a release:** download the latest release ZIP, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts.
 
@@ -69,7 +69,7 @@ A user who opens a blocked URL is sent to the first of these pages they are allo
 
 ```bash
 cd /path/to/moodle
-git clone -b MOODLE_503_STABLE https://github.com/didactika/moodle-local_extendednav.git public/local/extendednav
+git clone https://github.com/didactika/moodle-local_extendednav.git public/local/extendednav
 php admin/cli/upgrade.php
 ```
 
