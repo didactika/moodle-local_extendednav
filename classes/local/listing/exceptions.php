@@ -41,7 +41,7 @@ final class exceptions {
      *     the course it is in).
      * @param string $kind category, course and activity, separated by commas, or empty for all of them.
      * @param int $page Page, from 0.
-     * @param int $perpage Rows in a page.
+     * @param int $perpage Rows in a page, 0 for all of them.
      * @return array With total, counts of each kind and rows.
      */
     public static function get(string $search = '', string $kind = '', int $page = 0, int $perpage = 12): array {
@@ -73,7 +73,7 @@ final class exceptions {
         }
         $total = (int)$DB->count_records_sql("SELECT COUNT(DISTINCT n.contextid) FROM $from WHERE $where", $params);
 
-        $perpage = min(max($perpage, 1), self::MAX_PAGE_SIZE);
+        $perpage = $perpage === 0 ? max($total, 1) : min(max($perpage, 1), self::MAX_PAGE_SIZE);
         $records = $DB->get_records_sql(
             "SELECT n.contextid, ctx.contextlevel, ctx.instanceid, ctx.path, COUNT(1) AS total
                FROM $from

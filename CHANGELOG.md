@@ -13,6 +13,10 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 
 ## [Unreleased]
 
+### Fixed
+
+- In the overview of the exceptions, All shows every row: the list drew the first twelve, said that it showed all of them and offered no next page.
+
 ## [2.1.0-m405] - 2026-11-26
 
 ### Added

@@ -41,7 +41,7 @@ export const init = async(selector) => {
         fetch: getExceptions,
         template: 'local_extendednav/exceptions/table',
         defaults: {search: '', kind: '', page: 0, perpage: 12},
-        args: (state) => ({search: state.search, kind: state.kind, page: state.page, perpage: state.perpage || 12}),
+        args: (state) => ({search: state.search, kind: state.kind, page: state.page, perpage: state.perpage}),
         context: (response) => ({
             rows: response.rows.map((row) => ({
                 ...row,
