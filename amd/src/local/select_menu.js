@@ -74,7 +74,8 @@ const close = (restoreFocus = false) => {
     if (!current) {
         return;
     }
-    const {select, menu} = current;
+    const {select, menu, keys} = current;
+    window.removeEventListener('keydown', keys, true);
     menu.remove();
     select.removeAttribute('aria-expanded');
     current = null;
@@ -244,7 +245,15 @@ const open = (select) => {
             choose(at);
         }
     });
-    menu.addEventListener('keydown', (event) => {
+    // In the capture phase of the window, before Bootstrap looks for the button of every dropdown menu: this one has a select
+    // instead.
+    const keys = (event) => {
+        if (!menu.contains(event.target)) {
+            return;
+        }
+        if (['ArrowUp', 'ArrowDown', 'Escape'].includes(event.key)) {
+            event.stopPropagation();
+        }
         const at = entries.findIndex((entry) => entry.button === document.activeElement);
         // In the search field the keys write; the arrow down goes to the options and Enter chooses the first one shown.
         if (field && event.target === field) {
@@ -256,7 +265,6 @@ const open = (select) => {
                 choose(entries.findIndex((entry) => !entry.button.hidden && !entry.option.disabled));
             } else if (event.key === 'Escape') {
                 event.preventDefault();
-                event.stopPropagation();
                 close(true);
             } else if (event.key === 'Tab') {
                 close();
@@ -282,7 +290,6 @@ const open = (select) => {
             activate(-1);
         } else if (event.key === 'Escape') {
             event.preventDefault();
-            event.stopPropagation();
             close(true);
         } else if (event.key === 'Tab') {
             close();
@@ -295,7 +302,9 @@ const open = (select) => {
                 activate(entries.indexOf(found));
             }
         }
-    });
+    };
+    window.addEventListener('keydown', keys, true);
+    current.keys = keys;
     const selected = entries.findIndex((entry) => entry.option.selected);
     activate(selected >= 0 ? selected : 0);
     field?.focus({preventScroll: true});
