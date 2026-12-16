@@ -16,6 +16,8 @@
 
 namespace local_extendednav\local\node;
 
+use local_extendednav\menu_manager;
+
 /**
  * The activity log of the navigations: who created, changed or deleted each node, when, and what changed.
  *
@@ -40,10 +42,11 @@ final class log {
      * @param \core\event\base $event An event of a node.
      */
     public static function record(\core\event\base $event): void {
-        global $CFG, $DB;
+        global $DB;
 
-        // A step of an upgrade from an old version may change nodes before the one that creates the table.
-        if (!empty($CFG->upgraderunning) && !$DB->get_manager()->table_exists(self::TABLE)) {
+        // Until the upgrade that creates the table ends, the files are newer than the database: nodes may still change, as when a
+        // role is deleted or in a step of the upgrade, and the log of Moodle has those changes.
+        if (menu_manager::upgrade_pending() && !$DB->get_manager()->table_exists(self::TABLE)) {
             return;
         }
         $DB->insert_record(self::TABLE, self::entry(
