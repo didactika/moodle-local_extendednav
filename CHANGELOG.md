@@ -33,6 +33,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - A node hidden and shown again, or saved without changing it, is no longer an exception.
 - A node renamed, hidden or changed in a category, a course or an activity keeps its place, instead of going first.
 - After the upgrade, a task removes the copies of earlier versions that are still equal to the node they inherit, and keeps the order. A copy made before the site changed the node cannot be told from a change made on purpose, and stays until Go back is used. The files and the backups of earlier versions are read the same way.
+- Deleting a category, a course or an activity deletes the exceptions it had, which stayed in the database, and the list of the kinds of activity no longer counts them. The task of the upgrade removes the ones left by earlier versions.
 - In the overview of the exceptions, All shows every row: the list drew the first twelve, said that it showed all of them and offered no next page.
 - On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
 

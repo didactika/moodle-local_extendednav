@@ -856,6 +856,29 @@ class manager {
     }
 
     /**
+     * Deletes the rows of the categories, courses, activities and users that no longer exist.
+     *
+     * @return int Number of rows deleted.
+     */
+    public static function delete_orphans(): int {
+        global $DB;
+
+        $ids = $DB->get_fieldset_sql(
+            'SELECT n.id
+               FROM {local_extendednav} n
+          LEFT JOIN {context} ctx ON ctx.id = n.contextid
+              WHERE n.contextid <> 0 AND ctx.id IS NULL'
+        );
+        foreach (array_chunk($ids, 500) as $chunk) {
+            $DB->delete_records_list('local_extendednav', 'id', $chunk);
+        }
+        if ($ids) {
+            repository::purge();
+        }
+        return count($ids);
+    }
+
+    /**
      * Gives every node of a category or a course a row that sets its place, before they are numbered.
      *
      * @param string $menu Menu key.

@@ -22,8 +22,8 @@ use local_extendednav\local\node\repository;
 
 /**
  * Event observers. They stay light: a change of a menu setting of Moodle queues its import (see
- * \local_extendednav\local\support\menu_config), a deleted role leaves the nodes restricted to it, and a deleted user takes
- * their own preferences with them.
+ * \local_extendednav\local\support\menu_config), a deleted role leaves the nodes restricted to it, and a deleted
+ * user, category, course or activity takes its own changes with it.
  *
  * @package    local_extendednav
  * @copyright  2026 Didactika.org
@@ -92,6 +92,19 @@ class observer {
         if ($DB->record_exists('local_extendednav', ['contextid' => $event->contextid])) {
             $DB->delete_records('local_extendednav', ['contextid' => $event->contextid]);
             repository::purge();
+        }
+    }
+
+    /**
+     * Deletes what a deleted category, course or activity changed in the navigations. The activities of a course deleted or
+     * emptied go with it and have no event of their own, so every context that is gone is looked for.
+     *
+     * @param \core\event\base $event The event.
+     */
+    public static function context_deleted(\core\event\base $event): void {
+        // While the upgrade is pending the table may be the old one; a task of the upgrade does it then.
+        if (!menu_manager::upgrade_pending()) {
+            manager::delete_orphans();
         }
     }
 

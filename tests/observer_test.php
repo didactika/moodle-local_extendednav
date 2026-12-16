@@ -150,4 +150,51 @@ final class observer_test extends \advanced_testcase {
         $this->assertNotEmpty($node->id);
         $this->assertNotEmpty($other->id);
     }
+
+    /**
+     * What a category, a course or an activity changed goes with it, and the rest stays.
+     */
+    public function test_deleted_contexts(): void {
+        global $DB;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $category = $this->getDataGenerator()->create_category();
+        $gone = $this->getDataGenerator()->create_course(['category' => $category->id]);
+        $emptied = $this->getDataGenerator()->create_course();
+        $kept = $this->getDataGenerator()->create_course();
+        $change = static function (string $menu, \context $context): int {
+            manager::create((object)((array)manager::prepare(['nodekey' => 'lab', 'title' => 'Lab', 'url' => '/lab.php'], $menu)
+                + ['contextid' => $context->id]));
+            return (int)$context->id;
+        };
+        $page = fn(\stdClass $course): \stdClass => $this->getDataGenerator()->create_module('page', ['course' => $course->id]);
+        $left = static fn(): array => array_map('intval', $DB->get_fieldset_select(
+            'local_extendednav',
+            'contextid',
+            'contextid <> 0 ORDER BY contextid'
+        ));
+
+        $deleted = $page($kept);
+        $stays = [
+            $change('course', \context_course::instance($emptied->id)),
+            $change('course', \context_course::instance($kept->id)),
+            $change('mod_page', \context_module::instance($page($kept)->cmid)),
+        ];
+        $change('category', \context_coursecat::instance($category->id));
+        $change('course', \context_course::instance($gone->id));
+        $change('mod_page', \context_module::instance($page($gone)->cmid));
+        $change('mod_page', \context_module::instance($page($emptied)->cmid));
+        $change('mod_page', \context_module::instance($deleted->cmid));
+        $this->assertCount(8, $left());
+
+        course_delete_module($deleted->cmid);
+        $this->assertCount(7, $left(), 'The activity deleted.');
+        remove_course_contents($emptied->id, false);
+        $this->assertCount(6, $left(), 'The activity of the course emptied.');
+        \core_course_category::get($category->id)->delete_full(false);
+
+        sort($stays);
+        $this->assertSame($stays, $left(), 'The category, its course and the activity of the course.');
+    }
 }
