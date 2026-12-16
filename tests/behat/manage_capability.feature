@@ -17,14 +17,16 @@ Feature: Let other roles manage the navigation
     And I visit "/admin/search.php?query=navigation"
     Then "Manage navigation" "link" should not exist in the "region-main" "region"
 
+  @javascript
   Scenario: Managers with the capability manage the nodes but not the settings
     Given the following "permission overrides" exist:
       | capability               | permission | role    | contextlevel | reference |
       | local/extendednav:manage | Allow      | manager | System       |           |
     When I log in as "manager1"
+    And I change window size to "large"
     And I visit "/admin/search.php?query=navigation"
     Then "Manage navigation" "link" should exist in the "region-main" "region"
     And I should not see "Apply the navigation nodes and URL blocking"
-    And I click on "Manage navigation" "link" in the "region-main" "region"
+    And I navigate to "Appearance > Extended navigation > Manage navigation" in site administration
     And I should see "Primary navigation"
     And I should see "Primary" in the "[data-region='origins']" "css_element"
