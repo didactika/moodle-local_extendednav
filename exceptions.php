@@ -30,5 +30,5 @@ admin_externalpage_setup('local_extendednav_exceptions');
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_extendednav/exceptions/page', ['id' => 'len-exceptions']);
-$PAGE->requires->js_call_amd('local_extendednav/exceptions', 'init', ['#len-exceptions']);
+$PAGE->requires->js_call_amd('local_extendednav/exceptions/index', 'init', ['#len-exceptions']);
 echo $OUTPUT->footer();

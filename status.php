@@ -32,5 +32,5 @@ admin_externalpage_setup('local_extendednav_status');
 
 echo $OUTPUT->header();
 echo $OUTPUT->render_from_template('local_extendednav/status/page', menu_manager::get_status_context());
-$PAGE->requires->js_call_amd('local_extendednav/status', 'init', ['[data-region="status"]']);
+$PAGE->requires->js_call_amd('local_extendednav/status/index', 'init', ['[data-region="status"]']);
 echo $OUTPUT->footer();

@@ -54,7 +54,7 @@ if ($menukey === menu_manager::ACTIVITIES) {
         'originoptions' => $groups['originoptions'],
         'rows' => menu_manager::get_kind_rows('/local/extendednav/manage.php'),
     ]);
-    $PAGE->requires->js_call_amd('local_extendednav/kinds', 'init', ['[data-region="kinds"]']);
+    $PAGE->requires->js_call_amd('local_extendednav/kinds/index', 'init', ['[data-region="kinds"]']);
     $PAGE->requires->js_call_amd('local_extendednav/local/select_menu', 'init');
     echo $OUTPUT->footer();
     die();
@@ -121,5 +121,5 @@ echo $OUTPUT->render_from_template('local_extendednav/manage/page', [
     // The kinds of restriction the menu Restriction of the list offers.
     'restrictions' => \local_extendednav\local\listing\nodes::restriction_options(),
 ]);
-$PAGE->requires->js_call_amd('local_extendednav/manage', 'init', ['[data-region="manage"]']);
+$PAGE->requires->js_call_amd('local_extendednav/manage/index', 'init', ['[data-region="manage"]']);
 echo $OUTPUT->footer();

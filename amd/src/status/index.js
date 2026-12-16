@@ -18,7 +18,7 @@
  * once without reloading the page. Turning the plugin off asks first, since the pages the nodes block are open again; while it
  * is off the switches of the navigations are grey and cannot be pressed, but keep the state each navigation goes back to.
  *
- * @module     local_extendednav/status
+ * @module     local_extendednav/status/index
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
