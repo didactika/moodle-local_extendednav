@@ -245,32 +245,23 @@ const open = (select) => {
             choose(at);
         }
     });
-    // In the capture phase of the window, before Bootstrap looks for the button of every dropdown menu: this one has a select
-    // instead.
-    const keys = (event) => {
-        if (!menu.contains(event.target)) {
-            return;
+    // In the search field the keys write; the arrow down goes to the options and Enter chooses the first one shown.
+    const searchKeys = (event) => {
+        if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            activate(0);
+        } else if (event.key === 'Enter') {
+            event.preventDefault();
+            choose(entries.findIndex((entry) => !entry.button.hidden && !entry.option.disabled));
+        } else if (event.key === 'Escape') {
+            event.preventDefault();
+            close(true);
+        } else if (event.key === 'Tab') {
+            close();
         }
-        if (['ArrowUp', 'ArrowDown', 'Escape'].includes(event.key)) {
-            event.stopPropagation();
-        }
+    };
+    const optionKeys = (event) => {
         const at = entries.findIndex((entry) => entry.button === document.activeElement);
-        // In the search field the keys write; the arrow down goes to the options and Enter chooses the first one shown.
-        if (field && event.target === field) {
-            if (event.key === 'ArrowDown') {
-                event.preventDefault();
-                activate(0);
-            } else if (event.key === 'Enter') {
-                event.preventDefault();
-                choose(entries.findIndex((entry) => !entry.button.hidden && !entry.option.disabled));
-            } else if (event.key === 'Escape') {
-                event.preventDefault();
-                close(true);
-            } else if (event.key === 'Tab') {
-                close();
-            }
-            return;
-        }
         if (field && event.key === 'ArrowUp' && at === entries.findIndex((entry) => !entry.button.hidden)) {
             event.preventDefault();
             field.focus();
@@ -301,6 +292,21 @@ const open = (select) => {
             if (found) {
                 activate(entries.indexOf(found));
             }
+        }
+    };
+    // In the capture phase of the window, before Bootstrap looks for the button of every dropdown menu: this one has a select
+    // instead.
+    const keys = (event) => {
+        if (!menu.contains(event.target)) {
+            return;
+        }
+        if (['ArrowUp', 'ArrowDown', 'Escape'].includes(event.key)) {
+            event.stopPropagation();
+        }
+        if (field && event.target === field) {
+            searchKeys(event);
+        } else {
+            optionKeys(event);
         }
     };
     window.addEventListener('keydown', keys, true);
