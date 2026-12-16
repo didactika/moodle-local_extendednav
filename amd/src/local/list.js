@@ -25,13 +25,13 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
 import Templates from 'core/templates';
 import Pending from 'core/pending';
 import {getString} from 'core/str';
 import {debounce, describeError, fitPageSizes, pageRange, pageSize} from 'local_extendednav/local/ui';
 import {init as initSelectMenus} from 'local_extendednav/local/select_menu';
 import * as checkMenu from 'local_extendednav/local/check_menu';
+import Selectors from 'local_extendednav/local/selectors';
 
 /** Milliseconds a load may take before the skeleton appears, so a fast answer does not flash. */
 const SKELETON_DELAY = 300;
@@ -42,8 +42,8 @@ export default class List {
      *
      * @param {HTMLElement} root Element with data-region="list".
      * @param {Object} options How the list loads and draws its rows.
-     * @param {string} options.method Web service that returns {total, counts, rows}.
-     * @param {Function} options.args Turns the state into the arguments of the web service.
+     * @param {Function} options.fetch Calls the web service that returns {total, counts, rows} (see local/repository).
+     * @param {Function} options.args Turns the state into the arguments of that call.
      * @param {string} options.template Template that draws the rows.
      * @param {Function} [options.context] Turns a response into the context of the template.
      * @param {Object} options.defaults State the list starts from.
@@ -176,7 +176,7 @@ export default class List {
         const skeleton = window.setTimeout(() => this.showSkeleton(), SKELETON_DELAY);
         this.region('tablewrap')?.setAttribute('aria-busy', 'true');
         try {
-            const response = await Ajax.call([{methodname: this.options.method, args: this.options.args(this.state)}])[0];
+            const response = await this.options.fetch(this.options.args(this.state));
             window.clearTimeout(skeleton);
             if (request !== this.request) {
                 return;
@@ -359,7 +359,7 @@ export default class List {
      */
     renderCounts(counts) {
         this.filterMenus().forEach((menu) => checkMenu.paint(menu, this.state[menu.dataset.filter], counts));
-        const reset = this.root.querySelector('[data-region="filters"] [data-action="clearfilters"]');
+        const reset = this.root.querySelector(`${Selectors.regions.filters} ${Selectors.actions.clearfilters}`);
         if (reset) {
             reset.disabled = !this.state.search && !this.filterKeys().some((key) => Boolean(this.state[key]));
         }
@@ -414,14 +414,14 @@ export default class List {
      */
     click(event) {
         const menu = event.target.closest('[data-filter]');
-        if (menu && event.target.closest('[data-menu-toggle]')) {
-            checkMenu.open(menu, menu.querySelector(':scope > .dropdown-menu').hidden);
+        if (menu && event.target.closest(Selectors.menu.toggle)) {
+            checkMenu.open(menu, menu.querySelector(`:scope > ${Selectors.menu.panel}`).hidden);
             return;
         }
-        if (menu && event.target.closest('[data-menu-clear]')) {
+        if (menu && event.target.closest(Selectors.menu.clear)) {
             checkMenu.open(menu, false);
             this.update({[menu.dataset.filter]: '', page: 0});
-            menu.querySelector(':scope > [data-menu-toggle]').focus();
+            menu.querySelector(`:scope > ${Selectors.menu.toggle}`).focus();
             return;
         }
         const sort = event.target.closest('th[data-sort] > .btn');

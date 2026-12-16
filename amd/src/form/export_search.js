@@ -22,7 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
+import {searchExport} from 'local_extendednav/local/repository';
 
 /**
  * Finds the results of a query.
@@ -34,7 +34,7 @@ import Ajax from 'core/ajax';
  */
 export const transport = (selector, query, success, failure) => {
     const kind = document.querySelector(selector)?.dataset.kind || '';
-    Ajax.call([{methodname: 'local_extendednav_search_export', args: {kind, query}}])[0]
+    searchExport(kind, query)
         .then((response) => success(response.results))
         .catch(failure);
 };

@@ -23,6 +23,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Selectors from 'local_extendednav/local/selectors';
+
 /** The width the search keeps beside the filters before they are grouped, in pixels (10rem). */
 const SEARCH_ROOM = 160;
 
@@ -40,8 +42,8 @@ export const init = (toolbar) => {
     }
     const panel = group.querySelector('[data-region="filter-panel"]');
     const head = group.querySelector('[data-region="filter-panel-head"]') || panel;
-    const list = group.querySelector(':scope > .dropdown-menu');
-    const toggle = group.querySelector(':scope > [data-menu-toggle]');
+    const list = group.querySelector(`:scope > ${Selectors.menu.panel}`);
+    const toggle = group.querySelector(`:scope > ${Selectors.menu.toggle}`);
     const state = {grouped: false, needed: 0, count: 0};
 
     const open = (show) => {
@@ -51,13 +53,13 @@ export const init = (toolbar) => {
     toggle.addEventListener('click', () => open(list.hidden));
     // The list of a select inside the group floats outside it; a click there does not close the group.
     document.addEventListener('pointerdown', (event) => {
-        if (event.target instanceof Element && !group.contains(event.target) && !event.target.closest('.dropdown-menu')) {
+        if (event.target instanceof Element && !group.contains(event.target) && !event.target.closest(Selectors.menu.panel)) {
             open(false);
         }
     });
     // Escape closes it in the capture phase of the window, before Bootstrap 5 looks at the keys of every dropdown menu.
     window.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !list.hidden && !panel.querySelector('.dropdown-menu:not([hidden])')) {
+        if (event.key === 'Escape' && !list.hidden && !panel.querySelector(`${Selectors.menu.panel}:not([hidden])`)) {
             event.stopPropagation();
             open(false);
             toggle.focus();
@@ -65,13 +67,13 @@ export const init = (toolbar) => {
     }, true);
 
     const paint = () => {
-        const label = toggle.querySelector('[data-region="menu-label"]');
+        const label = toggle.querySelector(Selectors.menu.label);
         label.textContent = state.count > 0 ? `${label.dataset.label} (${state.count})` : label.dataset.label;
         toggle.classList.toggle('border-primary', state.count > 0);
     };
 
     // While the menus are grouped, the button that clears every filter goes to the head of the group, at its right.
-    const reset = toolbar.querySelector('[data-action="clearfilters"]')?.parentElement;
+    const reset = toolbar.querySelector(Selectors.actions.clearfilters)?.parentElement;
     const resetHome = reset?.parentElement;
 
     const fit = () => {

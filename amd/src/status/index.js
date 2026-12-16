@@ -23,23 +23,14 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
-import {get_strings as getStrings} from 'core/str';
+import {getStrings} from 'core/str';
 import {describeError, toast} from 'local_extendednav/local/ui';
 import {confirmAction} from 'local_extendednav/local/action_dialog';
+import {setEnabled, setPluginEnabled} from 'local_extendednav/local/repository';
+import {loadStrings} from 'local_extendednav/local/strings';
 
-/** Strings of the page, all of local_extendednav. */
+/** Strings of the page. */
 const STRINGS = ['saved', 'status_confirm_title', 'status_confirm', 'status_confirm_yes'];
-
-/**
- * Loads the strings of the page.
- *
- * @returns {Promise<Object>} Each string by its key.
- */
-const loadStrings = async() => {
-    const texts = await getStrings(STRINGS.map((key) => ({key, component: 'local_extendednav'})));
-    return Object.fromEntries(STRINGS.map((key, index) => [key, texts[index]]));
-};
 
 /**
  * Says in the header of each group how many of its navigations are on.
@@ -88,7 +79,7 @@ export const init = async(selector) => {
     if (!page) {
         return;
     }
-    const t = await loadStrings();
+    const t = await loadStrings(STRINGS);
     const plugin = page.querySelector('[data-action="toggleplugin"]');
 
     /**
@@ -99,7 +90,7 @@ export const init = async(selector) => {
     const savePlugin = async(on) => {
         plugin.disabled = true;
         try {
-            await Ajax.call([{methodname: 'local_extendednav_set_plugin_enabled', args: {value: on}}])[0];
+            await setPluginEnabled(on);
             plugin.checked = on;
             paintPlugin(page, on);
             toast(t.saved);
@@ -135,7 +126,7 @@ export const init = async(selector) => {
             const on = input.checked;
             input.disabled = true;
             try {
-                await Ajax.call([{methodname: 'local_extendednav_set_enabled', args: {menu: input.dataset.key, value: on}}])[0];
+                await setEnabled(input.dataset.key, on);
                 toast(t.saved);
                 countGroups(page);
             } catch (error) {

@@ -25,12 +25,12 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
 import Modal from 'core/modal';
 import ModalEvents from 'core/modal_events';
 import Notification from 'core/notification';
 import Templates from 'core/templates';
 import {getString} from 'core/str';
+import {getIcons} from 'local_extendednav/local/repository';
 
 /** @var {Number} Icons added to the grid at a time. */
 const BATCH = 150;
@@ -48,7 +48,7 @@ let icons = null;
  */
 const loadIcons = () => {
     if (icons === null) {
-        icons = Ajax.call([{methodname: 'local_extendednav_get_icons', args: {}}])[0];
+        icons = getIcons();
         icons.catch(() => {
             icons = null;
         });

@@ -22,53 +22,20 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {get_strings as getStrings} from 'core/str';
 import Modal from 'core/modal';
 import Templates from 'core/templates';
+import {init as initDateFilter} from 'local_extendednav/activity/date_filter';
 import List from 'local_extendednav/local/list';
 import {init as fitTables} from 'local_extendednav/local/fit_tables';
 import {init as filterGroup} from 'local_extendednav/local/filter_group';
+import {init as initOriginSelect} from 'local_extendednav/local/origin_select';
+import {getActivity} from 'local_extendednav/local/repository';
+import Selectors from 'local_extendednav/local/selectors';
+import {loadStrings} from 'local_extendednav/local/strings';
 
-/**
- * A day as a date field writes it.
- *
- * @param {Date} date The day.
- * @returns {string} The day, as year-month-day.
- */
-const iso = (date) => [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')]
-    .join('-');
-
-/**
- * The usual periods, counted from today.
- *
- * @returns {Object<string, string[]>} The first and the last day of each period.
- */
-const periods = () => {
-    const today = new Date();
-    const back = (days) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
-    return {
-        today: [iso(today), iso(today)],
-        week: [iso(back(6)), iso(today)],
-        month: [iso(new Date(today.getFullYear(), today.getMonth(), 1)), iso(today)],
-        last30: [iso(back(29)), iso(today)],
-    };
-};
-
-/**
- * Two days that bound a period, never the wrong way round: when the day just chosen passes the other one, the other one moves to
- * it.
- *
- * @param {string} from The first day, or empty.
- * @param {string} to The last day, or empty.
- * @param {string} changed Which of the two was just chosen: from or to.
- * @returns {string[]} The two days, in order.
- */
-const orderedDays = (from, to, changed) => {
-    if (from === '' || to === '' || from <= to) {
-        return [from, to];
-    }
-    return changed === 'from' ? [from, from] : [to, to];
-};
+/** Strings of the page. */
+const STRINGS = ['activity_empty_title', 'activity_empty_text', 'activity_nolog', {key: 'changes_of', param: '{key}'},
+    {key: 'changes_title', param: '{key}'}];
 
 /**
  * Starts the activity log.
@@ -81,65 +48,20 @@ export const init = async(selector) => {
     fitTables();
     const root = document.querySelector(selector);
     const config = JSON.parse(root.dataset.config);
-    const menu = root.querySelector('[data-menu="date"]');
-    const toggle = menu.querySelector('[data-menu-toggle]');
-    const panel = menu.querySelector('.dropdown-menu');
-    const from = menu.querySelector('input[name="datefrom"]');
-    const to = menu.querySelector('input[name="dateto"]');
-    const reset = root.querySelector('[data-region="filters"] [data-action="clearfilters"]');
-    const [range, since, until, emptytitle, emptytext, nolog, changeslabel, changestitle] = await getStrings([
-        {key: 'filter_date_range', component: 'local_extendednav', param: {from: '{from}', to: '{to}'}},
-        {key: 'filter_date_since', component: 'local_extendednav', param: '{n}'},
-        {key: 'filter_date_until', component: 'local_extendednav', param: '{n}'},
-        {key: 'activity_empty_title', component: 'local_extendednav'},
-        {key: 'activity_empty_text', component: 'local_extendednav'},
-        {key: 'activity_nolog', component: 'local_extendednav'},
-        {key: 'changes_of', component: 'local_extendednav', param: '{key}'},
-        {key: 'changes_title', component: 'local_extendednav', param: '{key}'},
-    ]);
+    const filters = root.querySelector(Selectors.regions.filters);
+    const reset = filters.querySelector(Selectors.actions.clearfilters);
+    const t = await loadStrings(STRINGS);
     let haslog = true;
-    // When the menus do not fit beside the search they are grouped in one menu, Filters.
-    const group = filterGroup(root.querySelector('[data-region="filters"]'));
-
-    /**
-     * Opens or closes the menu of the date.
-     *
-     * @param {boolean} show Whether it opens.
-     */
-    const open = (show) => {
-        panel.hidden = !show;
-        toggle.setAttribute('aria-expanded', show ? 'true' : 'false');
-    };
-
     let list = null;
-    // What the menu of the date says: the period chosen, the two days or one of them, tinted with its cross while it narrows
-    // the list; and the button that clears every filter, enabled while any filter is applied.
-    const paint = () => {
-        const state = list.state;
-        const found = Object.entries(periods()).find(([, days]) => days[0] === state.datefrom && days[1] === state.dateto);
-        const label = toggle.querySelector('[data-region="menu-label"]');
-        let text = label.dataset.label;
-        if (found) {
-            text = menu.querySelector(`[data-preset="${found[0]}"]`).textContent.trim();
-        } else if (state.datefrom && state.dateto) {
-            text = range.replace('{from}', state.datefrom).replace('{to}', state.dateto);
-        } else if (state.datefrom) {
-            text = since.replace('{n}', state.datefrom);
-        } else if (state.dateto) {
-            text = until.replace('{n}', state.dateto);
-        }
-        const active = Boolean(state.datefrom || state.dateto);
-        label.textContent = text;
-        toggle.classList.toggle('border-primary', active);
-        menu.querySelector('[data-menu-clear]').hidden = !active;
-        from.value = state.datefrom || '';
-        to.value = state.dateto || '';
-        reset.disabled = !state.search && !state.status && !active;
-        group.count((state.status ? 1 : 0) + (active ? 1 : 0));
-    };
+    // When the menus do not fit beside the search they are grouped in one menu, Filters.
+    const group = filterGroup(filters);
+    const dates = await initDateFilter(root.querySelector('[data-menu="date"]'), {
+        state: () => list.state,
+        change: (days) => list.update({page: 0, ...days}),
+    });
 
     list = new List(root, {
-        method: 'local_extendednav_get_activity',
+        fetch: getActivity,
         template: 'local_extendednav/activity/table',
         defaults: {search: '', status: '', datefrom: '', dateto: '', sort: 'time', direction: 'desc', page: 0, perpage: 12},
         args: (state) => ({
@@ -154,57 +76,24 @@ export const init = async(selector) => {
         }),
         context: (response) => {
             haslog = response.haslog;
-            return {rows: response.rows.map((row) => ({...row, changeslabel: changeslabel.replace('{key}', row.nodekey)}))};
+            return {rows: response.rows.map((row) => ({...row, changeslabel: t.changes_of.replace('{key}', row.nodekey)}))};
         },
         isFiltered: (state) => Boolean(state.search || state.status || state.datefrom || state.dateto),
         cleared: {status: '', datefrom: '', dateto: ''},
-        empty: () => ({icon: 'i/report', title: emptytitle, text: haslog ? emptytext : nolog}),
-        onRender: () => paint(),
+        empty: () => ({
+            icon: 'i/report',
+            title: t.activity_empty_title,
+            text: haslog ? t.activity_empty_text : t.activity_nolog,
+        }),
+        // The button that clears every filter is enabled while any of them is applied.
+        onRender: (response, {state}) => {
+            const dated = dates.paint();
+            reset.disabled = !state.search && !state.status && !dated;
+            group.count((state.status ? 1 : 0) + (dated ? 1 : 0));
+        },
     });
 
-    const change = (changes) => list.update({page: 0, ...changes});
-    toggle.addEventListener('click', () => open(panel.hidden));
-    menu.addEventListener('click', (event) => {
-        const preset = event.target.closest('[data-preset]');
-        if (preset) {
-            const [first, last] = periods()[preset.dataset.preset];
-            open(false);
-            change({datefrom: first, dateto: last});
-        }
-    });
-    from.addEventListener('change', () => {
-        const [first, last] = orderedDays(from.value, list.state.dateto || '', 'from');
-        change({datefrom: first, dateto: last});
-    });
-    to.addEventListener('change', () => {
-        const [first, last] = orderedDays(list.state.datefrom || '', to.value, 'to');
-        change({datefrom: first, dateto: last});
-    });
-    menu.querySelector('[data-menu-clear]').addEventListener('click', () => {
-        open(false);
-        change({datefrom: '', dateto: ''});
-        toggle.focus();
-    });
-    // The menu closes with a press outside it, never with the one on its own button, and with Escape in the capture phase,
-    // before Bootstrap 5 looks at the keys of every dropdown menu.
-    document.addEventListener('pointerdown', (event) => {
-        if (event.target instanceof Node && !menu.contains(event.target)) {
-            open(false);
-        }
-    });
-    window.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !panel.hidden) {
-            event.stopPropagation();
-            open(false);
-            toggle.focus();
-        }
-    }, true);
-    root.closest('[data-region="activity"]')?.addEventListener('change', (event) => {
-        const select = event.target.closest('[data-region="originselect"]');
-        if (select?.value) {
-            window.location.assign(select.value);
-        }
-    });
+    initOriginSelect(root.closest('[data-region="activity"]'));
 
     // The fields of a change open the dialog that gives each one before and after.
     root.addEventListener('click', async(event) => {
@@ -214,7 +103,7 @@ export const init = async(selector) => {
             return;
         }
         const modal = await Modal.create({
-            title: changestitle.replace('{key}', row.nodekey),
+            title: t.changes_title.replace('{key}', row.nodekey),
             body: Templates.render('local_extendednav/activity/changes', {changes: row.changes, time: row.time, user: row.user}),
             removeOnClose: true,
         });
