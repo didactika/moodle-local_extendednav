@@ -23,7 +23,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
+import {setEnabled} from 'local_extendednav/local/repository';
 import {describeError, toast} from 'local_extendednav/local/ui';
 
 /**
@@ -59,7 +59,7 @@ export const init = (page, menu, strings) => {
         const on = button.getAttribute('aria-pressed') !== 'true';
         button.disabled = true;
         try {
-            await Ajax.call([{methodname: 'local_extendednav_set_enabled', args: {menu, value: on}}])[0];
+            await setEnabled(menu, on);
             paint(button, on, strings);
             // The column of the navigations says which are off.
             const item = page.querySelector(`[data-region="origins"] .list-group-item.active`);

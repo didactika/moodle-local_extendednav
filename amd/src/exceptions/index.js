@@ -22,9 +22,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {get_strings as getStrings} from 'core/str';
 import List from 'local_extendednav/local/list';
 import {init as fitTables} from 'local_extendednav/local/fit_tables';
+import {getExceptions} from 'local_extendednav/local/repository';
+import {loadStrings} from 'local_extendednav/local/strings';
 
 /**
  * Starts the overview.
@@ -35,23 +36,19 @@ import {init as fitTables} from 'local_extendednav/local/fit_tables';
 export const init = async(selector) => {
     fitTables();
     const root = document.querySelector(selector);
-    const [title, text, open] = await getStrings([
-        {key: 'exceptions_empty_title', component: 'local_extendednav'},
-        {key: 'exceptions_empty_text', component: 'local_extendednav'},
-        {key: 'exceptions_open', component: 'local_extendednav'},
-    ]);
+    const t = await loadStrings(['exceptions_empty_title', 'exceptions_empty_text', 'exceptions_open']);
     const list = new List(root, {
-        method: 'local_extendednav_get_exceptions',
+        fetch: getExceptions,
         template: 'local_extendednav/exceptions/table',
         defaults: {search: '', kind: '', page: 0, perpage: 12},
         args: (state) => ({search: state.search, kind: state.kind, page: state.page, perpage: state.perpage || 12}),
         context: (response) => ({
             rows: response.rows.map((row) => ({
                 ...row,
-                openlabel: open.replace('{$a}', row.name),
+                openlabel: t.exceptions_open.replace('{$a}', row.name),
             })),
         }),
-        empty: () => ({icon: 'i/withsubcat', title, text}),
+        empty: () => ({icon: 'i/withsubcat', title: t.exceptions_empty_title, text: t.exceptions_empty_text}),
     });
     await list.init();
     return list;

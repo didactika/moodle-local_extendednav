@@ -23,6 +23,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Selectors from 'local_extendednav/local/selectors';
+
 /**
  * Wires a menu.
  *
@@ -31,8 +33,8 @@
  * @returns {Function} Opens or closes it, given whether it shows.
  */
 export const init = (menu, onOpen) => {
-    const popup = menu.querySelector(':scope > .dropdown-menu');
-    const toggle = menu.querySelector(':scope > [data-menu-toggle]');
+    const popup = menu.querySelector(`:scope > ${Selectors.menu.panel}`);
+    const toggle = menu.querySelector(`:scope > ${Selectors.menu.toggle}`);
     const open = (show) => {
         popup.hidden = !show;
         toggle.setAttribute('aria-expanded', show ? 'true' : 'false');

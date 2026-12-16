@@ -24,13 +24,15 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
-import {get_strings as getStrings} from 'core/str';
 import List from 'local_extendednav/local/list';
 import {describeError, toast} from 'local_extendednav/local/ui';
 import {init as fitTables} from 'local_extendednav/local/fit_tables';
 import {init as filterGroup} from 'local_extendednav/local/filter_group';
+import {init as initOriginSelect} from 'local_extendednav/local/origin_select';
 import {init as popupMenu} from 'local_extendednav/local/popup_menu';
+import {discoverNodes, getNodes, moveNode, placeNodes} from 'local_extendednav/local/repository';
+import Selectors from 'local_extendednav/local/selectors';
+import {loadStrings} from 'local_extendednav/local/strings';
 import {init as initActions} from 'local_extendednav/manage/actions';
 import {init as enableDragging} from 'local_extendednav/manage/dragging';
 import {init as initPower} from 'local_extendednav/manage/power';
@@ -44,21 +46,8 @@ const STRINGS = ['drag_node_named', 'drag_nodes_named', 'navigation_on_help', 'n
     'tree_top', 'hide_nodes_title', 'hide_nodes_text', 'hide_nodes_admins', 'hide_nodes_admins_help',
     'hide_nodes_block', 'hide_nodes_block_help', 'show_nodes_title',
     'show_nodes_text', 'skipped_nodes', 'skipped_more', 'nodes_count_label', 'nodes_found', 'restrictions_title', 'edit_node',
-    'discover_done', 'discover_none'];
-const CORE_STRINGS = ['delete', 'show', 'hide'];
-
-/**
- * Loads the strings of the page.
- *
- * @returns {Promise<Object>} Each string by its key.
- */
-const loadStrings = async() => {
-    const keys = [...STRINGS, ...CORE_STRINGS];
-    const component = (key) => (CORE_STRINGS.includes(key) ? 'moodle' : 'local_extendednav');
-    const texts = await getStrings(keys.map((key) => ({key, component: component(key)})));
-    return Object.fromEntries(keys.map((key, index) => [key, texts[index]]));
-};
-
+    'discover_done', 'discover_none',
+    ...['delete', 'show', 'hide'].map((key) => ({key, component: 'moodle'}))];
 /**
  * The address of the form of a node, for the scope of the page.
  *
@@ -91,21 +80,19 @@ export const init = async(selector) => {
     const page = document.querySelector(selector);
     const config = JSON.parse(page.dataset.config);
     const root = page.querySelector('[data-region="list"]');
-    const t = await loadStrings();
+    const t = await loadStrings(STRINGS);
     const named = (text, name) => text.replace('{$a}', name);
     const scope = {menu: config.menu, contextid: config.contextid};
-    const call = (methodname, args) => Ajax.call([{methodname, args: {...scope, ...args}}])[0];
     let actions = null;
     let group = null;
 
     const list = new List(root, {
-        method: 'local_extendednav_get_nodes',
+        fetch: getNodes,
         template: 'local_extendednav/list/nodes_table',
         // The whole list is drawn, so it can be ordered: a navigation has tens of nodes, a level of the tree a few more.
         defaults: {search: '', status: '', origin: '', restriction: '', parent: '', page: 0, perpage: 0},
         args: (state) => ({
-            menu: config.menu,
-            contextid: config.contextid,
+            ...scope,
             search: state.search,
             visibility: state.status,
             origin: state.origin,
@@ -150,11 +137,13 @@ export const init = async(selector) => {
                     || instance.state.restriction));
             enableDragging(instance.region('tablewrap'), {
                 selectedKeys: () => instance.selectedRows().map((row) => row.nodekey),
-                place: (nodekeys, beforekey, afterkey) => change(() => call('local_extendednav_place_node',
-                    {nodekeys, beforekey, afterkey}), nodekeys.length),
+                place: (nodekeys, beforekey, afterkey) => change(
+                    () => placeNodes(scope, nodekeys, beforekey, afterkey),
+                    nodekeys.length
+                ),
                 move: async(nodekey, direction) => {
-                    await change(() => call('local_extendednav_move_node', {nodekey, direction}));
-                    root.querySelector(`tr[data-key="${nodekey}"] [data-region="handle"]`)?.focus();
+                    await change(() => moveNode(scope, nodekey, direction));
+                    root.querySelector(`tr[data-key="${nodekey}"] ${Selectors.regions.handle}`)?.focus();
                 },
             });
         },
@@ -206,7 +195,7 @@ export const init = async(selector) => {
     const discover = async(button) => {
         button.disabled = true;
         try {
-            const result = await Ajax.call([{methodname: 'local_extendednav_discover_nodes', args: {menu: config.menu}}])[0];
+            const result = await discoverNodes(config.menu);
             await list.load();
             toast(result.activities ? t.discover_done.replace('{$a->found}', result.found)
                 .replace('{$a->activities}', result.activities) : t.discover_none);
@@ -236,21 +225,14 @@ export const init = async(selector) => {
             list.update({parent: button.dataset.key, search: '', page: 0});
         }
     });
-    // Each select of the navigations (the one of a narrow screen, the one of the kinds of activity) opens the one chosen.
-    page.addEventListener('change', (event) => {
-        const select = event.target.closest('[data-region="originselect"]');
-        if (select?.value) {
-            window.location.assign(select.value);
-        }
-    });
-
+    initOriginSelect(page);
     initPower(page, config.menu, {onhelp: t.navigation_on_help, offhelp: t.navigation_off_help, saved: t.saved});
     const exportmenu = page.querySelector('[data-menu="export"]');
     if (exportmenu) {
         popupMenu(exportmenu);
     }
     // The menus of the filters are grouped in one menu, Filters, when they do not fit beside the search.
-    group = filterGroup(root.querySelector('[data-region="filters"]'));
+    group = filterGroup(root.querySelector(Selectors.regions.filters));
 
     await list.init();
     return list;
