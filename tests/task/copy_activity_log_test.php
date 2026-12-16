@@ -50,6 +50,14 @@ final class copy_activity_log_test extends \advanced_testcase {
     }
 
     /**
+     * Asks for the entries before now to be copied, as the upgrade does.
+     */
+    private function start(): void {
+        set_config(copy_activity_log::PENDING, time(), 'local_extendednav');
+        \core\task\manager::queue_adhoc_task(new copy_activity_log(), true);
+    }
+
+    /**
      * Empties both logs.
      */
     private function prepare(): void {
@@ -70,7 +78,7 @@ final class copy_activity_log_test extends \advanced_testcase {
         $this->prepare();
         $this->standard([400, 30, 30, 2]);
         $this->standard([30], ['component' => 'core', 'eventname' => '\core\event\user_loggedin', 'action' => 'loggedin']);
-        copy_activity_log::start(time());
+        $this->start();
         // An entry from after the plugin started to keep its own is already there.
         $this->standard([-1]);
         $this->assertTrue(copy_activity_log::is_pending());
@@ -95,7 +103,7 @@ final class copy_activity_log_test extends \advanced_testcase {
 
         $this->prepare();
         $this->standard([40, 3, 1]);
-        copy_activity_log::start(time());
+        $this->start();
         $this->assertSame(0, copy_activity_log::copy(time() - 1));
         $this->assertTrue(copy_activity_log::is_pending());
 
@@ -113,7 +121,7 @@ final class copy_activity_log_test extends \advanced_testcase {
 
         $this->prepare();
         $this->standard([5]);
-        copy_activity_log::start(time());
+        $this->start();
         $this->assertCount(1, \core\task\manager::get_adhoc_tasks(copy_activity_log::class));
 
         $this->expectOutputRegex('/1 entries copied/');
@@ -133,7 +141,7 @@ final class copy_activity_log_test extends \advanced_testcase {
         $this->standard([400, 10]);
         set_config(clean_activity_log::ENABLED, 1, 'local_extendednav');
         set_config(clean_activity_log::RETENTION, 100 * DAYSECS, 'local_extendednav');
-        copy_activity_log::start(time());
+        $this->start();
 
         $this->assertSame(1, copy_activity_log::copy());
         $this->assertSame(1, $DB->count_records(log::TABLE));
@@ -146,7 +154,7 @@ final class copy_activity_log_test extends \advanced_testcase {
     public function test_a_day_of_many_entries(): void {
         $this->prepare();
         $this->standard(array_fill(0, copy_activity_log::BATCH + 5, 3));
-        copy_activity_log::start(time());
+        $this->start();
 
         $this->assertSame(copy_activity_log::BATCH + 5, copy_activity_log::copy());
     }

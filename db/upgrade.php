@@ -225,7 +225,7 @@ function xmldb_local_extendednav_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112611, 'local', 'extendednav');
     }
 
-    if ($oldversion < 2026121601) {
+    if ($oldversion < 2026112615) {
         // The activity log has a table of its own, with an index on the navigation and the time: the log of Moodle has every action
         // of the site and none on either, so reading it took longer as the site grew.
         $dbman = $DB->get_manager();
@@ -246,15 +246,18 @@ function xmldb_local_extendednav_upgrade($oldversion) {
         if (!$dbman->table_exists($table)) {
             $dbman->create_table($table);
             // From now on the entries are written there; a task copies the ones from before, however long the log of Moodle is.
-            \local_extendednav\task\copy_activity_log::start(time());
+            if ($dbman->table_exists('logstore_standard_log')) {
+                set_config('logcopy_before', time(), 'local_extendednav');
+                \core\task\manager::queue_adhoc_task(new \local_extendednav\task\copy_activity_log(), true);
+            }
         }
         // How far the clean-up had read the log of Moodle, which it no longer reads.
         unset_config('logretention_done', 'local_extendednav');
 
-        upgrade_plugin_savepoint(true, 2026121601, 'local', 'extendednav');
+        upgrade_plugin_savepoint(true, 2026112615, 'local', 'extendednav');
     }
 
-    if ($oldversion < 2026121602) {
+    if ($oldversion < 2026112616) {
         // What a row of a category, a course, an activity or a user keeps following from around it: a context that only moves a
         // node no longer copies every node of the navigation. A task then finds out what the rows already there inherit.
         $dbman = $DB->get_manager();
@@ -263,10 +266,12 @@ function xmldb_local_extendednav_upgrade($oldversion) {
         if (!$dbman->field_exists($table, $field)) {
             $dbman->add_field($table, $field);
         }
-        \local_extendednav\local\node\repository::purge();
-        \local_extendednav\task\settle_exceptions::start();
+        cache_helper::purge_by_definition('local_extendednav', 'nodes');
+        if ($DB->record_exists_select('local_extendednav', 'contextid <> 0')) {
+            \core\task\manager::queue_adhoc_task(new \local_extendednav\task\settle_exceptions(), true);
+        }
 
-        upgrade_plugin_savepoint(true, 2026121602, 'local', 'extendednav');
+        upgrade_plugin_savepoint(true, 2026112616, 'local', 'extendednav');
     }
 
     return true;
