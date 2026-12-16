@@ -36,6 +36,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - After the upgrade, a task removes the copies of earlier versions that are still equal to the node they inherit, and keeps the order. A copy made before the site changed the node cannot be told from a change made on purpose, and stays until Go back is used. The files and the backups of earlier versions are read the same way.
 - Deleting a category, a course or an activity deletes the exceptions it had, which stayed in the database, and the list of the kinds of activity no longer counts them. The task of the upgrade removes the ones left by earlier versions.
 - In the overview of the exceptions, All shows every row: the list drew the first twelve, said that it showed all of them and offered no next page.
+- The arrows and Escape in the menu of a select, such as Rows per page, no longer leave an error of Bootstrap in the console of the browser, from Moodle 5.0.
 - On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
 
 ## [2.1.0-m405] - 2026-11-26
