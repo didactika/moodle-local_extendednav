@@ -32,7 +32,7 @@ use local_extendednav\local\node\log;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class copy_activity_log extends \core\task\adhoc_task {
-    /** @var string Setting with the time the entries are still to be copied up to; there is none once they all are. */
+    /** @var string Setting with the time the entries are still to be copied up to, set by the upgrade; none once they all are. */
     public const PENDING = 'logcopy_before';
 
     /** @var int Width of each piece of time read, in seconds. */
@@ -51,20 +51,6 @@ class copy_activity_log extends \core\task\adhoc_task {
      */
     public function get_name(): string {
         return get_string('task_copy_activity_log', 'local_extendednav');
-    }
-
-    /**
-     * Asks for the entries before a time to be copied.
-     *
-     * @param int $before The plugin keeps its own entries from this time on.
-     */
-    public static function start(int $before): void {
-        global $DB;
-
-        if ($DB->get_manager()->table_exists('logstore_standard_log')) {
-            set_config(self::PENDING, $before, 'local_extendednav');
-            \core\task\manager::queue_adhoc_task(new self(), true);
-        }
     }
 
     /**

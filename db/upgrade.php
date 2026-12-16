@@ -246,7 +246,10 @@ function xmldb_local_extendednav_upgrade($oldversion) {
         if (!$dbman->table_exists($table)) {
             $dbman->create_table($table);
             // From now on the entries are written there; a task copies the ones from before, however long the log of Moodle is.
-            \local_extendednav\task\copy_activity_log::start(time());
+            if ($dbman->table_exists('logstore_standard_log')) {
+                set_config('logcopy_before', time(), 'local_extendednav');
+                \core\task\manager::queue_adhoc_task(new \local_extendednav\task\copy_activity_log(), true);
+            }
         }
         // How far the clean-up had read the log of Moodle, which it no longer reads.
         unset_config('logretention_done', 'local_extendednav');
@@ -263,8 +266,10 @@ function xmldb_local_extendednav_upgrade($oldversion) {
         if (!$dbman->field_exists($table, $field)) {
             $dbman->add_field($table, $field);
         }
-        \local_extendednav\local\node\repository::purge();
-        \local_extendednav\task\settle_exceptions::start();
+        cache_helper::purge_by_definition('local_extendednav', 'nodes');
+        if ($DB->record_exists_select('local_extendednav', 'contextid <> 0')) {
+            \core\task\manager::queue_adhoc_task(new \local_extendednav\task\settle_exceptions(), true);
+        }
 
         upgrade_plugin_savepoint(true, 2026112716, 'local', 'extendednav');
     }
