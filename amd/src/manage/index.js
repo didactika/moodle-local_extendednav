@@ -25,6 +25,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Pending from 'core/pending';
 import List from 'local_extendednav/local/list';
 import {describeError, toast} from 'local_extendednav/local/ui';
 import {init as fitTables} from 'local_extendednav/local/fit_tables';
@@ -50,6 +51,7 @@ const STRINGS = ['drag_node_named', 'drag_nodes_named', 'navigation_on_help', 'n
     'show_nodes_text', 'skipped_nodes', 'skipped_more', 'nodes_count_label', 'nodes_found', 'restrictions_title', 'edit_node',
     'discover_done', 'discover_none', 'order_reset_title', 'order_reset_text',
     ...['delete', 'show', 'hide'].map((key) => ({key, component: 'moodle'}))];
+
 /**
  * The address of the form of a node, for the scope of the page.
  *
@@ -179,6 +181,7 @@ export const init = async(selector) => {
      * @returns {Promise<void>}
      */
     const findNodes = async(button) => {
+        const pending = new Pending('local_extendednav/manage:findnodes');
         button.disabled = true;
         try {
             await fetch(button.dataset.url, {credentials: 'same-origin'});
@@ -187,6 +190,8 @@ export const init = async(selector) => {
         } catch (error) {
             toast(describeError(error), 'danger');
             button.disabled = false;
+        } finally {
+            pending.resolve();
         }
     };
 
