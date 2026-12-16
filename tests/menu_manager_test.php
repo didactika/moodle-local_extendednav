@@ -92,7 +92,6 @@ final class menu_manager_test extends \advanced_testcase {
         $listed = 0;
         foreach ($context['groups'] as $group) {
             $this->assertNotEmpty($group['rows']);
-            $this->assertNotEmpty($group['countlabel']);
             foreach ($group['rows'] as $row) {
                 $rows[$row['key']] = $row;
                 $listed++;

@@ -27,6 +27,7 @@ use local_extendednav\local\listing\nodes;
 use local_extendednav\local\navigation\context_scope;
 use local_extendednav\local\navigation\sample_page;
 use local_extendednav\menu_manager;
+use local_extendednav\output\screen;
 
 require_once(__DIR__ . '/../../config.php');
 
@@ -75,48 +76,44 @@ if ($scope->is_user()) {
 // Moving a file in and out of the preferences of one user belongs to whoever manages the navigation of the site.
 $canfiles = $scope->is_user() ? has_capability('local/extendednav:manage', context_system::instance()) : $scope->can_manage();
 
-$groups = menu_manager::get_origin_groups($menukey, '/local/extendednav/context.php', ['contextid' => $contextid], $menus);
+$params = ['menu' => $menukey, 'contextid' => $contextid];
 $sample = sample_page::for_navigation($menukey);
+$address = static fn(string $script): string => (new moodle_url('/local/extendednav/' . $script, $params))->out(false);
+if ($scope->is_user()) {
+    $description = $scope->is_current_user() ? 'personal_preferences_desc' : 'personal_preferences_desc_of';
+} else {
+    $description = 'context_desc';
+}
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('local_extendednav/manage/page', [
-    'id' => 'len-nodes',
-    'config' => json_encode([
-        'menu' => $menukey,
-        'contextid' => $contextid,
-        'tree' => nodes::is_tree($menukey),
-        'treetop' => $menu->get_name(),
-        // Hiding from administrators and blocking the address restrict a node: they take the capability of the restrictions.
-        'canrestrict' => $scope->can('changeconditions'),
-        'sampleurl' => $sample ? $sample->out(false) : '',
-    ]),
+echo (new screen('ManageNodes', [
+    'menu' => $menukey,
+    'contextid' => $contextid,
+    'scope' => $scope->kind(),
     'name' => $menu->get_name(),
-    'origins' => $groups['origins'],
-    'originoptions' => $groups['originoptions'],
-    'sitewide' => false,
+    'description' => get_string($description, 'local_extendednav', $scope->name()),
+    'origins' => menu_manager::get_origins($menukey, '/local/extendednav/context.php', ['contextid' => $contextid], $menus),
     // A select, so the list keeps the width of the page beside the index of the course.
     'compact' => true,
-    // An activity has one navigation: there is nothing to choose.
-    'single' => count($menus) === 1,
-    'scopename' => $scope->name(),
-    'scope' => $scope->kind(),
-    'description' => $scope->is_user() ? get_string(
-        $scope->is_current_user() ? 'personal_preferences_desc' : 'personal_preferences_desc_of',
-        'local_extendednav',
-        $scope->name()
-    ) : '',
-    // Adding, importing and exporting take the capabilities that change the navigations of the context.
-    'canadd' => $scope->can('addnodes'),
+    'tree' => nodes::is_tree($menukey),
+    // Hiding from administrators and blocking the address restrict a node: they take the capability of the restrictions.
+    'canrestrict' => $scope->can('changeconditions'),
+    'candiscover' => false,
     'canorder' => $scope->can('changeorder'),
-    'addurl' => (new moodle_url('/local/extendednav/edit.php', ['menu' => $menukey, 'contextid' => $contextid]))->out(false),
-    // What this category, course or activity changes, to a file and from one.
-    'importurl' => $canfiles
-        ? (new moodle_url('/local/extendednav/import.php', ['menu' => $menukey, 'contextid' => $contextid]))->out(false) : '',
-    'exporturl' => $canfiles || !$scope->is_user()
-        ? (new moodle_url('/local/extendednav/export.php', ['menu' => $menukey, 'contextid' => $contextid]))->out(false) : '',
-    'searchlabel' => get_string('search_nodes', 'local_extendednav'),
+    'enabled' => true,
+    'pluginoff' => false,
+    'urls' => [
+        // Adding, importing and exporting take the capabilities that change the navigations of the context.
+        'add' => $scope->can('addnodes') ? $address('edit.php') : '',
+        'edit' => $address('edit.php'),
+        // What this category, course or activity changes, to a file and from one.
+        'import' => $canfiles ? $address('import.php') : '',
+        'export' => $canfiles || !$scope->is_user() ? $address('export.php') : '',
+        'status' => '',
+        'exceptions' => '',
+        'sample' => $sample ? $sample->out(false) : '',
+    ],
     // The kinds of restriction the menu Restriction of the list offers.
-    'restrictions' => \local_extendednav\local\listing\nodes::restriction_options(),
-]);
-$PAGE->requires->js_call_amd('local_extendednav/manage/index', 'init', ['[data-region="manage"]']);
+    'restrictions' => nodes::restriction_options(),
+], ['region' => 'manage', 'scope' => $scope->kind()]))->render();
 echo $OUTPUT->footer();

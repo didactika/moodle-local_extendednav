@@ -23,12 +23,13 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use local_extendednav\output\screen;
+
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
 admin_externalpage_setup('local_extendednav_exceptions');
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('local_extendednav/exceptions/page', ['id' => 'len-exceptions']);
-$PAGE->requires->js_call_amd('local_extendednav/exceptions/index', 'init', ['#len-exceptions']);
+echo (new screen('Exceptions', [], ['region' => 'exceptions']))->render();
 echo $OUTPUT->footer();

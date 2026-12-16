@@ -120,7 +120,7 @@ class menu_manager {
      * Returns what the page of the state shows: the switch of the whole plugin, and every navigation with its own switch, in
      * groups as the column of the navigations orders them; the kinds of activity the site does not use come last, folded.
      *
-     * @return array Context of the template local_extendednav/status/page.
+     * @return array What the component Status receives: pluginenabled, upgradepending and groups.
      */
     public static function get_status_context(): array {
         $row = static function (string $key): ?array {
@@ -155,13 +155,6 @@ class menu_manager {
                 'rows' => $rows([\local_extendednav\menu\admintree::KEY])],
         ];
         $groups = array_values(array_filter($groups, static fn(array $group): bool => !empty($group['rows'])));
-        foreach ($groups as &$group) {
-            $group['countlabel'] = get_string('status_group_count', 'local_extendednav', (object)[
-                'on' => count(array_filter($group['rows'], static fn(array $entry): bool => $entry['enabled'])),
-                'count' => count($group['rows']),
-            ]);
-        }
-        unset($group);
 
         return [
             'pluginenabled' => (bool)get_config('local_extendednav', 'enable_plugin'),
@@ -244,9 +237,9 @@ class menu_manager {
      * @param string $script Page the links open, such as /local/extendednav/manage.php.
      * @param array $params Other parameters of the links, such as the context of a category or a course.
      * @param string[]|null $only The navigations listed, or null for all of them.
-     * @return array The entries of the column (origins) and the options of the select (originoptions).
+     * @return array[] The entries, each with its key, its names, its address, its icon and whether it is the one shown and is off.
      */
-    public static function get_origin_groups(string $current, string $script, array $params = [], ?array $only = null): array {
+    public static function get_origins(string $current, string $script, array $params = [], ?array $only = null): array {
         $item = static function (string $key) use ($current, $script, $params, $only): ?array {
             $menu = self::get_menu($key);
             if ($menu === null || ($only !== null && !in_array($key, $only, true))) {
@@ -286,9 +279,6 @@ class menu_manager {
                 'off' => false,
             ];
         }
-        $origins = array_merge($origins, $items(['admin']));
-        $options = array_map(static fn(array $entry): array => ['name' => $entry['short'], 'url' => $entry['url'],
-            'selected' => $entry['active']], $origins);
-        return ['origins' => $origins, 'originoptions' => $options];
+        return array_merge($origins, $items(['admin']));
     }
 }

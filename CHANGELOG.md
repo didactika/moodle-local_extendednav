@@ -22,6 +22,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - The overview of the exceptions says, in each navigation, how many nodes a category, a course or an activity changes or adds, and apart whether it changes their order. The web service local_extendednav_get_exceptions returns both (ordered and changes), and its counts leave out the nodes that are only moved.
 - Go back, on a node of a category, a course or an activity, keeps the place of the node when the order is its own.
 - An exported node of a category, a course, an activity or a user says what it inherits (inherits): what the node is, when it is only moved, or its place, when it is only changed.
+- The navigation status, the exceptions, the kinds of activity, the activity log and the management of the nodes are drawn with React, as Moodle 5.3 draws its own screens. They look and work as before. Their AMD modules and their templates are gone, so a theme that overrode one of those templates no longer changes the screen. The form of a node and the changes in Moodle's own menus stay in AMD.
 - The list of the kinds of activity comes in pages, loaded by the new web service local_extendednav_get_kinds, like the other lists of the plugin, and its search looks in every page.
 - The activity log has a table of its own, local_extendednav_log, with an index on the navigation and the time, instead of reading the log of Moodle, which has every action of the site and no index on the plugin: the longer the log of the site, the longer the page took to load. It records the changes even while the standard log is off, so local_extendednav_get_activity always returns haslog as true. An upgrade only creates the table; a task then copies the earlier changes from the log of Moodle, the newest first and a part in each run of cron, and the page says so until it ends. Nothing is deleted from the log of Moodle.
 - The clean-up of the activity log deletes the entries of the plugin's table only; the events in the log of Moodle follow the retention of that log.
@@ -36,6 +37,8 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - After the upgrade, a task removes the copies of earlier versions that are still equal to the node they inherit, and keeps the order. A copy made before the site changed the node cannot be told from a change made on purpose, and stays until Go back is used. The files and the backups of earlier versions are read the same way.
 - Deleting a category, a course or an activity deletes the exceptions it had, which stayed in the database, and the list of the kinds of activity no longer counts them. The task of the upgrade removes the ones left by earlier versions.
 - In the overview of the exceptions, All shows every row: the list drew the first twelve, said that it showed all of them and offered no next page.
+- The arrows and Escape in the menu of a select, such as Rows per page, no longer leave an error of Bootstrap in the console of the browser.
+- The keyboard focus is no longer lost when a navigation is turned on or off, a level is opened or Clear filters is used.
 - On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
 
 ## [2.1.0-m503] - 2026-11-26
