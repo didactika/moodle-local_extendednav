@@ -77,7 +77,8 @@ class repository {
      *
      * A node can be set for the whole site and, as an exception, for a category or a course, and everything inside
      * it. The node of the context nearest to the page wins, so a course can differ from its category and the category
-     * from the site. Nothing but the cache is read when the menu has no exception, which is the usual case.
+     * from the site. A context that only moves nodes sets their order and nothing else, see {@see inheritance}. Nothing
+     * but the cache is read when the menu has no exception, which is the usual case.
      *
      * @param string $menu Menu key.
      * @param \context $context Context of the page.
@@ -95,14 +96,7 @@ class repository {
             if (!isset($withexceptions[$contextid])) {
                 continue;
             }
-            $exceptions = self::get_exceptions($menu, (int)$contextid);
-            foreach ($exceptions as $node) {
-                $nodes[$node->nodekey] = $node;
-            }
-            // The context that sets any node sets the order of the navigation.
-            $order = array_map(static fn(\stdClass $node): string => $node->nodekey, $exceptions);
-            $nodes = array_replace(array_flip($order), $nodes);
-            $nodes = array_filter($nodes, static fn($node): bool => $node instanceof \stdClass);
+            $nodes = inheritance::apply($nodes, self::get_exceptions($menu, (int)$contextid));
         }
         return $nodes;
     }
@@ -133,7 +127,8 @@ class repository {
     }
 
     /**
-     * Returns the exceptions one context sets in a menu, ordered by sortorder and id.
+     * Returns the rows one context has in a menu, ordered by sortorder and id: the nodes it changes or adds, and the ones it only
+     * gives a place, see {@see inheritance::with_content()}.
      *
      * @param string $menu Menu key.
      * @param int $contextid Context id.

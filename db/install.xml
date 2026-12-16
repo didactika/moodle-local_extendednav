@@ -25,6 +25,7 @@
         <FIELD NAME="placement" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Where a secondary navigation node goes: 0 = where Moodle puts it, 1 = always in the More menu, 2 = never in the More menu"/>
         <FIELD NAME="hideadmins" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 to hide the node from site administrators too. By default an administrator sees every node"/>
         <FIELD NAME="availability" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Conditions of the node as Moodle's Restrict access writes them (JSON), or null when it has none"/>
+        <FIELD NAME="inherits" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="What a row of a context keeps following from around it: 0 = nothing, 1 = what the node is, as the row only moves it, 2 = its place, as the row only changes it"/>
         <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>

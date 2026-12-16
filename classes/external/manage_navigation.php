@@ -24,6 +24,7 @@ use local_extendednav\local\io\exporter;
 use local_extendednav\local\io\importer;
 use local_extendednav\local\listing\nodes;
 use local_extendednav\local\navigation\context_scope;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
 use local_extendednav\local\node\validator;
@@ -140,7 +141,8 @@ final class manage_navigation extends node_service {
         }
         $fields = array_filter($params['fields'], static fn($value): bool => $value !== null);
 
-        $existing = $contextid ? array_column(repository::get_exceptions($menu, $contextid), null, 'nodekey')
+        $existing = $contextid
+            ? array_column(inheritance::with_content(repository::get_exceptions($menu, $contextid)), null, 'nodekey')
             : repository::get_menu_nodes_by_key($menu);
         $current = $existing[$params['nodekey']] ?? null;
         $native = $navigation->is_native($params['nodekey']);
@@ -178,14 +180,14 @@ final class manage_navigation extends node_service {
         }
         if ($current !== null) {
             $record->id = $current->id;
-            $saved = manager::update($record);
-            $created = false;
+        }
+        if ($contextid) {
+            $saved = manager::save_scoped($record);
+            // A node left as the context inherits it gets no row.
+            $created = $current === null && (int)$saved->contextid === $contextid;
         } else {
-            if ($base !== null) {
-                $record->sortorder = $base->sortorder;
-            }
-            $saved = manager::create($record);
-            $created = true;
+            $saved = $current !== null ? manager::update($record) : manager::create($record);
+            $created = $current === null;
         }
         repository::purge();
         return ['id' => (int)$saved->id, 'created' => $created, 'warnings' => array_values($result['warnings'] ?? [])];
@@ -198,7 +200,7 @@ final class manage_navigation extends node_service {
      */
     public static function save_node_returns(): external_single_structure {
         return new external_single_structure([
-            'id' => new external_value(PARAM_INT, 'Row of the node.'),
+            'id' => new external_value(PARAM_INT, 'Row of the node: the one inherited when the context changes nothing in it.'),
             'created' => new external_value(PARAM_BOOL, 'Whether the row is new.'),
             'warnings' => new external_multiple_structure(new external_value(PARAM_TEXT, 'Warning.')),
         ]);

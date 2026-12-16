@@ -17,11 +17,12 @@
 namespace local_extendednav\local\listing;
 
 use local_extendednav\local\navigation\context_scope;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\menu_manager;
 
 /**
- * One page of the categories and courses that change a navigation: how many nodes each changes in each navigation, and the
- * page where it is done. The list is read in one query per page, however many exceptions the site has.
+ * One page of the categories and courses that change a navigation: how many nodes each changes in each navigation, whether it
+ * changes their order, and the page where it is done. The list is read in one query per page, however many exceptions the site has.
  *
  * @package    local_extendednav
  * @copyright  2026 Didactika.org
@@ -75,7 +76,7 @@ final class exceptions {
 
         $perpage = $perpage === 0 ? max($total, 1) : min(max($perpage, 1), self::MAX_PAGE_SIZE);
         $records = $DB->get_records_sql(
-            "SELECT n.contextid, ctx.contextlevel, ctx.instanceid, ctx.path, COUNT(1) AS total
+            "SELECT n.contextid, ctx.contextlevel, ctx.instanceid, ctx.path
                FROM $from
               WHERE $where
            GROUP BY n.contextid, ctx.contextlevel, ctx.instanceid, ctx.path
@@ -85,20 +86,22 @@ final class exceptions {
             $perpage
         );
 
-        // The nodes each context of the page changes in each navigation, in one query for the whole page.
+        // What each context of the page changes in each navigation, in one query for the whole page: the nodes it changes or
+        // adds, and the ones it only moves, which say that the order is its own.
         $bymenu = [];
         if ($records) {
             [$insql, $inparams] = $DB->get_in_or_equal(array_keys($records), SQL_PARAMS_NAMED, 'ctx');
             $counted = $DB->get_recordset_sql(
-                "SELECT contextid, menu, COUNT(1) AS nodes
+                "SELECT contextid, menu, SUM(CASE WHEN inherits = :content1 THEN 0 ELSE 1 END) AS nodes,
+                        SUM(CASE WHEN inherits = :content2 THEN 1 ELSE 0 END) AS moved
                    FROM {local_extendednav}
                   WHERE contextid $insql
                GROUP BY contextid, menu
                ORDER BY contextid, menu",
-                $inparams
+                $inparams + ['content1' => inheritance::CONTENT, 'content2' => inheritance::CONTENT]
             );
             foreach ($counted as $count) {
-                $bymenu[(int)$count->contextid][$count->menu] = (int)$count->nodes;
+                $bymenu[(int)$count->contextid][$count->menu] = [(int)$count->nodes, (int)$count->moved > 0];
             }
             $counted->close();
         }
@@ -134,12 +137,16 @@ final class exceptions {
                 continue;
             }
             $navigations = [];
-            foreach ($bymenu[(int)$record->contextid] ?? [] as $menukey => $count) {
+            $nodes = 0;
+            foreach ($bymenu[(int)$record->contextid] ?? [] as $menukey => [$count, $ordered]) {
+                $nodes += $count;
                 $menu = menu_manager::get_menu($menukey);
                 if ($menu !== null) {
                     $navigations[] = [
                         'name' => $menu->get_short_name(),
                         'count' => $count,
+                        'ordered' => $ordered,
+                        'changes' => self::changes($count, $ordered),
                         'url' => $scope->url($menukey)->out(false),
                     ];
                 }
@@ -151,12 +158,31 @@ final class exceptions {
                 'kind' => $scope->kind(),
                 'icon' => $scope->is_activity() ? 'monologo' : ($scope->is_course() ? 'i/course' : 'i/withsubcat'),
                 'component' => $scope->is_activity() ? 'mod_' . $scope->cm()->modname : 'core',
-                'total' => (int)$record->total,
+                'total' => $nodes,
                 'navigations' => $navigations,
                 'url' => $scope->url()->out(false),
             ];
         }
         return ['total' => $total, 'counts' => $counts, 'rows' => $rows];
+    }
+
+    /**
+     * Says what a context changes in a navigation.
+     *
+     * @param int $count Nodes it changes or adds.
+     * @param bool $ordered Whether it has an order of its own.
+     * @return string[] A text for each kind of change.
+     */
+    private static function changes(int $count, bool $ordered): array {
+        $changes = [];
+        if ($count > 0) {
+            $changes[] = $count === 1 ? get_string('exceptions_node', 'local_extendednav')
+                : get_string('exceptions_nodes', 'local_extendednav', $count);
+        }
+        if ($ordered) {
+            $changes[] = get_string('exceptions_order', 'local_extendednav');
+        }
+        return $changes;
     }
 
     /**

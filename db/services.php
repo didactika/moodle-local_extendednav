@@ -112,6 +112,14 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/extendednav:manage',
     ],
+    'local_extendednav_reset_order' => [
+        'classname' => \local_extendednav\external\change_nodes::class,
+        'methodname' => 'reset_order',
+        'description' => 'Takes away the order a category, a course, an activity or a user gave a navigation.',
+        'type' => 'write',
+        'ajax' => true,
+        'capabilities' => 'local/extendednav:manage',
+    ],
     'local_extendednav_set_enabled' => [
         'classname' => \local_extendednav\external\change_nodes::class,
         'methodname' => 'set_enabled',

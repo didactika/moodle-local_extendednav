@@ -27,6 +27,7 @@ use local_extendednav\local\navigation\access_guard;
 use local_extendednav\local\navigation\context_scope;
 use local_extendednav\local\node\access;
 use local_extendednav\local\node\display;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\listing\nodes;
 use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
@@ -46,6 +47,12 @@ $node = $id ? $DB->get_record('local_extendednav', ['id' => $id], '*', MUST_EXIS
 if ($node) {
     $menukey = $node->menu;
     $contextid = (int)$node->contextid;
+    if (inheritance::of($node) === inheritance::CONTENT) {
+        // The row only gives the node its place: the form starts from the node the context sees.
+        $nodekey = (string)$node->nodekey;
+        $node = null;
+        $id = 0;
+    }
 }
 $menu = menu_manager::get_menu($menukey);
 if ($menu === null) {
@@ -78,7 +85,7 @@ if ($scope !== null) {
 }
 
 // A node that a category or a course only inherits is changed with an exception: the form starts from the node it sees, and
-// saving it gives the scope a row of its own.
+// saving it gives the scope a row of its own, unless nothing was changed.
 $inherited = null;
 if ($node === null && $contextid !== 0 && $nodekey !== '') {
     $inherited = nodes::get_scope_nodes($menukey, $contextid)[$nodekey] ?? null;
@@ -129,14 +136,17 @@ if ($form->is_cancelled()) {
         $record->$field = $source ? ($source->$field ?? null) : null;
     }
 
-    if ($node) {
+    if ($contextid !== 0) {
+        $record->id = $node ? $node->id : 0;
+        manager::save_scoped($record);
+    } else if ($node) {
         $record->id = $node->id;
         manager::update($record);
-        if ($contextid === 0 && (string)($record->parentkey ?? '') !== (string)($node->parentkey ?? '')) {
+        if ((string)($record->parentkey ?? '') !== (string)($node->parentkey ?? '')) {
             manager::place_after_parent_change($node, (string)($record->parentkey ?? ''));
         }
         // Keep submenu items attached when a parent is renamed.
-        if ($contextid === 0 && $record->nodekey !== $node->nodekey) {
+        if ($record->nodekey !== $node->nodekey) {
             $children = $DB->get_records(
                 'local_extendednav',
                 ['menu' => $menukey, 'parentkey' => $node->nodekey, 'contextid' => 0]
@@ -146,9 +156,6 @@ if ($form->is_cancelled()) {
             }
         }
     } else {
-        if ($inherited) {
-            $record->sortorder = $inherited->sortorder;
-        }
         manager::create($record);
     }
 
