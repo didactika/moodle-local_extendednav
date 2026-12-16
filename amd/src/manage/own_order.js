@@ -26,6 +26,12 @@ import {confirmAction} from 'local_extendednav/local/action_dialog';
 import {resetOrder} from 'local_extendednav/local/repository';
 import {toast} from 'local_extendednav/local/ui';
 
+/** The parts of the page the module works on. */
+const Selectors = {
+    notice: '[data-region="ownorder"]',
+    reset: '[data-action="resetorder"]',
+};
+
 /**
  * Wires the notice, when the page has one.
  *
@@ -37,8 +43,8 @@ import {toast} from 'local_extendednav/local/ui';
  * @returns {{paint: Function}} Shows or hides the notice for a response of the list.
  */
 export const init = ({page, list, scope, t}) => {
-    const notice = page.querySelector('[data-region="ownorder"]');
-    const button = notice?.querySelector('[data-action="resetorder"]');
+    const notice = page.querySelector(Selectors.notice);
+    const button = notice?.querySelector(Selectors.reset);
     button?.addEventListener('click', () => confirmAction({
         title: t.order_reset_title,
         text: t.order_reset_text,
