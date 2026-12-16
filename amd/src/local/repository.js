@@ -107,6 +107,14 @@ export const placeNodes = (scope, nodekeys, beforekey, afterkey) => call('place_
     {...scope, nodekeys, beforekey, afterkey});
 
 /**
+ * Takes away the order a context gave a navigation.
+ *
+ * @param {Object} scope The navigation and its context.
+ * @returns {Promise<Object>}
+ */
+export const resetOrder = (scope) => call('reset_order', scope);
+
+/**
  * Looks at the activities of one kind for the items of their navigation.
  *
  * @param {string} menu The navigation of the kind.

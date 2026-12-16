@@ -32,6 +32,7 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\node\log;
 
 /**
@@ -61,6 +62,7 @@ class provider implements
             'nodekey' => 'privacy:metadata:local_extendednav:nodekey',
             'visibility' => 'privacy:metadata:local_extendednav:visibility',
             'parentkey' => 'privacy:metadata:local_extendednav:parentkey',
+            'inherits' => 'privacy:metadata:local_extendednav:inherits',
             'sortorder' => 'privacy:metadata:local_extendednav:sortorder',
             'timemodified' => 'privacy:metadata:local_extendednav:timemodified',
         ], 'privacy:metadata:local_extendednav');
@@ -130,11 +132,14 @@ class provider implements
                 'local_extendednav',
                 ['contextid' => $context->id],
                 'sortorder',
-                'nodekey, visibility, parentkey, sortorder, timemodified'
+                'nodekey, visibility, parentkey, inherits, sortorder, timemodified'
             );
             $data = array_map(static fn(\stdClass $row): \stdClass => (object)[
                 'item' => $row->nodekey,
-                'shown' => transform::yesno((int)$row->visibility !== 0),
+                // An item the user only moved is shown, and in its section, as the site sets.
+                'onlymoved' => transform::yesno(inheritance::of($row) === inheritance::CONTENT),
+                'shown' => inheritance::of($row) === inheritance::CONTENT ? ''
+                    : transform::yesno((int)$row->visibility !== 0),
                 'section' => (string)$row->parentkey,
                 'position' => (int)$row->sortorder,
                 'timemodified' => transform::datetime($row->timemodified),

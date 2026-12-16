@@ -20,6 +20,7 @@ use local_extendednav\menu_manager;
 use local_extendednav\local\listing\nodes;
 use local_extendednav\local\navigation\access_guard;
 use local_extendednav\local\node\access;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
 use local_extendednav\local\node\validator;
@@ -206,6 +207,14 @@ class importer {
         }
         $count($scopedrecords);
         manager::save_many($scopedrecords);
+        // A node of the file equal to the one its context inherits is no exception; a file that does not say what its nodes
+        // inherit, of a version up to 2.1.0 or of the whole site, has them too.
+        if ($scopedrecords) {
+            inheritance::settle(array_map(
+                static fn(\stdClass $record): array => [$record->menu, $record->contextid],
+                $scopedrecords
+            ), true);
+        }
         if (access_guard::check_fallbacks(repository::get_all()) === access_guard::FALLBACKS_BLOCKED_FOR_SOME) {
             $warnings[] = get_string('warn_fallbacks_blocked_for_some', 'local_extendednav');
         }
@@ -334,6 +343,9 @@ class importer {
             $values = self::restricted_by_conditions($values);
             $record = manager::prepare($values, $menukey);
             $record->contextid = $contextid;
+            $inherits = (int)($item['inherits'] ?? inheritance::NOTHING);
+            $record->inherits = in_array($inherits, [inheritance::CONTENT, inheritance::PLACE], true)
+                ? $inherits : inheritance::NOTHING;
             $label = $menukey . '@' . $item['scope'] . '/' . $record->nodekey;
 
             // The key of a node of a category or a course repeats the one of the site on purpose: it is checked against its own.
@@ -352,9 +364,13 @@ class importer {
                 $counts['skipped']++;
                 continue;
             }
-            $others = array_column($others, null, 'nodekey');
+            $others = array_column(inheritance::with_content($others), null, 'nodekey');
             unset($others[$record->nodekey]);
+            // A node that only has its place here has nothing else to check than its key.
             $result = validator::validate($record, $others);
+            if ($record->inherits === inheritance::CONTENT) {
+                $result = ['errors' => array_intersect_key($result['errors'], ['menu' => 1, 'nodekey' => 1]), 'warnings' => []];
+            }
             foreach ($result['errors'] as $field => $message) {
                 $errors[] = $label . ' (' . $field . '): ' . $message;
             }

@@ -254,5 +254,20 @@ function xmldb_local_extendednav_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121601, 'local', 'extendednav');
     }
 
+    if ($oldversion < 2026121602) {
+        // What a row of a category, a course, an activity or a user keeps following from around it: a context that only moves a
+        // node no longer copies every node of the navigation. A task then finds out what the rows already there inherit.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_extendednav');
+        $field = new xmldb_field('inherits', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'availability');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        \local_extendednav\local\node\repository::purge();
+        \local_extendednav\task\settle_exceptions::start();
+
+        upgrade_plugin_savepoint(true, 2026121602, 'local', 'extendednav');
+    }
+
     return true;
 }

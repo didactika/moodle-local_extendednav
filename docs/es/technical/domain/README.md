@@ -60,7 +60,7 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 | RN-010 | En la administración del sitio cada categoría y cada página, a cualquier profundidad, se puede renombrar, ocultar y ordenar; un enlace del plugin va en una categoría; sus nodos también se ocultan a los administradores de forma predeterminada. | Node, Menu | `admintree::apply` |
 | RN-011 | Un administrador del sitio ve todos los nodos, salvo que el plugin o el nodo se lo oculten también a los administradores. | Node, Role | `access::is_allowed` |
 | RN-012 | Para cada nodo gana el ámbito más cercano a la página: el curso, luego las categorías que lo rodean y luego el sitio. | Node, Scope | `repository::get_scoped_nodes` |
-| RN-013 | Cuando un ámbito cambia el orden de un nodo, fija el orden de toda su navegación. | Node, Scope | `repository::get_scoped_nodes` |
+| RN-013 | Cuando un ámbito mueve un nodo, fija el orden de toda su navegación y nada más: los nodos que no cambia siguen lo que lo rodea. | Node, Scope | `inheritance::apply`, `manager::save_order` |
 | RN-014 | Eliminar un nodo del sitio elimina sus excepciones. | Node, Scope | `manager::delete` |
 | RN-015 | Un nodo visible para todos se muestra a todos. Un nodo restringido necesita roles, restricciones de acceso (la restricción de acceso de Moodle) o ambos, y se muestra solo cuando los que tiene permiten verlo al usuario; un nodo de un curso se comprueba en ese curso. Los roles y las restricciones que un nodo visible para todos conserva de antes no se usan. | Node, Role, Condition | `access::is_allowed_by_rules`, `availability::allows`, `validator::validate` |
 | RN-016 | Las fechas de las restricciones hacen que un nodo esté programado antes de su inicio y finalizado después de su fin; aparece y desaparece por sí solo. | Node, Condition | `availability::period` |
@@ -87,6 +87,7 @@ La posición vertical de una entidad expresa su importancia para el objetivo del
 | RN-036 | En una categoría, un curso o una actividad cada tipo de cambio tiene su propia capacidad; un usuario tiene solo las de organizar su propia página. | Scope | `context_scope::can` |
 | RN-037 | Los cambios de antes de que el plugin guardara su propio registro se copian una sola vez desde el registro de Moodle, que solo se lee. | ActivityRecord | `copy_activity_log::copy` |
 | RN-038 | Eliminar los datos de un usuario conserva sus entradas del registro de actividad, sin el usuario ni su dirección. | ActivityRecord | `provider::delete_data_for_user` |
+| RN-039 | Un nodo de un ámbito igual al que hereda no es una excepción y no conserva fila. | Node, Scope | `inheritance::drop_content`, `inheritance::settle` |
 
 ## Ciclos de vida
 

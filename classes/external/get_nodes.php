@@ -137,6 +137,7 @@ final class get_nodes extends node_service {
             ] + self::restriction_counts()),
             'rows' => new external_multiple_structure(self::row_structure()),
             'reorderable' => new external_value(PARAM_BOOL, 'Whether the list can be reordered as it is.'),
+            'ownorder' => new external_value(PARAM_BOOL, 'Whether the scope gives the navigation an order of its own.'),
             'path' => new external_multiple_structure(new external_single_structure([
                 'key' => new external_value(PARAM_ALPHANUMEXT, 'Key of a category.'),
                 'title' => new external_value(PARAM_RAW, 'Title of the category.'),

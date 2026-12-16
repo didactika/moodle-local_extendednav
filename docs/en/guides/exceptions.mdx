@@ -41,25 +41,30 @@ The fields and buttons of a change that the person may not make are not shown. G
 
 ## See every exception
 
-In **Site administration > Appearance > Extended navigation > Exceptions**, the list shows every category, course and activity that changes a navigation, with the number of nodes it changes in each one. An activity shows its course and categories under its name. Search by the name of a category or a course (an activity is found by its course), narrow the list to categories, courses or activities, and select one to open its page. The Preferences that each user arranges are theirs and are not listed here.
+In **Site administration > Appearance > Extended navigation > Exceptions**, the list shows every category, course and activity that changes a navigation, with the number of nodes it changes or adds in each one and, when it moves any, **Order changed**. An activity shows its course and categories under its name. Search by the name of a category or a course (an activity is found by its course), narrow the list to categories, courses or activities, and select one to open its page. The Preferences that each user arranges are theirs and are not listed here.
 
 <Screenshot src="asset:exceptions-overview.webp" alt="The list of the categories, courses and activities that change a navigation" caption="Every exception of the site, in one list." url="/local/extendednav/exceptions.php" />
 
 ## Make an exception
 
-The list shows what the pages of the category, the course or the activity show: the nodes of the site and the ones it inherits. Change a node as you would for the site: hide it, move it or edit it. The first change of a node gives the category, the course or the activity a row of its own, which starts as a copy of the node it replaces. The row shows **Exception**; a node that comes from a category around it shows **Inherited**.
+The list shows what the pages of the category, the course or the activity show: the nodes of the site and the ones it inherits. Change a node as you would for the site: hide it, move it or edit it. A node that is changed shows **Exception** and stops following the site; a node that comes from a category around it shows **Inherited**. The nodes that are not changed keep following the site: if the site renames or hides one, the course shows it.
 
 - The nearest scope wins: the activity over its course, the course over its category, and the category over the site.
-- When a category or a course changes the order of any node, it sets the order of its whole navigation.
+- When a category or a course moves any node, it sets the order of its whole navigation and nothing else: no node becomes an exception, and the list says that the order is its own.
+- A node left as the site has it, such as one hidden and shown again, is no longer an exception.
 - A node added for a course exists only there.
 
 ## Go back to the site
 
-The button at the end of the row of an exception (**Go back**) removes the changes of the category, the course or the activity for that node, and its navigation follows the site again. Deleting a node of the site removes its exceptions too.
+The button at the end of the row of an exception (**Go back**) removes the changes of the category, the course or the activity for that node, which follows the site again and keeps its place. To give up the order, select **Go back to the inherited order**, above the list; what was changed in each node stays. Deleting a node of the site removes its exceptions too.
 
 ## Backups and restores
 
-The exceptions of a **course** and of its **activities** are part of the course: they go in the backup of the course, or of the activity, and come back when it is restored, also as a new course or into another one. The groups, the groupings, the dates, the grade items and the activities of their conditions are matched to the ones restored. A node that the course or the activity already changes is kept as it is. A backup made with a version before 2.0, which had a single navigation for every activity, gives each node to the kinds of activity that have it.
+The exceptions of a **course** and of its **activities** are part of the course: they go in the backup of the course, or of the activity, and come back when it is restored, also as a new course or into another one. The groups, the groupings, the dates, the grade items and the activities of their conditions are matched to the ones restored. A node that the course or the activity already changes is kept as it is. A backup made with a version before 2.0, which had a single navigation for every activity, gives each node to the kinds of activity that have it. The backups of the versions up to 2.1.0 hold a copy of every node of a course that moved one: the copies equal to the nodes of the site are not restored as exceptions.
+
+## Exceptions from earlier versions
+
+Up to version 2.1.0, moving one node of a course copied every node of its navigation, and the copies stopped following the site. After the upgrade, a task removes the copies that are still equal to the node of the site and keeps the order. A copy that is different, because the site changed the node later, cannot be told from a change made on purpose: it stays as an exception, and **Go back** removes it.
 
 The site decides whether they go in a backup and come back with a restore. In **Site administration > Courses > Backups**, **General backup defaults** has **Include the navigation changes** and **General restore defaults** has **Restore the navigation changes**; both are on by default.
 

@@ -21,6 +21,7 @@ use local_extendednav\menu_manager;
 use local_extendednav\local\node\access;
 use local_extendednav\local\node\availability;
 use local_extendednav\local\node\icon;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
 use local_extendednav\local\node\text;
@@ -86,7 +87,7 @@ class nodes {
      * @param int $perpage Rows in a page, 0 for all of them.
      * @param string $origin native (nodes of Moodle) and custom (nodes added), separated by commas, or empty for both.
      * @param string $restriction Kinds of restriction (see RESTRICTIONS), separated by commas: the nodes with any of them.
-     * @return array With total, counts, rows, reorderable and path.
+     * @return array With total, counts, rows, reorderable, ownorder and path.
      */
     public static function get(
         string $menukey,
@@ -213,6 +214,7 @@ class nodes {
             'counts' => $counts,
             'rows' => $rows,
             'reorderable' => $reorderable,
+            'ownorder' => inheritance::has_order($menukey, $contextid),
             'path' => $path,
         ];
     }

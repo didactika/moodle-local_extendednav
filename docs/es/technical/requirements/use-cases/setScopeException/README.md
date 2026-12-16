@@ -41,7 +41,7 @@ A veces una categoría, un curso o una actividad necesitan otro orden, otros nom
 
 ## Postcondiciones
 
-- Éxito: la categoría o el curso tiene filas propias, y sus páginas las muestran.
+- Éxito: la categoría o el curso tiene filas con lo que cambia, y sus páginas las muestran.
 - Fallo: el ámbito sigue al sitio.
 
 ## Flujo principal
@@ -50,8 +50,9 @@ A veces una categoría, un curso o una actividad necesitan otro orden, otros nom
 | --- | --- | --- |
 | 1 | Abre **Se aplica a** y busca una categoría, un curso o una actividad. | Lista los ámbitos que tienen cambios y los que encuentra la búsqueda. |
 | 2 | Elige el ámbito. | Lista lo que muestran sus páginas: los nodos del sitio y los que hereda, marcados como excepción o heredado. |
-| 3 | Oculta, mueve o edita un nodo. | Si no la tiene, hace una fila del ámbito como copia del nodo al que sustituye, y la cambia. |
-| 4 | Vuelve al sitio para un nodo. | Elimina la fila del ámbito, y el nodo vuelve a ser el del sitio. |
+| 3 | Oculta, mueve o edita un nodo. | Guarda en una fila del ámbito solo lo que cambia: el nodo cuando se oculta o se edita, los lugares de los nodos cuando se mueve uno. Un nodo que queda como el heredado no conserva fila. |
+| 4 | Vuelve al sitio para un nodo. | Quita lo que el ámbito cambia en el nodo, que vuelve a ser el del sitio, en su lugar. |
+| 5 | Vuelve al orden heredado. | Quita los lugares que fija el ámbito y conserva lo que cambia en cada nodo. |
 
 ## Flujos alternativos
 
@@ -67,9 +68,10 @@ A veces una categoría, un curso o una actividad necesitan otro orden, otros nom
 | ID | Regla |
 | --- | --- |
 | RN-012 | Para cada nodo gana el ámbito más cercano a la página: el curso, luego las categorías que lo rodean y luego el sitio. |
-| RN-013 | Cuando un ámbito cambia el orden de un nodo, fija el orden de toda su navegación. |
+| RN-013 | Cuando un ámbito mueve un nodo, fija el orden de toda su navegación y nada más: los nodos que no cambia siguen lo que lo rodea. |
 | RN-014 | Eliminar un nodo del sitio elimina sus excepciones. |
 | RN-036 | En una categoría, un curso o una actividad cada tipo de cambio tiene su propia capacidad; un usuario tiene solo las de organizar su propia página. |
+| RN-039 | Un nodo de un ámbito igual al que hereda no es una excepción y no conserva fila. |
 
 ## Especificación
 

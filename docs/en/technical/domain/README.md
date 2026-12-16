@@ -60,7 +60,7 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-010 | In the site administration every category and page, at any depth, can be renamed, hidden and ordered; a link of the plugin goes in a category; its nodes are hidden from administrators too by default. | Node, Menu | `admintree::apply` |
 | RN-011 | A site administrator sees every node, unless the plugin or the node hides it from administrators too. | Node, Role | `access::is_allowed` |
 | RN-012 | The nearest scope to a page wins for each node: the course, then the categories around it, then the site. | Node, Scope | `repository::get_scoped_nodes` |
-| RN-013 | When a scope changes the order of any node, it sets the order of its whole navigation. | Node, Scope | `repository::get_scoped_nodes` |
+| RN-013 | When a scope moves any node, it sets the order of its whole navigation and nothing else: the nodes it does not change keep following what is around it. | Node, Scope | `inheritance::apply`, `manager::save_order` |
 | RN-014 | Deleting a node of the site deletes its exceptions. | Node, Scope | `manager::delete` |
 | RN-015 | A node visible to everyone is shown to everyone. A restricted node needs roles, access restrictions (Moodle's Restrict access) or both, and is shown only when the ones it has all let the user see it; a node of a course is checked in that course. The roles and restrictions a node visible to everyone keeps from before are not used. | Node, Role, Condition | `access::is_allowed_by_rules`, `availability::allows`, `validator::validate` |
 | RN-016 | The dates of the restrictions make a node scheduled before its start and ended after its end; it appears and disappears on its own. | Node, Condition | `availability::period` |
@@ -87,6 +87,7 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-036 | In a category, a course or an activity each kind of change has its own capability; a user holds only the ones to arrange their own page. | Scope | `context_scope::can` |
 | RN-037 | The changes from before the plugin kept its own log are copied once from the log of Moodle, which is only read. | ActivityRecord | `copy_activity_log::copy` |
 | RN-038 | Deleting the data of a user keeps their entries of the activity log, without the user and their address. | ActivityRecord | `provider::delete_data_for_user` |
+| RN-039 | A node of a scope equal to the one it inherits is not an exception and keeps no row. | Node, Scope | `inheritance::drop_content`, `inheritance::settle` |
 
 ## Lifecycles
 

@@ -15,9 +15,10 @@
 
 /**
  * The management page. It wires the parts, each in its own module: the list of the nodes (local/list), their order by dragging
- * (manage/dragging), the actions on them (manage/actions), the breadcrumb of the site administration (manage/tree_path), the
- * button that turns the navigation on or off (manage/power) and the menu of the exports. Every action
- * changes the page in place through a web service; nothing reloads it but the choice of another navigation or scope.
+ * (manage/dragging), the actions on them (manage/actions), the notice of an order of its own (manage/own_order), the
+ * breadcrumb of the site administration (manage/tree_path), the button that turns the navigation on or off (manage/power) and
+ * the menu of the exports. Every action changes the page in place through a web service; nothing reloads it but the choice of
+ * another navigation or scope.
  *
  * @module     local_extendednav/manage/index
  * @copyright  2026 Didactika.org
@@ -35,6 +36,7 @@ import Selectors from 'local_extendednav/local/selectors';
 import {loadStrings} from 'local_extendednav/local/strings';
 import {init as initActions} from 'local_extendednav/manage/actions';
 import {init as enableDragging} from 'local_extendednav/manage/dragging';
+import {init as initOwnOrder} from 'local_extendednav/manage/own_order';
 import {init as initPower} from 'local_extendednav/manage/power';
 import {render as renderPath} from 'local_extendednav/manage/tree_path';
 
@@ -46,7 +48,7 @@ const STRINGS = ['drag_node_named', 'drag_nodes_named', 'navigation_on_help', 'n
     'tree_top', 'hide_nodes_title', 'hide_nodes_text', 'hide_nodes_admins', 'hide_nodes_admins_help',
     'hide_nodes_block', 'hide_nodes_block_help', 'show_nodes_title',
     'show_nodes_text', 'skipped_nodes', 'skipped_more', 'nodes_count_label', 'nodes_found', 'restrictions_title', 'edit_node',
-    'discover_done', 'discover_none',
+    'discover_done', 'discover_none', 'order_reset_title', 'order_reset_text',
     ...['delete', 'show', 'hide'].map((key) => ({key, component: 'moodle'}))];
 /**
  * The address of the form of a node, for the scope of the page.
@@ -85,6 +87,7 @@ export const init = async(selector) => {
     const scope = {menu: config.menu, contextid: config.contextid};
     let actions = null;
     let group = null;
+    let ownorder = null;
 
     const list = new List(root, {
         fetch: getNodes,
@@ -122,6 +125,7 @@ export const init = async(selector) => {
             ? {icon: 'i/folder', title: t.empty_level_title, text: t.empty_level_text}
             : {icon: 't/hide', title: t.empty_nodes_title, text: t.empty_nodes_text, sampleurl: config.sampleurl}),
         onRender: (response, instance) => {
+            ownorder?.paint(response);
             group?.count(['status', 'origin', 'restriction'].filter((key) => instance.state[key]).length);
             // In the site administration, Add node starts in the category open.
             const add = page.querySelector('[data-action="addnode"]');
@@ -207,6 +211,7 @@ export const init = async(selector) => {
     };
 
     actions = initActions({root, list, config, t});
+    ownorder = initOwnOrder({page, list, scope, t});
     // The button that looks for the items of a kind of activity is in the head of the page, above the list.
     page.querySelector('[data-action="discover"]')?.addEventListener('click', (event) => discover(event.currentTarget));
     root.addEventListener('click', (event) => {

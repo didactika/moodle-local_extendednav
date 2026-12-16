@@ -22,6 +22,8 @@ Diseño: [README](../../../design/use-cases/setScopeException/README.md)
 | `get_scopes` | servicio web | `classes/external/get_scopes.php` | sí |
 | `repository` | clase | `classes/local/node/repository.php` | sí |
 | `manager` | clase | `classes/local/node/manager.php` | sí |
+| `inheritance` | clase | `classes/local/node/inheritance.php` | sí |
+| `settle_exceptions` | tarea | `classes/task/settle_exceptions.php` | sí |
 | Menú del ámbito | AMD | `amd/src/manage/index.js` | sí |
 
 ## Pruebas
@@ -32,5 +34,8 @@ Diseño: [README](../../../design/use-cases/setScopeException/README.md)
 | Una excepción deja el sitio como está | flujo principal | `tests/local/node/scope_test.php` |
 | Mover en un ámbito | RN-013 | `tests/local/node/scope_test.php` |
 | Eliminar un nodo | RN-014 | `tests/local/node/scope_test.php` |
+| Lo que no cambia nada no es una excepción | RN-013, RN-039 | `tests/local/node/inheritance_test.php` |
+| Las copias de versiones anteriores | RN-039 | `tests/local/node/inheritance_test.php` |
+| El orden en una copia de seguridad | RN-017 | `tests/backup_test.php` |
 | Los ámbitos de una navegación | flujo principal | `tests/external/node_services_test.php` |
 | Exportar e importar una excepción | flujo principal | `tests/local/io/importer_scope_test.php` |

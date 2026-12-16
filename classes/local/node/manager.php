@@ -242,7 +242,8 @@ class manager {
         repository::purge();
 
         foreach ($records as $key => $record) {
-            if (isset($unchanged[$key])) {
+            // A row that only gives a node its place changes no node.
+            if (isset($unchanged[$key]) || inheritance::of($saved[$key]) === inheritance::CONTENT) {
                 continue;
             }
             $before = !empty($record->id) ? ($current[(int)$record->id] ?? null) : null;
@@ -260,7 +261,7 @@ class manager {
      * @return bool
      */
     private static function same(\stdClass $row, \stdClass $record): bool {
-        foreach ([...self::EDITABLE_FIELDS, 'contextid', 'sortorder', 'parentkey'] as $field) {
+        foreach ([...self::EDITABLE_FIELDS, 'contextid', 'sortorder', 'parentkey', 'inherits'] as $field) {
             if (!property_exists($record, $field)) {
                 continue;
             }
@@ -596,7 +597,7 @@ class manager {
      * Returns the row a node has in a context, making it as a copy of the node the context sees when it has none.
      *
      * A category or a course changes a node of the site, or of a category around it, with an exception: a row of its own
-     * that starts as a copy of the node it replaces and is changed from there.
+     * that starts as a copy of the node it replaces and is changed from there. The node keeps the place it has.
      *
      * @param string $menu Menu key.
      * @param string $nodekey Node key.
@@ -607,7 +608,7 @@ class manager {
         global $DB;
 
         $row = $DB->get_record('local_extendednav', ['menu' => $menu, 'nodekey' => $nodekey, 'contextid' => $contextid]);
-        if ($row) {
+        if ($row && ($contextid === 0 || inheritance::of($row) !== inheritance::CONTENT)) {
             return $row;
         }
         if ($contextid === 0) {
@@ -618,6 +619,14 @@ class manager {
         $copy = $seen === null ? self::prepare($defaults, $menu) : clone $seen;
         unset($copy->id, $copy->timecreated, $copy->timemodified);
         $copy->contextid = $contextid;
+        if ($row) {
+            // The context only moved the node: its row takes what the node is, and keeps the place.
+            $copy->id = $row->id;
+            $copy->sortorder = $row->sortorder;
+            $copy->inherits = inheritance::NOTHING;
+            return self::update($copy, false);
+        }
+        $copy->inherits = $seen === null ? inheritance::NOTHING : inheritance::PLACE;
         $copy->sortorder = $seen === null ? null : $seen->sortorder;
         if ($copy->sortorder === null) {
             unset($copy->sortorder);
@@ -646,6 +655,9 @@ class manager {
         int $blockaccess = -1
     ): int {
         $changed = 0;
+        if ($contextid !== 0) {
+            inheritance::settle([[$menu, $contextid]]);
+        }
         foreach (array_unique($nodekeys) as $nodekey) {
             $row = self::ensure_row($menu, (string)$nodekey, $contextid);
             if (access::is_protected($row)) {
@@ -675,7 +687,51 @@ class manager {
             self::update((object)$values);
             $changed++;
         }
+        if ($contextid !== 0) {
+            // A node left as the one around is no exception: hidden and shown again, or protected.
+            inheritance::drop_content($menu, $contextid, array_map('strval', $nodekeys), true);
+        }
         return $changed;
+    }
+
+    /**
+     * Saves a node of a category, a course, an activity or a user, as its form does. A node left as the one around is no
+     * exception: it gets no row, and loses the one it had.
+     *
+     * @param \stdClass $record Record from {@see prepare()} with its context, and the id of its row when the context has one.
+     * @return \stdClass The node the context has now: its own row, or the one it inherits.
+     */
+    public static function save_scoped(\stdClass $record): \stdClass {
+        global $DB;
+
+        $menu = (string)$record->menu;
+        $contextid = (int)$record->contextid;
+        $nodekey = (string)$record->nodekey;
+        inheritance::settle([[$menu, $contextid]]);
+        $inherited = inheritance::inherited($menu, $contextid)[$nodekey] ?? null;
+        // The row can be gone, when it was a copy of the node around, or only give the node its place.
+        $row = empty($record->id) ? false : $DB->get_record('local_extendednav', ['id' => $record->id]);
+        $row = $row ?: $DB->get_record(
+            'local_extendednav',
+            ['menu' => $menu, 'nodekey' => $nodekey, 'contextid' => $contextid]
+        );
+        $record = clone $record;
+        unset($record->id);
+        if ($row) {
+            $record->id = self::ensure_row($menu, (string)$row->nodekey, $contextid)->id;
+            unset($record->sortorder);
+            self::update($record);
+        } else if ($inherited !== null && inheritance::is_same($record, $inherited)) {
+            return $inherited;
+        } else {
+            $record->inherits = $inherited === null ? inheritance::NOTHING : inheritance::PLACE;
+            if ($inherited !== null) {
+                $record->sortorder = $inherited->sortorder;
+            }
+            self::create($record);
+        }
+        inheritance::drop_content($menu, $contextid, [$nodekey], true);
+        return nodes::get_scope_nodes($menu, $contextid)[$nodekey];
     }
 
     /**
@@ -771,7 +827,8 @@ class manager {
     }
 
     /**
-     * Saves the order of the nodes of a scope, making an exception of each node a category or a course only inherits.
+     * Saves the order of the nodes of a scope. In a category or a course, the nodes it does not change get a row that only gives
+     * them their place, and the order it inherits is no order of its own.
      *
      * @param string $menu Menu key.
      * @param int $contextid Context of the scope, 0 for the whole site.
@@ -780,6 +837,15 @@ class manager {
     public static function save_order(string $menu, int $contextid, array $nodekeys): void {
         global $DB;
 
+        $nodekeys = array_map('strval', $nodekeys);
+        if ($contextid !== 0) {
+            inheritance::settle([[$menu, $contextid]]);
+            if ($nodekeys === inheritance::order_without($menu, $contextid)) {
+                inheritance::drop_order($menu, $contextid);
+                return;
+            }
+            self::place_rows($menu, $contextid, $nodekeys);
+        }
         // The rows the scope already has are read at once; only the missing ones are made one by one.
         $rows = $DB->get_records_menu('local_extendednav', ['menu' => $menu, 'contextid' => $contextid], '', 'nodekey, id');
         $ids = [];
@@ -787,6 +853,40 @@ class manager {
             $ids[] = isset($rows[$nodekey]) ? (int)$rows[$nodekey] : (int)self::ensure_row($menu, (string)$nodekey, $contextid)->id;
         }
         self::reorder($menu, $ids, $contextid);
+    }
+
+    /**
+     * Gives every node of a category or a course a row that sets its place, before they are numbered.
+     *
+     * @param string $menu Menu key.
+     * @param int $contextid Context id.
+     * @param string[] $nodekeys Node keys in their order.
+     */
+    private static function place_rows(string $menu, int $contextid, array $nodekeys): void {
+        global $DB;
+
+        $scope = ['menu' => $menu, 'contextid' => $contextid];
+        $rows = $DB->get_records_menu('local_extendednav', $scope, '', 'nodekey, id');
+        $now = time();
+        $new = [];
+        foreach ($nodekeys as $position => $nodekey) {
+            if (!isset($rows[$nodekey])) {
+                $record = self::prepare(['nodekey' => $nodekey], $menu);
+                $record->contextid = $contextid;
+                $record->inherits = inheritance::CONTENT;
+                $record->sortorder = $position;
+                $record->timecreated = $now;
+                $record->timemodified = $now;
+                $new[] = $record;
+            }
+        }
+        $transaction = $DB->start_delegated_transaction();
+        $DB->set_field('local_extendednav', 'inherits', inheritance::NOTHING, $scope + ['inherits' => inheritance::PLACE]);
+        if ($new) {
+            $DB->insert_records('local_extendednav', $new);
+        }
+        $transaction->allow_commit();
+        repository::purge();
     }
 
     /**

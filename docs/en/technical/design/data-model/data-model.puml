@@ -23,6 +23,7 @@ entity local_extendednav {
   popupheight : int
   placement : int
   hideadmins : bool
+  inherits : int
   sortorder : int
   timecreated : int
   timemodified : int

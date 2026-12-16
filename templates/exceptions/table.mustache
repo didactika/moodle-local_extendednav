@@ -18,7 +18,8 @@
     @template local_extendednav/exceptions/table
 
     One page of the categories, courses and activities that change a navigation: the name with the categories around it, the kind, the
-    navigations it changes with the number of nodes of each (each a link to its page), and the way to its page.
+    navigations it changes with the number of nodes of each and whether it changes their order (each a link to its page), and the
+    way to its page.
 
     @copyright  2026 Didactika.org
     @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -29,7 +30,8 @@
             {
                 "contextid": 42, "name": "Algebra I", "path": "Sciences / Mathematics", "kind": "course", "icon": "i/course", "component": "core",
                 "total": 3, "url": "#", "openlabel": "Open Algebra I",
-                "navigations": [{"name": "Course navigation", "count": 2, "url": "#"}, {"name": "Activity navigation", "count": 1, "url": "#"}]
+                "navigations": [{"name": "Course", "count": 2, "ordered": false, "changes": ["2 nodes"], "url": "#"},
+                    {"name": "Forum", "count": 1, "ordered": true, "changes": ["1 node", "Order changed"], "url": "#"}]
             }
         ]
     }
@@ -57,7 +59,7 @@
                 </th>
                 <td class="d-none d-md-table-cell">
                     <span class="d-inline-flex flex-wrap gap-1">
-                        {{#navigations}}<a class="badge rounded-pill text-bg-light text-decoration-none" href="{{url}}">{{name}}{{#str}}separator, local_extendednav{{/str}}{{count}}</a>{{/navigations}}
+                        {{#navigations}}<a class="badge rounded-pill text-bg-light text-decoration-none" href="{{url}}">{{name}}{{#changes}}{{#str}}separator, local_extendednav{{/str}}{{.}}{{/changes}}</a>{{/navigations}}
                     </span>
                 </td>
                 <td class="text-end text-right text-nowrap" data-column="actions">

@@ -53,7 +53,27 @@ Feature: Change the navigations of a course from the course
     And I click on "Hide" "button" in the "Hide Participants?" "dialogue"
     When I navigate to "Appearance > Extended navigation > Exceptions" in site administration
     Then I should see "Course 1" in the "[data-region='tablewrap']" "css_element"
-    And I should see "Course · 1" in the "[data-region='tablewrap']" "css_element"
+    And I should see "Course · 1 node" in the "[data-region='tablewrap']" "css_element"
+
+  @javascript
+  Scenario: Moving a node of a course changes its order and no node, and the order can be given back
+    Given I log in as "admin"
+    And I change window size to "large"
+    And I am on "Course 1" course homepage
+    And I navigate to "Navigation" in current page administration
+    And I should not see "have an order of their own here"
+    When I click on "Drag Participants to move it" "button"
+    And I press the down key
+    Then I should see "have an order of their own here"
+    And I should not see "Exception" in the "Participants" "table_row"
+    And I navigate to "Appearance > Extended navigation > Exceptions" in site administration
+    And I should see "Course · Order changed" in the "[data-region='tablewrap']" "css_element"
+    And I click on "Course 1" "link" in the "[data-region='tablewrap']" "css_element"
+    And I press "Go back to the inherited order"
+    And I click on "Go back" "button" in the "Go back to the inherited order?" "dialogue"
+    And I should not see "have an order of their own here"
+    And I navigate to "Appearance > Extended navigation > Exceptions" in site administration
+    And I should see "No exceptions"
 
   @javascript
   Scenario: A teacher hides an item of one forum from the page of the forum
