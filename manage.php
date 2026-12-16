@@ -47,15 +47,15 @@ if ($menukey === menu_manager::ACTIVITIES) {
     $PAGE->navbar->add(get_string('origin_group_activity', 'local_extendednav'), $PAGE->url);
     $groups = menu_manager::get_origin_groups($menukey, '/local/extendednav/manage.php');
     echo $OUTPUT->header();
-    echo $OUTPUT->render_from_template('local_extendednav/manage/kinds', [
+    echo $OUTPUT->render_from_template('local_extendednav/kinds/page', [
+        'id' => 'len-kinds',
+        'config' => json_encode(['opens' => 'manage']),
         'name' => get_string('origin_group_activity', 'local_extendednav'),
         'description' => get_string('manage_nodes_desc', 'local_extendednav'),
         'origins' => $groups['origins'],
         'originoptions' => $groups['originoptions'],
-        'rows' => menu_manager::get_kind_rows('/local/extendednav/manage.php'),
     ]);
-    $PAGE->requires->js_call_amd('local_extendednav/kinds/index', 'init', ['[data-region="kinds"]']);
-    $PAGE->requires->js_call_amd('local_extendednav/local/select_menu', 'init');
+    $PAGE->requires->js_call_amd('local_extendednav/kinds/index', 'init', ['#len-kinds']);
     echo $OUTPUT->footer();
     die();
 }

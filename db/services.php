@@ -72,6 +72,14 @@ $functions = [
         'ajax' => true,
         'capabilities' => 'local/extendednav:manage',
     ],
+    'local_extendednav_get_kinds' => [
+        'classname' => \local_extendednav\external\get_kinds::class,
+        'methodname' => 'execute',
+        'description' => 'Returns one page of the kinds of activity, each with its own navigation.',
+        'type' => 'read',
+        'ajax' => true,
+        'capabilities' => 'local/extendednav:manage',
+    ],
     'local_extendednav_set_visibility' => [
         'classname' => \local_extendednav\external\change_nodes::class,
         'methodname' => 'set_visibility',

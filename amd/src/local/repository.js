@@ -59,6 +59,14 @@ export const getActivity = (args) => call('get_activity', args);
 export const getExceptions = (args) => call('get_exceptions', args);
 
 /**
+ * One page of the kinds of activity.
+ *
+ * @param {Object} args What each kind opens, the search, the page and the rows per page.
+ * @returns {Promise<Object>}
+ */
+export const getKinds = (args) => call('get_kinds', args);
+
+/**
  * Shows or hides nodes.
  *
  * @param {Object} scope The navigation and its context.

@@ -91,3 +91,17 @@ Feature: Change the navigations of a course from the course
     Then I should see "Forum navigation"
     And I press "Find items"
     And I should see "Subscriptions" in the "[data-region='tablewrap']" "css_element"
+
+  @javascript
+  Scenario: The kinds of activity come in pages, and a search finds the ones of any page
+    Given I log in as "admin"
+    And I change window size to "large"
+    When I visit "/local/extendednav/manage.php?menu=activities"
+    Then I should see "Assignment" in the "[data-region='tablewrap']" "css_element"
+    And I should not see "Wiki" in the "[data-region='tablewrap']" "css_element"
+    And I click on "Next page" "button"
+    And I should see "Wiki" in the "[data-region='tablewrap']" "css_element"
+    And I should not see "Assignment" in the "[data-region='tablewrap']" "css_element"
+    And I set the field "Search kinds of activity" to "assign"
+    And I should see "Assignment" in the "[data-region='tablewrap']" "css_element"
+    And I should not see "Wiki" in the "[data-region='tablewrap']" "css_element"

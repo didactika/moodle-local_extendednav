@@ -13,9 +13,14 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 
 ## [Unreleased]
 
+### Changed
+
+- The list of the kinds of activity comes in pages, loaded by the new web service local_extendednav_get_kinds, like the other lists of the plugin, and its search looks in every page.
+
 ### Fixed
 
 - In the overview of the exceptions, All shows every row: the list drew the first twelve, said that it showed all of them and offered no next page.
+- On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
 
 ## [2.1.0-m405] - 2026-11-26
 
