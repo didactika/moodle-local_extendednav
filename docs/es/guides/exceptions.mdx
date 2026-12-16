@@ -62,13 +62,17 @@ El botón al final de la fila de una excepción (**Volver**) elimina los cambios
 
 Las excepciones de un **curso** y de sus **actividades** forman parte del curso: van en la copia de seguridad del curso, o de la actividad, y vuelven al restaurarla, también como curso nuevo o en otro curso. Los grupos, las agrupaciones, las fechas, los elementos de calificación y las actividades de sus condiciones se emparejan con los restaurados. Un nodo que el curso o la actividad ya cambia se conserva tal como está. Una copia hecha con una versión anterior a la 2.0, que tenía una sola navegación para todas las actividades, da cada nodo a los tipos de actividad que lo tienen. Las copias de seguridad de las versiones hasta la 2.1.0 contienen una copia de cada nodo de un curso que movió alguno: las que son iguales a los nodos del sitio no se restauran como excepciones.
 
-## Excepciones de versiones anteriores
-
-Hasta la versión 2.1.0, mover un nodo de un curso copiaba todos los nodos de su navegación, y las copias dejaban de seguir al sitio. Tras la actualización, una tarea elimina las copias que aún son iguales al nodo del sitio y conserva el orden. Una copia distinta, porque el sitio cambió el nodo después, no se puede distinguir de un cambio hecho a propósito: se queda como excepción, y **Volver** la elimina.
-
 El sitio decide si van en una copia de seguridad y si vuelven con una restauración. En **Administración del sitio > Cursos > Copias de seguridad**, **Configuración general de copias de seguridad** tiene **Incluir los cambios de navegación** y **Configuración general de restauración** tiene **Restaurar los cambios de navegación**; ambas están activadas por defecto.
 
 <Screenshot src="asset:backup-defaults.webp" alt="La configuración general de copias de seguridad, con la opción Incluir los cambios de navegación" caption="Si los cambios de un curso van en sus copias de seguridad." url="/admin/settings.php?section=backupgeneralsettings" />
+
+## Reiniciar o eliminar un curso
+
+Reiniciar un curso conserva sus excepciones: forman parte de la configuración del curso, como sus actividades, y no son datos de sus usuarios. Eliminar una categoría, un curso o una actividad elimina sus excepciones y las de todo lo que contiene. Lo que se hizo antes en ellas se conserva en el [registro de actividad](page:guides/activity-log).
+
+## Excepciones de versiones anteriores
+
+Hasta la versión 2.1.0, mover un nodo de un curso copiaba todos los nodos de su navegación, y las copias dejaban de seguir al sitio. Tras la actualización, una tarea elimina las copias que aún son iguales al nodo del sitio y conserva el orden. Una copia distinta, porque el sitio cambió el nodo después, no se puede distinguir de un cambio hecho a propósito: se queda como excepción, y **Volver** la elimina.
 
 ## Exportar e importar
 

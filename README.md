@@ -61,7 +61,7 @@ A user who opens a blocked URL is sent to the first of these pages they are allo
 
 ## Installation
 
-**Requirements:** Moodle 4.5 to 5.2, with the PHP version your Moodle release requires, and a theme based on Boost.
+**Requirements:** Moodle 4.5 to 5.2, with the PHP version your Moodle release requires, and a theme based on Boost. The changes apply to the website; the Moodle app keeps its own menus.
 
 **From a release:** download the latest release ZIP, go to **Site administration > Plugins > Install plugins**, upload the file and follow the prompts.
 

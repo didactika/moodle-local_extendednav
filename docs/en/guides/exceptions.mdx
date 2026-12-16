@@ -62,13 +62,17 @@ The button at the end of the row of an exception (**Go back**) removes the chang
 
 The exceptions of a **course** and of its **activities** are part of the course: they go in the backup of the course, or of the activity, and come back when it is restored, also as a new course or into another one. The groups, the groupings, the dates, the grade items and the activities of their conditions are matched to the ones restored. A node that the course or the activity already changes is kept as it is. A backup made with a version before 2.0, which had a single navigation for every activity, gives each node to the kinds of activity that have it. The backups of the versions up to 2.1.0 hold a copy of every node of a course that moved one: the copies equal to the nodes of the site are not restored as exceptions.
 
-## Exceptions from earlier versions
-
-Up to version 2.1.0, moving one node of a course copied every node of its navigation, and the copies stopped following the site. After the upgrade, a task removes the copies that are still equal to the node of the site and keeps the order. A copy that is different, because the site changed the node later, cannot be told from a change made on purpose: it stays as an exception, and **Go back** removes it.
-
 The site decides whether they go in a backup and come back with a restore. In **Site administration > Courses > Backups**, **General backup defaults** has **Include the navigation changes** and **General restore defaults** has **Restore the navigation changes**; both are on by default.
 
 <Screenshot src="asset:backup-defaults.webp" alt="The general backup defaults, with the option Include the navigation changes" caption="Whether the changes of a course go in its backups." url="/admin/settings.php?section=backupgeneralsettings" />
+
+## Reset or delete a course
+
+Resetting a course keeps its exceptions: they are part of how the course is set up, like its activities, and not data of its users. Deleting a category, a course or an activity deletes its exceptions, and the ones of everything inside it. What was done in them before stays in the [activity log](page:guides/activity-log).
+
+## Exceptions from earlier versions
+
+Up to version 2.1.0, moving one node of a course copied every node of its navigation, and the copies stopped following the site. After the upgrade, a task removes the copies that are still equal to the node of the site and keeps the order. A copy that is different, because the site changed the node later, cannot be told from a change made on purpose: it stays as an exception, and **Go back** removes it.
 
 ## Export and import
 
