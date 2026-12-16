@@ -38,7 +38,7 @@ final class get_exceptions extends node_service {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'search' => new external_value(PARAM_RAW, 'Part of the name of a category or a course.', VALUE_DEFAULT, ''),
+            'search' => new external_value(PARAM_TEXT, 'Part of the name of a category or a course.', VALUE_DEFAULT, ''),
             'kind' => new external_value(
                 PARAM_TEXT,
                 'category, course and activity, separated by commas, or empty.',
