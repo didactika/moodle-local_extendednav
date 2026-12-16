@@ -489,6 +489,12 @@
     font-size: 0.875rem;
 }
 
+// With the drawer of the blocks open, Moodle moves its floating help button beside it, over the end of the pager: the pager makes
+// room for it.
+#page.show-drawer-right .len [data-region="foot"] > .d-flex {
+    padding-right: 3.5rem;
+}
+
 // The badges of Bootstrap, soft: the status of a row, in the colour of its meaning and in words, on a tint of it; a badge with a
 // border (the utility of Bootstrap) is outlined instead. The markup names the role with text-bg-*; Bootstrap 5 paints those with
 // !important, so the tint has to say it as well.

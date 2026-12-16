@@ -1664,6 +1664,10 @@
     font-size: 0.875rem;
 }
 
+#page.show-drawer-right .len [data-region=foot] > .d-flex {
+    padding-right: 3.5rem;
+}
+
 /* stylelint-disable declaration-no-important */
 
 .len .badge,
