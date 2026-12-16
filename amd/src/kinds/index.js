@@ -1,4 +1,4 @@
-// This file is part of Moodle - http://moodle.org/
+// This file is part of Moodle - https://moodle.org/
 //
 // Moodle is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -11,49 +11,38 @@
 // GNU General Public License for more details.
 //
 // You should have received a copy of the GNU General Public License
-// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
-
+// along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * The list of the kinds of activity: the search keeps the kinds whose name holds every word typed, whatever their case and
- * accents, and says so when none does. The list is short, so it is searched in the page.
+ * The kinds of activity of the site: a search and the list, page by page. Each kind opens its navigation.
  *
  * @module     local_extendednav/kinds/index
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-/**
- * A text as the search compares it: in small letters and without accents.
- *
- * @param {string} value The text.
- * @returns {string}
- */
-const fold = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+import List from 'local_extendednav/local/list';
+import {init as fitTables} from 'local_extendednav/local/fit_tables';
+import {init as initOriginSelect} from 'local_extendednav/local/origin_select';
+import {getKinds} from 'local_extendednav/local/repository';
 
 /**
- * Sets up the search of the list.
+ * Starts the list.
  *
- * @param {string} selector Selector of the page.
+ * @param {string} selector Selector of the element of the list.
+ * @returns {Promise<List>}
  */
-export const init = (selector) => {
-    const page = document.querySelector(selector);
-    const search = page?.querySelector('[data-region="kindsearch"]');
-    if (!search) {
-        return;
-    }
-    const rows = Array.from(page.querySelectorAll('[data-region="kind"]'));
-    const empty = page.querySelector('[data-region="kindsempty"]');
-    const table = page.querySelector('[data-region="tablewrap"] table');
-    search.closest('form')?.addEventListener('submit', (event) => event.preventDefault());
-    search.addEventListener('input', () => {
-        const words = fold(search.value).split(/\s+/).filter(Boolean);
-        let shown = 0;
-        rows.forEach((row) => {
-            row.hidden = !words.every((word) => fold(row.dataset.name).includes(word));
-            shown += row.hidden ? 0 : 1;
-        });
-        empty.hidden = shown > 0;
-        table.hidden = shown === 0;
+export const init = async(selector) => {
+    fitTables();
+    const root = document.querySelector(selector);
+    const {opens} = JSON.parse(root.dataset.config);
+    initOriginSelect(root.closest('[data-region="kinds"]'));
+    const list = new List(root, {
+        fetch: getKinds,
+        template: 'local_extendednav/kinds/table',
+        defaults: {search: '', page: 0, perpage: 12},
+        args: ({search, page, perpage}) => ({opens, search, page, perpage}),
     });
+    await list.init();
+    return list;
 };
