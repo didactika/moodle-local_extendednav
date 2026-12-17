@@ -1267,6 +1267,7 @@
     height: var(--dd-h);
     padding: 0;
     border-radius: var(--dd-radius);
+    font-size: 0.9375rem;
 }
 
 .len .btn-icon.btn-sm,
@@ -1277,6 +1278,7 @@
     width: var(--dd-h-sm);
     height: var(--dd-h-sm);
     border-radius: var(--dd-radius-sm);
+    font-size: 0.8125rem;
 }
 
 .len .btn-icon .icon,
@@ -1284,7 +1286,22 @@
 .path-admin-local-extendednav .modal .btn-icon .icon,
 #page-admin-setting-local_extendednav_settings .modal .btn-icon .icon,
 #page-local-extendednav-manage .modal .btn-icon .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
     margin: 0;
+    font-size: inherit;
+    line-height: 1;
+}
+
+.len .btn-icon .icon::before,
+.path-local-extendednav .modal .btn-icon .icon::before,
+.path-admin-local-extendednav .modal .btn-icon .icon::before,
+#page-admin-setting-local_extendednav_settings .modal .btn-icon .icon::before,
+#page-local-extendednav-manage .modal .btn-icon .icon::before {
+    flex: none;
 }
 
 .len .btn-link.btn-icon,
