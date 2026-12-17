@@ -21,6 +21,8 @@ use local_extendednav\local\navigation\injector;
 use local_extendednav\local\node\access;
 use local_extendednav\local\node\manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\listing\nodes::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\menu\secondary::class)]
 /**
  * Tests for the list of the nodes of a navigation.
  *

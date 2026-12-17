@@ -580,17 +580,28 @@
     scroll-padding-block-start: 3rem;
 }
 
+.len .table-responsive[data-region=tablewrap] .table {
+    border-top: 0;
+}
+
 .len .table-responsive[data-region=tablewrap] thead th {
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
     border-bottom-width: 0;
     background-color: var(--dd-surface);
-    box-shadow: inset 0 -1px 0 var(--dd-line);
+    box-shadow: inset 0 -1px 0 var(--dd-hairline);
 }
 
 .len .table-responsive[data-region=tablewrap] tbody tr:first-child > * {
     border-top-width: 0;
+}
+
+.len [data-region=foot] {
+    position: relative;
+    z-index: 1;
+    margin-top: -1px;
+    background-color: var(--dd-surface);
 }
 
 .len [data-region=empty]:not([hidden]),
@@ -615,7 +626,7 @@
 
 .len .table thead th {
     border-top: 0;
-    border-bottom: 1px solid var(--dd-line);
+    border-bottom: 1px solid var(--dd-hairline);
     color: var(--dd-muted);
     font-size: 0.75rem;
     font-weight: 600;
@@ -799,7 +810,7 @@
 
     .len .table-responsive .table thead th:first-child {
         z-index: 2;
-        box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-line);
+        box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-hairline);
     }
 
     .len .table-responsive .table th[data-column=select],
@@ -811,7 +822,7 @@
     }
 
     .len .table-responsive .table thead th[data-column=select] {
-        box-shadow: inset 0 -1px 0 var(--dd-line);
+        box-shadow: inset 0 -1px 0 var(--dd-hairline);
     }
 
     .len .table-responsive .table :is(th, td)[data-column=select] + :is(th, td) {
@@ -825,7 +836,7 @@
 
     .len .table-responsive .table thead th[data-column=select] + th {
         z-index: 2;
-        box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-line);
+        box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-hairline);
     }
 
     .len .table-responsive .table th:first-child:not([data-column=select]),
@@ -1052,7 +1063,7 @@
     min-width: 0;
     height: 1.5rem;
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-sm);
     background-color: transparent;
     color: var(--dd-muted);
     font-size: 0.75rem;
@@ -1208,11 +1219,19 @@
     height: 1.75rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-sm);
     background-color: transparent;
     color: var(--dd-primary-ink);
     transform: translateY(-50%);
     transition: background-color var(--dd-ease);
+}
+
+.len [data-menu-clear].btn-link,
+.path-local-extendednav .modal [data-menu-clear].btn-link,
+.path-admin-local-extendednav .modal [data-menu-clear].btn-link,
+#page-admin-setting-local_extendednav_settings .modal [data-menu-clear].btn-link,
+#page-local-extendednav-manage .modal [data-menu-clear].btn-link {
+    text-decoration: none;
 }
 
 .len [data-menu-clear] .icon,
@@ -1255,7 +1274,8 @@
     width: var(--dd-h);
     height: var(--dd-h);
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius);
+    font-size: 1rem;
 }
 
 .len .btn-icon.btn-sm,
@@ -1265,6 +1285,7 @@
 #page-local-extendednav-manage .modal .btn-icon.btn-sm {
     width: var(--dd-h-sm);
     height: var(--dd-h-sm);
+    border-radius: var(--dd-radius-sm);
 }
 
 .len .btn-icon .icon,
@@ -1272,7 +1293,22 @@
 .path-admin-local-extendednav .modal .btn-icon .icon,
 #page-admin-setting-local_extendednav_settings .modal .btn-icon .icon,
 #page-local-extendednav-manage .modal .btn-icon .icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
     margin: 0;
+    font-size: inherit;
+    line-height: 1;
+}
+
+.len .btn-icon .icon::before,
+.path-local-extendednav .modal .btn-icon .icon::before,
+.path-admin-local-extendednav .modal .btn-icon .icon::before,
+#page-admin-setting-local_extendednav_settings .modal .btn-icon .icon::before,
+#page-local-extendednav-manage .modal .btn-icon .icon::before {
+    flex: none;
 }
 
 .len .btn-link.btn-icon,
@@ -1280,83 +1316,20 @@
 .path-admin-local-extendednav .modal .btn-link.btn-icon,
 #page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon,
 #page-local-extendednav-manage .modal .btn-link.btn-icon {
-    --dd-c: var(--dd-muted);
     background-color: transparent;
-    color: var(--dd-c);
+    color: var(--dd-muted);
     text-decoration: none;
-    transition: background-color var(--dd-ease), color var(--dd-ease), opacity var(--dd-ease), transform var(--dd-ease);
+    transition: background-color var(--dd-ease), color var(--dd-ease);
 }
 
-.len .btn-link.btn-icon.text-primary,
-.path-local-extendednav .modal .btn-link.btn-icon.text-primary,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-primary,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-primary,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-primary {
-    --dd-c: var(--dd-primary);
-}
-
-.len .btn-link.btn-icon.text-body,
-.path-local-extendednav .modal .btn-link.btn-icon.text-body,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-body,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-body,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-body {
-    --dd-c: var(--dd-ink);
-}
-
-.len .btn-link.btn-icon.text-info,
-.path-local-extendednav .modal .btn-link.btn-icon.text-info,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-info,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-info,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-info {
-    --dd-c: var(--dd-info);
-}
-
-.len .btn-link.btn-icon.text-success,
-.path-local-extendednav .modal .btn-link.btn-icon.text-success,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-success,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-success,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-success {
-    --dd-c: var(--dd-success);
-}
-
-.len .btn-link.btn-icon.text-warning,
-.path-local-extendednav .modal .btn-link.btn-icon.text-warning,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-warning,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-warning,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-warning {
-    --dd-c: color-mix(in srgb, var(--dd-warning) 70%, var(--dd-ink));
-}
-
-.len .btn-link.btn-icon.text-danger,
-.path-local-extendednav .modal .btn-link.btn-icon.text-danger,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-danger,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-danger,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-danger {
-    --dd-c: var(--dd-danger);
-}
-
-.len .btn-link.btn-icon:not(.disabled, :disabled),
-.path-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled),
-.path-admin-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled),
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:not(.disabled, :disabled),
-#page-local-extendednav-manage .modal .btn-link.btn-icon:not(.disabled, :disabled) {
-    background-color: color-mix(in srgb, var(--dd-c) 9%, var(--dd-surface));
-}
-
-.len .btn-link.btn-icon:not(.disabled, :disabled):hover,
-.len .btn-link.btn-icon:not(.disabled, :disabled):focus-visible,
-.path-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled):hover,
-.path-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled):focus-visible,
-.path-admin-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled):hover,
-.path-admin-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled):focus-visible,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:not(.disabled, :disabled):hover,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:not(.disabled, :disabled):focus-visible,
-#page-local-extendednav-manage .modal .btn-link.btn-icon:not(.disabled, :disabled):hover,
-#page-local-extendednav-manage .modal .btn-link.btn-icon:not(.disabled, :disabled):focus-visible {
+.len .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible),
+.path-local-extendednav .modal .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible),
+.path-admin-local-extendednav .modal .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible),
+#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible),
+#page-local-extendednav-manage .modal .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible) {
     outline: 0;
-    background-color: color-mix(in srgb, var(--dd-c) 18%, var(--dd-surface));
-    color: color-mix(in srgb, var(--dd-c) 80%, var(--dd-ink));
-    transform: translateY(-1px);
+    background-color: var(--dd-surface-3);
+    color: var(--dd-ink);
 }
 
 .len .btn-link.btn-icon:focus-visible,
@@ -1367,20 +1340,136 @@
     box-shadow: 0 0 0 3px var(--dd-ring);
 }
 
-.len .btn-link.btn-icon.disabled,
-.len .btn-link.btn-icon:disabled,
-.path-local-extendednav .modal .btn-link.btn-icon.disabled,
-.path-local-extendednav .modal .btn-link.btn-icon:disabled,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.disabled,
-.path-admin-local-extendednav .modal .btn-link.btn-icon:disabled,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.disabled,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:disabled,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.disabled,
-#page-local-extendednav-manage .modal .btn-link.btn-icon:disabled {
+.len .btn.btn-tonal,
+.path-local-extendednav .modal .btn.btn-tonal,
+.path-admin-local-extendednav .modal .btn.btn-tonal,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-tonal,
+#page-local-extendednav-manage .modal .btn.btn-tonal {
+    border-color: transparent;
+    background-color: var(--dd-c-soft);
+    box-shadow: none;
+    color: var(--dd-c-ink);
+    transition: background-color var(--dd-ease), color var(--dd-ease), box-shadow var(--dd-ease);
+}
+
+.len .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active),
+.path-local-extendednav .modal .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active),
+.path-admin-local-extendednav .modal .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active),
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active),
+#page-local-extendednav-manage .modal .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active) {
+    border-color: transparent;
+    background-color: var(--dd-c-soft-2);
+    color: var(--dd-c-ink);
+}
+
+.len .btn.btn-tonal:focus-visible,
+.path-local-extendednav .modal .btn.btn-tonal:focus-visible,
+.path-admin-local-extendednav .modal .btn.btn-tonal:focus-visible,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-tonal:focus-visible,
+#page-local-extendednav-manage .modal .btn.btn-tonal:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--dd-ring);
+}
+
+.len .btn.btn-tonal:disabled,
+.path-local-extendednav .modal .btn.btn-tonal:disabled,
+.path-admin-local-extendednav .modal .btn.btn-tonal:disabled,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-tonal:disabled,
+#page-local-extendednav-manage .modal .btn.btn-tonal:disabled {
+    background-color: var(--dd-surface-3);
     color: var(--dd-muted);
-    opacity: 0.35;
+}
+
+.len .btn:disabled,
+.path-local-extendednav .modal .btn:disabled,
+.path-admin-local-extendednav .modal .btn:disabled,
+#page-admin-setting-local_extendednav_settings .modal .btn:disabled,
+#page-local-extendednav-manage .modal .btn:disabled {
+    opacity: 0.55;
     cursor: not-allowed;
     pointer-events: auto;
+}
+
+.len .btn:is([class*=btn-outline-], .btn-link):disabled,
+.path-local-extendednav .modal .btn:is([class*=btn-outline-], .btn-link):disabled,
+.path-admin-local-extendednav .modal .btn:is([class*=btn-outline-], .btn-link):disabled,
+#page-admin-setting-local_extendednav_settings .modal .btn:is([class*=btn-outline-], .btn-link):disabled,
+#page-local-extendednav-manage .modal .btn:is([class*=btn-outline-], .btn-link):disabled {
+    background-color: transparent;
+}
+
+.len [data-region=head] [data-region=actions] .btn,
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn,
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn,
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn,
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--dd-h);
+    padding: 0.3125rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.len [data-region=head] [data-region=actions] .btn .icon,
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn .icon,
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn .icon,
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn .icon,
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn .icon {
+    width: auto;
+    min-width: 1em;
+    margin: 0;
+    font-size: 1em;
+}
+
+.len [data-region=head] [data-region=actions] .btn.dropdown-toggle::after,
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn.dropdown-toggle::after,
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn.dropdown-toggle::after,
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn.dropdown-toggle::after,
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn.dropdown-toggle::after {
+    margin: 0;
+}
+
+.len [data-region=head] [data-region=actions] .btn.btn-outline-secondary,
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary,
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary,
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary,
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary {
+    border-color: color-mix(in srgb, var(--dd-ink) 20%, var(--dd-surface));
+    background-color: transparent;
+    color: var(--dd-ink);
+}
+
+.len [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]),
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]),
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]),
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]),
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]) {
+    border-color: var(--dd-line);
+    background-color: var(--dd-c-soft);
+    color: var(--dd-ink);
+}
+
+.len [data-region=foot] .btn.btn-icon,
+.path-local-extendednav .modal [data-region=foot] .btn.btn-icon,
+.path-admin-local-extendednav .modal [data-region=foot] .btn.btn-icon,
+#page-admin-setting-local_extendednav_settings .modal [data-region=foot] .btn.btn-icon,
+#page-local-extendednav-manage .modal [data-region=foot] .btn.btn-icon {
+    font-size: 0.8125rem;
+    border-color: color-mix(in srgb, var(--dd-ink) 55%, var(--dd-surface));
+    background-color: transparent;
+    color: var(--dd-c-ink);
+}
+
+.len [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active),
+.path-local-extendednav .modal [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active),
+.path-admin-local-extendednav .modal [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active),
+#page-admin-setting-local_extendednav_settings .modal [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active),
+#page-local-extendednav-manage .modal [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active) {
+    background-color: var(--dd-c-soft);
 }
 
 .len [data-column=actions],
@@ -1662,6 +1751,10 @@
     padding-top: 0.125rem;
     padding-bottom: 0.125rem;
     font-size: 0.875rem;
+}
+
+#page.show-drawer-right:has(.len [data-region=foot]) :is(.btn-footer-popover, .btn-footer-communication) {
+    margin-right: -1.75rem;
 }
 
 /* stylelint-disable declaration-no-important */
@@ -2032,7 +2125,7 @@
     height: 2.25rem;
     margin: 0 0 0 auto;
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius);
     color: var(--dd-muted);
     opacity: 1;
     text-shadow: none;

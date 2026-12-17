@@ -28,6 +28,7 @@ Feature: Import and export nodes as YAML
     And I navigate to "Appearance > Extended navigation > Manage navigation" in site administration
     And I should not see "good_node" in the "[data-region='tablewrap']" "css_element"
 
+  @javascript
   Scenario: The documentation lists every field
     When I follow "Import"
     And I follow "See the YAML format"

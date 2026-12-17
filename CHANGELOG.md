@@ -13,6 +13,49 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 
 ## [Unreleased]
 
+## [2.2.0-m503] - 2026-12-17
+
+### Added
+
+- A category, a course, an activity or a user with an order of its own says so above the list of its nodes, with Go back to the inherited order, which keeps what was changed in each node. The web service local_extendednav_reset_order does the same, and local_extendednav_get_nodes says whether the order is its own (ownorder).
+
+### Changed
+
+- The overview of the exceptions says, in each navigation, how many nodes a category, a course or an activity changes or adds, and apart whether it changes their order. The web service local_extendednav_get_exceptions returns both (ordered and changes), and its counts leave out the nodes that are only moved.
+- Go back, on a node of a category, a course or an activity, keeps the place of the node when the order is its own.
+- An exported node of a category, a course, an activity or a user says what it inherits (inherits): what the node is, when it is only moved, or its place, when it is only changed.
+- The navigation status, the exceptions, the kinds of activity, the activity log and the management of the nodes are drawn with React, as Moodle 5.3 draws its own screens. They look and work as before. Their AMD modules and their templates are gone, so a theme that overrode one of those templates no longer changes the screen. The form of a node and the changes in Moodle's own menus stay in AMD.
+- The list of the kinds of activity comes in pages, loaded by the new web service local_extendednav_get_kinds, like the other lists of the plugin, and its search looks in every page.
+- The activity log has a table of its own, local_extendednav_log, with an index on the navigation and the time, instead of reading the log of Moodle, which has every action of the site and no index on the plugin: the longer the log of the site, the longer the page took to load. It records the changes even while the standard log is off, so local_extendednav_get_activity always returns haslog as true. An upgrade only creates the table; a task then copies the earlier changes from the log of Moodle, the newest first and a part in each run of cron, and the page says so until it ends. Nothing is deleted from the log of Moodle.
+- The clean-up of the activity log deletes the entries of the plugin's table only; the events in the log of Moodle follow the retention of that log.
+- The search of the web services that list nodes, activity, exceptions and kinds of activity takes plain text: one with an HTML tag is refused.
+- The privacy API exports the changes of the activity log that a user made and, when their data is deleted, keeps the entries without the user and their address.
+- The lists that come in pages have four arrows, rounded squares: first, previous, next and last page.
+- Every row of a list of nodes has the same buttons: an action that cannot be done on a node is disabled, in grey and without a tooltip, instead of leaving a gap. These buttons, and every other that holds only an icon, are rounded squares instead of circles.
+- The list of the nodes names the folder it shows only inside a folder; at the top it repeated the name of the navigation.
+- Manage navigation, Exceptions, Navigation status and the activity log have their name as a title above what they show, where the pages only had the name of the site.
+- Above a list of nodes, Add node is the last button, to the right, and Find items, Import and Export always show their words, the last two with their icon in colour.
+- The tooltips of the screens and dialogs of the plugin are the ones of Moodle, instead of the box the browser draws for a title. They open at once under the pointer and with the keyboard, and a name that is read whole no longer has one that repeats it.
+
+- While a navigation is off, its nodes block no page, as while the whole plugin is off; before, the pages stayed blocked. Turning off a navigation whose nodes block a page asks first. The web service local_extendednav_get_navigations says how many of its nodes block a page (blocking).
+- Block URL access on an item of Moodle in the navigation of a course, an activity or a category blocks its page in every one of them, except where an exception changes that item. It only blocked it in the one where the item was first seen. After the upgrade, look at the items with the badge URL blocked: their pages are now blocked in the rest of the site too.
+
+### Fixed
+
+- Block URL access works in the exceptions of a category, a course or an activity. It was saved, but the page could still be opened. An exception blocks only the pages inside its category, course or activity, and a node added there does not open a page that the site blocks.
+- Moving one node of a category, a course or an activity no longer makes an exception of every node of its navigation. Each one was copied and stopped following the site, so a node renamed or hidden in the site stayed as it was there. Now only the order is kept.
+- A node hidden and shown again, or saved without changing it, is no longer an exception.
+- A node renamed, hidden or changed in a category, a course or an activity keeps its place, instead of going first.
+- After the upgrade, a task removes the copies of earlier versions that are still equal to the node they inherit, and keeps the order. A copy made before the site changed the node cannot be told from a change made on purpose, and stays until Go back is used. The files and the backups of earlier versions are read the same way.
+- Deleting a category, a course or an activity deletes the exceptions it had, which stayed in the database, and the list of the kinds of activity no longer counts them. The task of the upgrade removes the ones left by earlier versions.
+- In the overview of the exceptions, All shows every row: the list drew the first twelve, said that it showed all of them and offered no next page.
+- The arrows and Escape in the menu of a select, such as Rows per page, no longer leave an error of Bootstrap in the console of the browser.
+- The keyboard focus is no longer lost when a navigation is turned on or off, a level is opened or Clear filters is used.
+- With the drawer of the blocks open, the help button of Moodle no longer covers Next page in the lists.
+- On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
+- The cross that clears a filter is no longer underlined under the pointer.
+- The line under the header of a table is as light as the lines between its rows, and where the table meets the search above it or the foot below it there is one line instead of two.
+
 ## [2.1.0-m503] - 2026-11-26
 
 ### Added

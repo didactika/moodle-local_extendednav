@@ -64,3 +64,25 @@ Feature: Block the URLs of items users cannot see
     When I log in as "admin"
     And I visit "/my/courses.php"
     Then the url should match "/my/courses\.php"
+
+  @javascript
+  Scenario: A course blocks its own page, only in that course
+    Given the guided tours of extended navigation are off
+    And the following "courses" exist:
+      | fullname | shortname |
+      | Course 2 | C2        |
+    And the following "course enrolments" exist:
+      | user     | course | role    |
+      | student1 | C2     | student |
+    And I am on the "Course 1" "course" page logged in as "teacher1"
+    And I change window size to "large"
+    And I navigate to "Navigation" in current page administration
+    And I click on "Hide Participants" "button" in the "Participants" "table_row"
+    And I click on "Block the URL too" "checkbox" in the "Hide Participants?" "dialogue"
+    And I click on "Hide" "button" in the "Hide Participants?" "dialogue"
+    And I should see "URL blocked" in the "Participants" "table_row"
+    And I log out
+    When I am on the "Course 1" "enrolled users" page logged in as "student1"
+    Then the url should match "/my/(index\.php)?$"
+    And I am on the "Course 2" "enrolled users" page
+    And the url should match "/user/index\.php"

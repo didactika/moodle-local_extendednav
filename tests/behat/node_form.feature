@@ -123,6 +123,7 @@ Feature: Edit navigation nodes
     And I press "Save changes"
     Then I should see "leaving users with no page to land on"
 
+  @javascript
   Scenario: Custom nodes need a title and a URL
     When I follow "Add node"
     And I set the field "Node key" to "help"
@@ -130,6 +131,7 @@ Feature: Edit navigation nodes
     Then I should see "Required" in the "Title" "form_row"
     And I should see "Required" in the "URL" "form_row"
 
+  @javascript
   Scenario: Dangerous URLs are refused
     When I follow "Add node"
     And I set the following fields to these values:
@@ -146,7 +148,7 @@ Feature: Edit navigation nodes
       | help    | Help  | /help.php |
     And I reload the page
     Then "Delete" "button" should exist in the "help" "table_row"
-    And "Delete" "button" should not exist in the "myhome" "table_row"
+    And the "tr[data-key='myhome'] button[aria-label^='Delete']" "css_element" should be disabled
     And I click on "Delete" "button" in the "help" "table_row"
     And I click on "Delete" "button" in the "Delete Help?" "dialogue"
     And I should see "1 changed"
@@ -158,7 +160,7 @@ Feature: Edit navigation nodes
       | enabledashboard | 0 |
     And I reload the page
     Then I should see "Unavailable" in the "myhome" "table_row"
-    And "Delete" "button" should not exist in the "siteadminnode" "table_row"
+    And the "tr[data-key='siteadminnode'] button[aria-label^='Delete']" "css_element" should be disabled
     And I click on "Delete" "button" in the "myhome" "table_row"
     And I click on "Delete" "button" in the "Delete myhome?" "dialogue"
     And I should see "1 changed"

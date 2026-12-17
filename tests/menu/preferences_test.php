@@ -210,6 +210,27 @@ final class preferences_test extends \advanced_testcase {
     }
 
     /**
+     * The order a user gives their page is kept while the navigation is off, with the items as Moodle has them.
+     */
+    public function test_the_order_of_a_user_without_the_navigation(): void {
+        $this->resetAfterTest();
+        $user = $this->getDataGenerator()->create_user();
+        $this->setUser($user);
+        $this->shown($user);
+        $contextid = (int)\context_user::instance($user->id)->id;
+        $items = $this->shown($user)['useraccount'];
+        $last = end($items);
+
+        \local_extendednav\local\node\manager::place(preferences::KEY, $contextid, [$last], $items[0]);
+        $this->assertSame($last, $this->shown($user)['useraccount'][0]);
+
+        set_config('enabled_' . preferences::KEY, 0, 'local_extendednav');
+        repository::purge();
+        $this->assertSame($last, $this->shown($user)['useraccount'][0]);
+        $this->assertEqualsCanonicalizing($items, $this->shown($user)['useraccount']);
+    }
+
+    /**
      * The user's own context is a scope of the preferences only, with the changes a user may make.
      */
     public function test_the_scope_of_a_user(): void {

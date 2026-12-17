@@ -1,10 +1,10 @@
 {
   "kind": "plugin",
   "slug": "local-extendednav",
-  "title": { "en": "Extended navigation", "es": "Navegación extendida" },
+  "title": { "en": "Extended navigation", "es": "Navegación ampliada" },
   "summary": {
-    "en": "Shape the primary navigation and the user menu, and keep users on the pages meant for them.",
-    "es": "Dé forma a la navegación principal y al menú de usuario, y mantenga a los usuarios en las páginas que les corresponden."
+    "en": "Shape every navigation of Moodle, from the primary navigation to the site administration, and keep users on the pages meant for them.",
+    "es": "Dé forma a todas las navegaciones de Moodle, de la navegación principal a la administración del sitio, y mantenga a los usuarios en las páginas que les corresponden."
   },
   "directory": { "published": "auto", "url": null },
   "translations": { "source": "l10n" }

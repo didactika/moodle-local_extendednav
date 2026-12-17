@@ -1,0 +1,42 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_extendednav/screen_loading
+
+    What holds the place of a screen until its React component draws it: a card with the lines of a list.
+
+    Context variables required for this template:
+    * attributes - Array of the data attributes of the screen, each with name and value.
+
+    Example context (json):
+    {
+        "attributes": [{"name": "data-region", "value": "manage"}]
+    }
+}}
+<div class="len" {{#attributes}}{{name}}="{{value}}" {{/attributes}}>
+    <span class="sr-only visually-hidden" role="status">{{#str}}loading{{/str}}</span>
+    <div class="card" aria-hidden="true">
+        <div class="px-3 py-2 border-bottom"><span class="placeholder">&nbsp;</span></div>
+        <table class="table" role="presentation">
+            <tbody>
+                <tr><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
+                <tr><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
+                <tr><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td><td><span class="placeholder"></span></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>

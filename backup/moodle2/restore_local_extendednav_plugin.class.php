@@ -25,6 +25,9 @@ class restore_local_extendednav_plugin extends restore_local_plugin {
     /** @var \stdClass[] Nodes read from the backup, saved together once their conditions point to what was restored. */
     private array $restored = [];
 
+    /** @var bool Whether the backup says what its nodes inherit; the ones of the versions up to 2.1.0 do not. */
+    private bool $says = true;
+
     /** @var array Keys the restored contexts already set, as "context|menu|nodekey", read once for each context. */
     private array $existing = [];
 
@@ -75,6 +78,8 @@ class restore_local_extendednav_plugin extends restore_local_plugin {
         $contextid = (int)$this->task->get_contextid();
         unset($data->id);
         $data->contextid = $contextid;
+        $this->says = $this->says && isset($data->inherits);
+        $data->inherits = (int)($data->inherits ?? \local_extendednav\local\node\inheritance::NOTHING);
         $data->availability = $this->restore_conditions($data->availability ?? null);
         // What the context already sets, when the backup goes into an existing course, read once for the context.
         if (!isset($this->existing[$contextid])) {
@@ -181,8 +186,14 @@ class restore_local_extendednav_plugin extends restore_local_plugin {
         if ($this->restored) {
             $DB->insert_records('local_extendednav', $this->restored);
         }
-        $this->restored = [];
         \local_extendednav\local\node\repository::purge();
+        if ($this->restored && !$this->says) {
+            \local_extendednav\local\node\inheritance::settle(array_map(
+                static fn(\stdClass $record): array => [$record->menu, $record->contextid],
+                $this->restored
+            ), true);
+        }
+        $this->restored = [];
     }
 
     /**

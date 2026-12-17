@@ -20,6 +20,7 @@ use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
 use local_extendednav\local\node\access;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
 
@@ -145,19 +146,18 @@ final class change_nodes extends node_service {
         $params = self::validate_parameters(self::delete_parameters(), compact('menu', 'contextid', 'nodekeys'));
         self::require_scope($params['menu'], $params['contextid'], 'deletenodes');
 
+        if ($params['contextid'] !== 0) {
+            // An exception goes whatever the navigation says about the node: the scope goes back to what it inherits.
+            inheritance::settle([[$params['menu'], $params['contextid']]]);
+            return ['count' => inheritance::drop_content($params['menu'], $params['contextid'], $params['nodekeys'])];
+        }
         [$in, $inparams] = $DB->get_in_or_equal($params['nodekeys'] ?: [''], SQL_PARAMS_NAMED);
         $records = $DB->get_records_select(
             'local_extendednav',
             'menu = :menu AND contextid = :contextid AND nodekey ' . $in,
-            ['menu' => $params['menu'], 'contextid' => $params['contextid']] + $inparams
+            ['menu' => $params['menu'], 'contextid' => 0] + $inparams
         );
-        if ($params['contextid'] === 0) {
-            return ['count' => manager::delete($records)];
-        }
-        // An exception is deleted whatever the navigation says about the node: the scope goes back to what it inherits.
-        $DB->delete_records_list('local_extendednav', 'id', array_keys($records));
-        repository::purge();
-        return ['count' => count($records)];
+        return ['count' => manager::delete($records)];
     }
 
     /**
@@ -258,6 +258,47 @@ final class change_nodes extends node_service {
      * @return external_single_structure
      */
     public static function place_returns(): external_single_structure {
+        return self::count_returns();
+    }
+
+    /**
+     * Describes reset_order().
+     *
+     * @return external_function_parameters
+     */
+    public static function reset_order_parameters(): external_function_parameters {
+        return new external_function_parameters([
+            'menu' => new external_value(PARAM_ALPHANUMEXT, 'Navigation key.'),
+            'contextid' => new external_value(PARAM_INT, 'Context of the scope.'),
+        ]);
+    }
+
+    /**
+     * Takes away the order a category, a course, an activity or a user gave a navigation, so its nodes follow the order around
+     * it again. What was changed in each node stays.
+     *
+     * @param string $menu Navigation key.
+     * @param int $contextid Context of the scope.
+     * @return array 1 when it had an order of its own, 0 when it had none.
+     */
+    public static function reset_order(string $menu, int $contextid): array {
+        $params = self::validate_parameters(self::reset_order_parameters(), compact('menu', 'contextid'));
+        if ($params['contextid'] === 0) {
+            throw new \invalid_parameter_exception('The site inherits no order.');
+        }
+        self::require_scope($params['menu'], $params['contextid'], 'changeorder');
+        inheritance::settle([[$params['menu'], $params['contextid']]]);
+        $had = inheritance::has_order($params['menu'], $params['contextid']);
+        inheritance::drop_order($params['menu'], $params['contextid']);
+        return ['count' => $had ? 1 : 0];
+    }
+
+    /**
+     * Describes reset_order()'s result.
+     *
+     * @return external_single_structure
+     */
+    public static function reset_order_returns(): external_single_structure {
         return self::count_returns();
     }
 

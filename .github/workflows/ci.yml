@@ -264,6 +264,27 @@ jobs:
         if: ${{ !cancelled() }}
         run: moodle-plugin-ci grunt --max-lint-warnings 0
 
+      # The React screens: their types, the files built from them, which have to be the ones committed, and their tests.
+      - name: Check the React screens
+        if: ${{ !cancelled() && hashFiles('plugin/tsconfig.json') != '' }}
+        run: |
+          source "$NVM_DIR/nvm.sh"
+          nvm use "$(cat moodle/.nvmrc)"
+          path=$(php -r '
+            define("CLI_SCRIPT", true);
+            require "moodle/config.php";
+            $plugin = new stdClass();
+            require "plugin/version.php";
+            echo core_component::get_component_directory($plugin->component);
+          ')
+          cd moodle
+          root=$(realpath --relative-to=. "$path")
+          npx --no-install grunt jsconfig
+          npx --no-install tsc --project "$root/tsconfig.json"
+          npx --no-install grunt react --root="$root"
+          diff -r ../plugin/js/esm/build "$root/js/esm/build"
+          npx --no-install jest --watchman=false "$root"
+
       # Only for a plugin that writes its styles as SCSS and compiles them with its own tools/build-styles.mjs, which takes
       # the root of a Moodle checkout and, with --check, fails when styles.css is not what the SCSS produces.
       - name: Check generated component styles

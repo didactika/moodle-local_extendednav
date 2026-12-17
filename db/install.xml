@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/extendednav/db" VERSION="20261125" COMMENT="XMLDB file for Moodle local/extendednav"
+<XMLDB PATH="local/extendednav/db" VERSION="20261216" COMMENT="XMLDB file for Moodle local/extendednav"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
@@ -25,6 +25,7 @@
         <FIELD NAME="placement" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Where a secondary navigation node goes: 0 = where Moodle puts it, 1 = always in the More menu, 2 = never in the More menu"/>
         <FIELD NAME="hideadmins" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 to hide the node from site administrators too. By default an administrator sees every node"/>
         <FIELD NAME="availability" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Conditions of the node as Moodle's Restrict access writes them (JSON), or null when it has none"/>
+        <FIELD NAME="inherits" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="What a row of a context keeps following from around it: 0 = nothing, 1 = what the node is, as the row only moves it, 2 = its place, as the row only changes it"/>
         <FIELD NAME="sortorder" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="timemodified" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
@@ -35,6 +36,27 @@
       <INDEXES>
         <INDEX NAME="menu_nodekey_context" UNIQUE="true" FIELDS="menu, nodekey, contextid"/>
         <INDEX NAME="menu_context" UNIQUE="false" FIELDS="menu, contextid"/>
+      </INDEXES>
+    </TABLE>
+    <TABLE NAME="local_extendednav_log" COMMENT="The activity log of the navigations: who created, changed or deleted each node, when and what changed">
+      <FIELDS>
+        <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
+        <FIELD NAME="menu" TYPE="char" LENGTH="50" NOTNULL="true" SEQUENCE="false" COMMENT="Navigation of the node"/>
+        <FIELD NAME="nodekey" TYPE="char" LENGTH="50" NOTNULL="true" SEQUENCE="false" COMMENT="Key of the node"/>
+        <FIELD NAME="nodeid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Id the node has, or had before it was deleted"/>
+        <FIELD NAME="action" TYPE="char" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="created, updated or deleted"/>
+        <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Who did it, 0 for nobody"/>
+        <FIELD NAME="ip" TYPE="char" LENGTH="45" NOTNULL="false" SEQUENCE="false" COMMENT="Address it was done from"/>
+        <FIELD NAME="changes" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="The fields changed with their values before and after, as JSON"/>
+        <FIELD NAME="timecreated" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
+      </FIELDS>
+      <KEYS>
+        <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
+        <KEY NAME="userid" TYPE="foreign" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
+      </KEYS>
+      <INDEXES>
+        <INDEX NAME="menu_time" UNIQUE="false" FIELDS="menu, timecreated"/>
+        <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated"/>
       </INDEXES>
     </TABLE>
   </TABLES>

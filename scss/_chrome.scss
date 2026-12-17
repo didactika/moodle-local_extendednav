@@ -175,6 +175,11 @@
             // below the header, which stays over the rows: the header has one line, a little under 3rem.
             scroll-padding-block-start: 3rem;
 
+            // From Moodle 5.0 a table has a line above it, which would double the one of the toolbar.
+            & .table {
+                border-top: 0;
+            }
+
             // A sticky cell leaves a collapsed border behind when the rows scroll: its line is a shadow, which goes with it.
             & thead th {
                 position: sticky;
@@ -182,7 +187,7 @@
                 z-index: 1;
                 border-bottom-width: 0;
                 background-color: var(--dd-surface);
-                box-shadow: inset 0 -1px 0 var(--dd-line);
+                box-shadow: inset 0 -1px 0 var(--dd-hairline);
             }
 
             // The line under the header is that shadow alone: the first row draws no line of its own above it (Bootstrap 4
@@ -191,6 +196,14 @@
                 border-top-width: 0;
             }
         }
+    }
+
+    // The foot rises over the last pixel of the box of the table, so when the last row reaches it their two lines are one.
+    & [data-region="foot"] {
+        position: relative;
+        z-index: 1;
+        margin-top: -1px;
+        background-color: var(--dd-surface);
     }
 
     // The empty and error states take the height of the table and of the pager they replace, so the card does not change height
@@ -216,7 +229,7 @@
 
         & thead th {
             border-top: 0;
-            border-bottom: 1px solid var(--dd-line);
+            border-bottom: 1px solid var(--dd-hairline);
             color: var(--dd-muted);
             font-size: 0.75rem;
             font-weight: 600;
@@ -413,7 +426,7 @@
             // A header cell of a fixed column keeps the line under the header too.
             & thead th:first-child {
                 z-index: 2;
-                box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-line);
+                box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-hairline);
             }
 
             // When the first column is the one of the checkboxes, the name beside it stays in view too: the checkbox keeps a
@@ -427,7 +440,7 @@
             }
 
             & thead th[data-column="select"] {
-                box-shadow: inset 0 -1px 0 var(--dd-line);
+                box-shadow: inset 0 -1px 0 var(--dd-hairline);
             }
 
             & :is(th, td)[data-column="select"] + :is(th, td) {
@@ -441,7 +454,7 @@
 
             & thead th[data-column="select"] + th {
                 z-index: 2;
-                box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-line);
+                box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-hairline);
             }
 
             // A fixed column never takes the whole width: a long name or email ends with an ellipsis, so the rest of the row

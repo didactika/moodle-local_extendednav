@@ -225,5 +225,54 @@ function xmldb_local_extendednav_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112611, 'local', 'extendednav');
     }
 
+    if ($oldversion < 2026112715) {
+        // The activity log has a table of its own, with an index on the navigation and the time: the log of Moodle has every action
+        // of the site and none on either, so reading it took longer as the site grew.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_extendednav_log');
+        $table->add_field('id', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, XMLDB_SEQUENCE);
+        $table->add_field('menu', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL);
+        $table->add_field('nodekey', XMLDB_TYPE_CHAR, '50', null, XMLDB_NOTNULL);
+        $table->add_field('nodeid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('action', XMLDB_TYPE_CHAR, '10', null, XMLDB_NOTNULL);
+        $table->add_field('userid', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_field('ip', XMLDB_TYPE_CHAR, '45');
+        $table->add_field('changes', XMLDB_TYPE_TEXT);
+        $table->add_field('timecreated', XMLDB_TYPE_INTEGER, '10', null, XMLDB_NOTNULL, null, '0');
+        $table->add_key('primary', XMLDB_KEY_PRIMARY, ['id']);
+        $table->add_key('userid', XMLDB_KEY_FOREIGN, ['userid'], 'user', ['id']);
+        $table->add_index('menu_time', XMLDB_INDEX_NOTUNIQUE, ['menu', 'timecreated']);
+        $table->add_index('timecreated', XMLDB_INDEX_NOTUNIQUE, ['timecreated']);
+        if (!$dbman->table_exists($table)) {
+            $dbman->create_table($table);
+            // From now on the entries are written there; a task copies the ones from before, however long the log of Moodle is.
+            if ($dbman->table_exists('logstore_standard_log')) {
+                set_config('logcopy_before', time(), 'local_extendednav');
+                \core\task\manager::queue_adhoc_task(new \local_extendednav\task\copy_activity_log(), true);
+            }
+        }
+        // How far the clean-up had read the log of Moodle, which it no longer reads.
+        unset_config('logretention_done', 'local_extendednav');
+
+        upgrade_plugin_savepoint(true, 2026112715, 'local', 'extendednav');
+    }
+
+    if ($oldversion < 2026112716) {
+        // What a row of a category, a course, an activity or a user keeps following from around it: a context that only moves a
+        // node no longer copies every node of the navigation. A task then finds out what the rows already there inherit.
+        $dbman = $DB->get_manager();
+        $table = new xmldb_table('local_extendednav');
+        $field = new xmldb_field('inherits', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'availability');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+        cache_helper::purge_by_definition('local_extendednav', 'nodes');
+        if ($DB->record_exists_select('local_extendednav', 'contextid <> 0')) {
+            \core\task\manager::queue_adhoc_task(new \local_extendednav\task\settle_exceptions(), true);
+        }
+
+        upgrade_plugin_savepoint(true, 2026112716, 'local', 'extendednav');
+    }
+
     return true;
 }

@@ -21,6 +21,9 @@ use local_extendednav\local\node\access;
 use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\io\importer::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\io\exporter::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\io\scope::class)]
 /**
  * Tests for the export and the import of the nodes that apply to a category or a course.
  *

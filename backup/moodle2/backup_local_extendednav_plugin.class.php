@@ -52,7 +52,7 @@ class backup_local_extendednav_plugin extends backup_local_plugin {
 
         $node = new backup_nested_element('navigation_node', ['id'], [
             'menu', 'nodekey', 'title', 'tooltip', 'url', 'icon', 'visibility', 'roles', 'blockaccess', 'langs', 'parentkey',
-            'display', 'popupwidth', 'popupheight', 'placement', 'hideadmins', 'availability', 'sortorder',
+            'display', 'popupwidth', 'popupheight', 'placement', 'hideadmins', 'availability', 'inherits', 'sortorder',
             'timecreated', 'timemodified',
         ]);
         $wrapper->add_child($node);

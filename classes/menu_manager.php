@@ -120,7 +120,7 @@ class menu_manager {
      * Returns what the page of the state shows: the switch of the whole plugin, and every navigation with its own switch, in
      * groups as the column of the navigations orders them; the kinds of activity the site does not use come last, folded.
      *
-     * @return array Context of the template local_extendednav/status/page.
+     * @return array What the component Status receives: pluginenabled, upgradepending and groups.
      */
     public static function get_status_context(): array {
         $row = static function (string $key): ?array {
@@ -155,13 +155,6 @@ class menu_manager {
                 'rows' => $rows([\local_extendednav\menu\admintree::KEY])],
         ];
         $groups = array_values(array_filter($groups, static fn(array $group): bool => !empty($group['rows'])));
-        foreach ($groups as &$group) {
-            $group['countlabel'] = get_string('status_group_count', 'local_extendednav', (object)[
-                'on' => count(array_filter($group['rows'], static fn(array $entry): bool => $entry['enabled'])),
-                'count' => count($group['rows']),
-            ]);
-        }
-        unset($group);
 
         return [
             'pluginenabled' => (bool)get_config('local_extendednav', 'enable_plugin'),
@@ -244,9 +237,9 @@ class menu_manager {
      * @param string $script Page the links open, such as /local/extendednav/manage.php.
      * @param array $params Other parameters of the links, such as the context of a category or a course.
      * @param string[]|null $only The navigations listed, or null for all of them.
-     * @return array The entries of the column (origins) and the options of the select (originoptions).
+     * @return array[] The entries, each with its key, its names, its address, its icon and whether it is the one shown and is off.
      */
-    public static function get_origin_groups(string $current, string $script, array $params = [], ?array $only = null): array {
+    public static function get_origins(string $current, string $script, array $params = [], ?array $only = null): array {
         $item = static function (string $key) use ($current, $script, $params, $only): ?array {
             $menu = self::get_menu($key);
             if ($menu === null || ($only !== null && !in_array($key, $only, true))) {
@@ -286,107 +279,6 @@ class menu_manager {
                 'off' => false,
             ];
         }
-        $origins = array_merge($origins, $items(['admin']));
-        $options = array_map(static fn(array $entry): array => ['name' => $entry['short'], 'url' => $entry['url'],
-            'selected' => $entry['active']], $origins);
-        return ['origins' => $origins, 'originoptions' => $options];
-    }
-
-    /**
-     * Returns the kinds of activity as the list of the kinds shows them, the ones the site uses first: each with its icon, how
-     * many activities of the site are of that kind and in how many courses, what the site changes in its navigation (the items
-     * hidden, restricted, renamed and added), how many courses, categories or activities change it on their own, and when it
-     * was last changed.
-     *
-     * @param string $script Page each kind opens, such as /local/extendednav/manage.php.
-     * @param array $params Other parameters of the links.
-     * @return array The rows.
-     */
-    public static function get_kind_rows(string $script, array $params = []): array {
-        global $DB;
-
-        $usage = $DB->get_records_sql(
-            'SELECT m.name, COUNT(cm.id) AS activities, COUNT(DISTINCT cm.course) AS courses
-               FROM {modules} m
-               JOIN {course_modules} cm ON cm.module = m.id
-              WHERE cm.deletioninprogress = 0
-           GROUP BY m.name'
-        );
-        $like = $DB->sql_like('menu', ':prefix');
-        $prefix = ['prefix' => \local_extendednav\menu\activity::PREFIX . '%'];
-        // The exceptions: how many contexts change each navigation, and when they last did.
-        $exceptions = $DB->get_records_sql(
-            "SELECT menu, COUNT(DISTINCT contextid) AS contexts, MAX(timemodified) AS lastchange
-               FROM {local_extendednav}
-              WHERE $like AND contextid > 0
-           GROUP BY menu",
-            $prefix
-        );
-        // The rows of the site, few for each kind: what they change is read from them.
-        $site = [];
-        $records = $DB->get_recordset_select(
-            'local_extendednav',
-            "$like AND contextid = 0",
-            $prefix,
-            '',
-            'id, menu, nodekey, title, visibility, availability, langs, timecreated, timemodified'
-        );
-        foreach ($records as $record) {
-            $site[$record->menu][] = $record;
-        }
-        $records->close();
-
-        $rows = [];
-        foreach (\local_extendednav\menu\activity::types() as $modname => $name) {
-            $menu = new \local_extendednav\menu\activity($modname);
-            $key = $menu->get_key();
-            $natives = $menu->get_native_nodes();
-            $changes = ['hidden' => 0, 'restricted' => 0, 'renamed' => 0, 'added' => 0];
-            $last = (int)($exceptions[$key]->lastchange ?? 0);
-            foreach ($site[$key] ?? [] as $record) {
-                $native = isset($natives[$record->nodekey]);
-                if (!$native) {
-                    $changes['added']++;
-                } else if (trim((string)$record->title) !== '') {
-                    $changes['renamed']++;
-                }
-                $visibility = (int)$record->visibility;
-                if ($visibility === \local_extendednav\local\node\access::VISIBILITY_HIDDEN) {
-                    $changes['hidden']++;
-                } else if (
-                    $visibility === \local_extendednav\local\node\access::VISIBILITY_ROLES || !empty($record->langs)
-                ) {
-                    $changes['restricted']++;
-                }
-                // A row Moodle's item got when it was found is no change until it is saved again.
-                if (!$native || (int)$record->timemodified > (int)$record->timecreated) {
-                    $last = max($last, (int)$record->timemodified);
-                }
-            }
-            $badges = [];
-            foreach (array_filter($changes) as $change => $count) {
-                $badges[] = ['label' => get_string('kinds_' . $change, 'local_extendednav', $count)];
-            }
-            $activities = (int)($usage[$modname]->activities ?? 0);
-            $rows[] = [
-                'key' => $key,
-                'name' => $name,
-                'component' => 'mod_' . $modname,
-                'url' => (new \moodle_url($script, $params + ['menu' => $key]))->out(false),
-                'activities' => $activities,
-                'usage' => $activities ? get_string('kinds_usage', 'local_extendednav', (object)[
-                    'activities' => $activities,
-                    'courses' => (int)$usage[$modname]->courses,
-                ]) : get_string('kinds_unused', 'local_extendednav'),
-                'itemslabel' => get_string('kinds_items_count', 'local_extendednav', count($natives)),
-                'changes' => $badges,
-                'exceptions' => (int)($exceptions[$key]->contexts ?? 0),
-                'lastchange' => $last ? userdate($last, get_string('strftimedatefullshort', 'core_langconfig')) : '',
-                'off' => !self::is_enabled($key),
-            ];
-        }
-        usort($rows, static fn(array $one, array $two): int => [$two['activities'] > 0, $one['name']]
-            <=> [$one['activities'] > 0, $two['name']]);
-        return $rows;
+        return array_merge($origins, $items(['admin']));
     }
 }

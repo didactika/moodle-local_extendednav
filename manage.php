@@ -28,6 +28,7 @@ use local_extendednav\local\navigation\context_scope;
 use local_extendednav\local\navigation\sample_page;
 use local_extendednav\menu\admintree;
 use local_extendednav\menu_manager;
+use local_extendednav\output\screen;
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
@@ -45,17 +46,15 @@ if ($contextid && ($scope = context_scope::from_id($contextid))) {
 if ($menukey === menu_manager::ACTIVITIES) {
     $PAGE->set_url(new moodle_url('/local/extendednav/manage.php', ['menu' => $menukey]));
     $PAGE->navbar->add(get_string('origin_group_activity', 'local_extendednav'), $PAGE->url);
-    $groups = menu_manager::get_origin_groups($menukey, '/local/extendednav/manage.php');
+    $origins = menu_manager::get_origins($menukey, '/local/extendednav/manage.php');
     echo $OUTPUT->header();
-    echo $OUTPUT->render_from_template('local_extendednav/manage/kinds', [
+    echo $OUTPUT->heading(get_string('manage_nodes', 'local_extendednav'));
+    echo (new screen('Kinds', [
+        'opens' => 'manage',
         'name' => get_string('origin_group_activity', 'local_extendednav'),
         'description' => get_string('manage_nodes_desc', 'local_extendednav'),
-        'origins' => $groups['origins'],
-        'originoptions' => $groups['originoptions'],
-        'rows' => menu_manager::get_kind_rows('/local/extendednav/manage.php'),
-    ]);
-    $PAGE->requires->js_call_amd('local_extendednav/kinds', 'init', ['[data-region="kinds"]']);
-    $PAGE->requires->js_call_amd('local_extendednav/local/select_menu', 'init');
+        'origins' => $origins,
+    ], ['region' => 'kinds']))->render();
     echo $OUTPUT->footer();
     die();
 }
@@ -79,47 +78,43 @@ if ($menu instanceof \local_extendednav\menu\activity) {
     $PAGE->navbar->add($menu->get_short_name(), $pageurl);
 }
 
-// The navigations, in groups: the ones of the whole site, the ones of the courses and the site administration.
-$groups = menu_manager::get_origin_groups($menukey, '/local/extendednav/manage.php');
-['origins' => $origins, 'originoptions' => $originoptions] = $groups;
-
-$scopeparams = ['menu' => $menukey];
+$params = ['menu' => $menukey];
 // A page that shows the navigation, so its nodes can be found from the empty list.
 $sample = sample_page::for_navigation($menukey);
-$config = json_encode([
-    'menu' => $menukey,
-    'contextid' => 0,
-    'tree' => nodes::is_tree($menukey),
-    'treetop' => $menu->get_name(),
-    'canrestrict' => true,
-    'sampleurl' => $sample ? $sample->out(false) : '',
-]);
+$address = static fn(string $script, array $more = []): string =>
+    (new moodle_url('/local/extendednav/' . $script, $params + $more))->out(false);
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('local_extendednav/manage/page', [
-    'id' => 'len-nodes',
-    'config' => $config,
+echo $OUTPUT->heading(get_string('manage_nodes', 'local_extendednav'));
+echo (new screen('ManageNodes', [
+    'menu' => $menukey,
+    'contextid' => 0,
+    'scope' => 'site',
     'name' => $menu->get_name(),
-    'origins' => $origins,
-    'originoptions' => $originoptions,
+    'description' => get_string('manage_nodes_desc', 'local_extendednav'),
+    // The navigations of the whole site, the ones of the courses and the site administration.
+    'origins' => menu_manager::get_origins($menukey, '/local/extendednav/manage.php'),
+    'compact' => false,
+    'tree' => nodes::is_tree($menukey),
+    'canrestrict' => true,
+    // The navigation of a kind of activity can be looked for in the activities of the site.
+    'candiscover' => $menu instanceof \local_extendednav\menu\activity,
+    'canorder' => false,
     'enabled' => menu_manager::is_turned_on($menukey),
     // While the whole plugin is off its switch, on the page of the state, rules every navigation.
     'pluginoff' => !get_config('local_extendednav', 'enable_plugin'),
-    'statusurl' => (new moodle_url('/local/extendednav/status.php'))->out(false),
-    'sitewide' => true,
-    'hasscopes' => $hasscopes,
-    'exceptionsurl' => (new moodle_url('/local/extendednav/exceptions.php', ['menu' => $menukey]))->out(false),
-    'canadd' => true,
-    // The navigation of a kind of activity can be looked for in the activities of the site.
-    'candiscover' => $menu instanceof \local_extendednav\menu\activity,
-    'addurl' => (new moodle_url('/local/extendednav/edit.php', $scopeparams))->out(false),
-    'importurl' => (new moodle_url('/local/extendednav/import.php', ['menu' => $menukey]))->out(false),
-    'exporturl' => (new moodle_url('/local/extendednav/export.php', ['menu' => $menukey]))->out(false),
-    'exporteverythingurl' => (new moodle_url('/local/extendednav/export.php', ['menu' => $menukey, 'everything' => 1]))->out(false),
-    'exportchooseurl' => (new moodle_url('/local/extendednav/export.php', ['menu' => $menukey, 'choose' => 1]))->out(false),
-    'searchlabel' => get_string('search_nodes', 'local_extendednav'),
+    'urls' => [
+        'add' => $address('edit.php'),
+        'edit' => $address('edit.php'),
+        'import' => $address('import.php'),
+        'export' => $address('export.php'),
+        'exporteverything' => $address('export.php', ['everything' => 1]),
+        'exportchoose' => $address('export.php', ['choose' => 1]),
+        'status' => (new moodle_url('/local/extendednav/status.php'))->out(false),
+        'exceptions' => $hasscopes ? $address('exceptions.php') : '',
+        'sample' => $sample ? $sample->out(false) : '',
+    ],
     // The kinds of restriction the menu Restriction of the list offers.
-    'restrictions' => \local_extendednav\local\listing\nodes::restriction_options(),
-]);
-$PAGE->requires->js_call_amd('local_extendednav/manage', 'init', ['[data-region="manage"]']);
+    'restrictions' => nodes::restriction_options(),
+], ['region' => 'manage', 'scope' => 'site']))->render();
 echo $OUTPUT->footer();
