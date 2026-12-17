@@ -20,6 +20,7 @@ use local_extendednav\menu_manager;
 use local_extendednav\local\node\access;
 use local_extendednav\local\node\repository;
 use local_extendednav\local\support\url_helper;
+use local_extendednav\menu\secondary;
 
 /**
  * Blocks access to the URLs of nodes the user is not allowed.
@@ -63,7 +64,7 @@ class access_guard {
             return;
         }
 
-        $target = self::evaluate($current, (int)$USER->id);
+        $target = self::evaluate($current, (int)$USER->id, $page->context, static fn(): array => self::addresses_of($page));
         if ($target === null) {
             return;
         }
@@ -74,18 +75,60 @@ class access_guard {
     /**
      * Decides what happens to a user opening a page.
      *
+     * The exceptions of a category, a course or an activity block only the pages inside it, so whoever changes a course cannot
+     * block a page of the rest of the site.
+     *
      * @param string $current Site path of the page.
      * @param int $userid User id.
+     * @param \context|null $context Context of the page, or null to apply the nodes of the site only.
+     * @param callable|null $addresses Returns the addresses of the navigation of the page, see {@see addresses_of()}.
      * @return string|null Null when the page is allowed, the site path to redirect to,
      *                     or an empty string when every fallback page is blocked too.
      */
-    public static function evaluate(string $current, int $userid): ?string {
+    public static function evaluate(
+        string $current,
+        int $userid,
+        ?\context $context = null,
+        ?callable $addresses = null
+    ): ?string {
         if (self::is_immune($current)) {
             return null;
         }
 
-        $rules = self::get_user_rules(repository::get_all(), $userid);
-        if (!self::is_blocked($current, $rules)) {
+        // A navigation that is off blocks nothing, as it changes nothing.
+        $enabled = [];
+        $nodes = array_filter(repository::get_all(), static function (\stdClass $node) use (&$enabled): bool {
+            return $enabled[$node->menu] ??= menu_manager::is_enabled($node->menu);
+        });
+        $scoped = $context ? self::get_scoped_menus($nodes, $context) : [];
+        if (empty($scoped)) {
+            $rules = self::get_user_rules($nodes, $userid);
+            $blocked = self::is_blocked($current, $rules);
+        } else {
+            // The address of a node of Moodle has the course or the activity where it was first seen: here, a node that blocks or
+            // that the context changes has the one of the navigation of the page.
+            $here = $addresses ? $addresses() : [];
+            $effective = array_filter($nodes, static fn(\stdClass $node): bool => !isset($scoped[$node->menu]));
+            foreach (array_keys($scoped) as $menu) {
+                foreach (repository::get_scoped_nodes($menu, $context) as $key => $node) {
+                    $ofmoodle = trim((string)($node->url ?? '')) === '' && !empty($here[$menu][$key]);
+                    if ($ofmoodle && (!empty($node->blockaccess) || !empty($node->contextid))) {
+                        $node = clone $node;
+                        $node->url = $here[$menu][$key];
+                    }
+                    $effective[] = $node;
+                }
+            }
+            $isown = static fn(\stdClass $node): bool => !empty($node->contextid);
+            $own = self::get_user_rules(array_filter($effective, $isown), $userid);
+            $rules = self::get_user_rules(array_filter($effective, static fn(\stdClass $node): bool => !$isown($node)), $userid);
+            // An exception replaces the node of the site it changes. A link of its own opens what another exception blocks, but not
+            // what the site blocks.
+            $own['allowed'] = array_merge($own['allowed'], $rules['allowed']);
+            $blocked = self::is_blocked($current, $rules) || self::is_blocked($current, $own);
+            $rules = self::get_user_rules($nodes, $userid);
+        }
+        if (!$blocked) {
             return null;
         }
 
@@ -95,6 +138,50 @@ class access_guard {
             }
         }
         return '';
+    }
+
+    /**
+     * Returns the navigations whose nodes have to be read as the context of a page has them: the ones a category, a course or an
+     * activity can change, when the site or an exception around the page blocks something in them.
+     *
+     * @param \stdClass[] $nodes Nodes of the site, of the navigations that are on.
+     * @param \context $context Context of the page.
+     * @return bool[] By navigation key.
+     */
+    private static function get_scoped_menus(array $nodes, \context $context): array {
+        $menus = [];
+        foreach ($nodes as $node) {
+            if (!empty($node->blockaccess) && (int)$node->visibility !== access::VISIBILITY_ALL) {
+                $menus[$node->menu] = true;
+            }
+        }
+        $blocking = repository::get_blocking_contexts();
+        foreach ($blocking ? $context->get_parent_context_ids(true) : [] as $contextid) {
+            foreach ($blocking[$contextid] ?? [] as $menu) {
+                $menus[$menu] = true;
+            }
+        }
+        // Each user arranges their own Preferences page, which must not open nor block a page: only the site decides there.
+        return array_filter($menus, static fn(string $menu): bool => menu_manager::is_enabled($menu)
+            && menu_manager::get_menu($menu) instanceof secondary, ARRAY_FILTER_USE_KEY);
+    }
+
+    /**
+     * Returns the addresses that the nodes of Moodle have in the secondary navigation of a page.
+     *
+     * @param \moodle_page $page The page.
+     * @return string[][] Site paths by node key, by navigation key; empty when the page has no navigation that is changed.
+     */
+    private static function addresses_of(\moodle_page $page): array {
+        if (!$page->has_secondary_navigation()) {
+            return [];
+        }
+        $origin = injector::get_origin($page->context, (int)$page->course->id, $page->cm ? (string)$page->cm->modname : null);
+        if ($origin === null || !menu_manager::is_enabled($origin)) {
+            return [];
+        }
+        $seen = secondary::describe(secondary::children_of($page->secondarynav));
+        return [$origin => array_map(static fn(\stdClass $node): string => $node->action, $seen)];
     }
 
     /**
