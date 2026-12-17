@@ -1275,7 +1275,7 @@
     height: var(--dd-h);
     padding: 0;
     border-radius: var(--dd-radius);
-    font-size: 0.9375rem;
+    font-size: 1rem;
 }
 
 .len .btn-icon.btn-sm,
@@ -1286,7 +1286,6 @@
     width: var(--dd-h-sm);
     height: var(--dd-h-sm);
     border-radius: var(--dd-radius-sm);
-    font-size: 0.8125rem;
 }
 
 .len .btn-icon .icon,
@@ -1459,6 +1458,7 @@
 .path-admin-local-extendednav .modal [data-region=foot] .btn.btn-icon,
 #page-admin-setting-local_extendednav_settings .modal [data-region=foot] .btn.btn-icon,
 #page-local-extendednav-manage .modal [data-region=foot] .btn.btn-icon {
+    font-size: 0.8125rem;
     border-color: color-mix(in srgb, var(--dd-ink) 55%, var(--dd-surface));
     background-color: transparent;
     color: var(--dd-c-ink);
