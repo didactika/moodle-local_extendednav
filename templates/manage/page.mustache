@@ -69,16 +69,13 @@
                 {{/sitewide}}
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2" data-region="actions">
-                {{#canadd}}
-                    <a class="btn btn-primary" href="{{addurl}}" data-action="addnode">{{#pix}}t/add, core{{/pix}} {{#str}}add_node, local_extendednav{{/str}}</a>
-                {{/canadd}}
                 {{#candiscover}}
-                    <button type="button" class="btn btn-outline-secondary" data-action="discover" title="{{#str}}discover_help, local_extendednav{{/str}}" aria-label="{{#str}}discover, local_extendednav{{/str}}">{{#pix}}i/search, core{{/pix}} <span class="d-none d-xl-inline">{{#str}}discover, local_extendednav{{/str}}</span></button>
+                    <button type="button" class="btn btn-outline-secondary" data-action="discover" title="{{#str}}discover_help, local_extendednav{{/str}}">{{#pix}}i/search, core{{/pix}} {{#str}}discover, local_extendednav{{/str}}</button>
                 {{/candiscover}}
                 {{#sitewide}}
-                <a class="btn btn-outline-secondary" href="{{importurl}}" title="{{#str}}import, local_extendednav{{/str}}" aria-label="{{#str}}import, local_extendednav{{/str}}">{{#pix}}i/import, core{{/pix}} <span class="d-none d-xl-inline">{{#str}}import, local_extendednav{{/str}}</span></a>
+                <a class="btn btn-outline-secondary" href="{{importurl}}"><span class="text-success">{{#pix}}i/import, core{{/pix}}</span> {{#str}}import, local_extendednav{{/str}}</a>
                 <span class="dropdown d-inline-flex position-relative" data-menu="export">
-                    <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-menu-toggle aria-haspopup="true" aria-expanded="false" title="{{#str}}export, local_extendednav{{/str}}" aria-label="{{#str}}export, local_extendednav{{/str}}">{{#pix}}t/download, core{{/pix}} <span class="d-none d-xl-inline">{{#str}}export, local_extendednav{{/str}}</span></button>
+                    <button type="button" class="btn btn-outline-secondary dropdown-toggle" data-menu-toggle aria-haspopup="true" aria-expanded="false"><span class="text-info">{{#pix}}i/export, core{{/pix}}</span> {{#str}}export, local_extendednav{{/str}}</button>
                     <span class="dropdown-menu dropdown-menu-end dropdown-menu-right show" hidden>
                         <a class="dropdown-item" href="{{exporturl}}">
                             <span class="d-block fw-bold">{{#str}}export_this, local_extendednav{{/str}}</span>
@@ -98,9 +95,12 @@
                 </span>
                 {{/sitewide}}
                 {{^sitewide}}
-                    {{#importurl}}<a class="btn btn-outline-secondary" href="{{importurl}}" title="{{#str}}import, local_extendednav{{/str}}" aria-label="{{#str}}import, local_extendednav{{/str}}">{{#pix}}i/import, core{{/pix}} <span class="d-none d-xl-inline">{{#str}}import, local_extendednav{{/str}}</span></a>{{/importurl}}
-                    {{#exporturl}}<a class="btn btn-outline-secondary" href="{{exporturl}}" title="{{#str}}export, local_extendednav{{/str}}" aria-label="{{#str}}export, local_extendednav{{/str}}">{{#pix}}t/download, core{{/pix}} <span class="d-none d-xl-inline">{{#str}}export, local_extendednav{{/str}}</span></a>{{/exporturl}}
+                    {{#importurl}}<a class="btn btn-outline-secondary" href="{{importurl}}"><span class="text-success">{{#pix}}i/import, core{{/pix}}</span> {{#str}}import, local_extendednav{{/str}}</a>{{/importurl}}
+                    {{#exporturl}}<a class="btn btn-outline-secondary" href="{{exporturl}}"><span class="text-info">{{#pix}}i/export, core{{/pix}}</span> {{#str}}export, local_extendednav{{/str}}</a>{{/exporturl}}
                 {{/sitewide}}
+                {{#canadd}}
+                    <a class="btn btn-primary" href="{{addurl}}" data-action="addnode">{{#pix}}t/add, core{{/pix}} {{#str}}add_node, local_extendednav{{/str}}</a>
+                {{/canadd}}
             </div>
         </div>
 
