@@ -24,6 +24,7 @@
 import {useId, useState} from 'react';
 import {describeError} from '../../moodle';
 import {useText} from '../../text';
+import type {Text} from '../../types';
 import Dialog from './Dialog';
 import Icon from './Icon';
 
@@ -54,6 +55,24 @@ export interface Question {
     /** Runs the action, given whether each switch is on; a failure is shown in the dialog. */
     action: (chosen: Record<string, boolean>) => Promise<void>;
 }
+
+/**
+ * The question before turning off a navigation whose nodes block pages, which can be opened while it is off.
+ *
+ * @param text The texts of the screen.
+ * @param trigger The element that had the focus.
+ * @param action Turns the navigation off.
+ * @returns The question.
+ */
+export const turnOffQuestion = (text: Text, trigger: HTMLElement, action: () => Promise<void>): Question => ({
+    title: text('navigation_turn_off_title'),
+    text: text('navigation_turn_off'),
+    button: text('status_confirm_yes'),
+    tone: 'danger',
+    icon: 'i/warning',
+    trigger,
+    action,
+});
 
 /**
  * Draws the dialog.

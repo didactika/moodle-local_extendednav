@@ -24,8 +24,10 @@
 import {useState} from 'react';
 import type {ReactNode} from 'react';
 import {describeError, toast} from '../../moodle';
-import {setEnabled} from '../../repository';
+import {countBlocking, setEnabled} from '../../repository';
 import {useText} from '../../text';
+import ConfirmDialog, {turnOffQuestion} from '../common/ConfirmDialog';
+import type {Question} from '../common/ConfirmDialog';
 import Icon from '../common/Icon';
 import Menu from '../common/Menu';
 
@@ -48,22 +50,31 @@ export interface HeadUrls {
 export function Power({menu, on, locked, onChange}: {menu: string; on: boolean; locked: boolean; onChange: (on: boolean) => void}) {
     const text = useText();
     const [saving, setSaving] = useState(false);
-    const toggle = async(): Promise<void> => {
+    const [question, setQuestion] = useState<Question | null>(null);
+    const save = async(value: boolean): Promise<void> => {
+        await setEnabled(menu, value);
+        onChange(value);
+        void toast(text('saved'));
+    };
+    const toggle = async(button: HTMLButtonElement): Promise<void> => {
         if (saving) {
             return;
         }
         setSaving(true);
         try {
-            await setEnabled(menu, !on);
-            onChange(!on);
-            void toast(text('saved'));
+            // Off, the pages its nodes block can be opened: that is asked first.
+            if (on && await countBlocking(menu) > 0) {
+                setQuestion(turnOffQuestion(text, button, () => save(false)));
+            } else {
+                await save(!on);
+            }
         } catch (error) {
             void toast(describeError(error), 'danger');
         } finally {
             setSaving(false);
         }
     };
-    return <button
+    return <><button
         type="button"
         className={`btn btn-sm rounded-pill ${on ? 'btn-outline-success' : 'btn-outline-secondary'}`}
         data-action="toggleenabled"
@@ -71,10 +82,11 @@ export function Power({menu, on, locked, onChange}: {menu: string; on: boolean; 
         title={text(on ? 'navigation_on_help' : 'navigation_off_help')}
         aria-busy={saving || undefined}
         disabled={locked}
-        onClick={() => void toggle()}
+        onClick={(event) => void toggle(event.currentTarget)}
     >
         <Icon name={on ? 'i/checkedcircle' : 'i/uncheckedcircle'} /> {text(on ? 'navigation_on' : 'navigation_off')}
-    </button>;
+    </button>
+    {question && <ConfirmDialog question={question} onClose={() => setQuestion(null)} />}</>;
 }
 
 /**

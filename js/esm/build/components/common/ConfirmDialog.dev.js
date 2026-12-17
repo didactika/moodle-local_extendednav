@@ -14,6 +14,15 @@ import { useText } from "../../text";
 import Dialog from "./Dialog";
 import Icon from "./Icon";
 const LISTED = 8;
+const turnOffQuestion = /* @__PURE__ */ __name((text, trigger, action) => ({
+  title: text("navigation_turn_off_title"),
+  text: text("navigation_turn_off"),
+  button: text("status_confirm_yes"),
+  tone: "danger",
+  icon: "i/warning",
+  trigger,
+  action
+}), "turnOffQuestion");
 function ConfirmDialog({ question, onClose }) {
   const { title, button, tone = "primary", icon, switches = [], skipped = [], trigger, action } = question;
   const text = useText();
@@ -35,7 +44,7 @@ function ConfirmDialog({ question, onClose }) {
   return /* @__PURE__ */ jsxDEV(Dialog, { title, trigger, onClose, footer: /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV("button", { type: "button", className: "btn btn-secondary", "data-action": "cancel", onClick: onClose, children: text("moodle:cancel") }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-      lineNumber: 85,
+      lineNumber: 104,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -52,34 +61,34 @@ function ConfirmDialog({ question, onClose }) {
       false,
       {
         fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-        lineNumber: 88,
+        lineNumber: 107,
         columnNumber: 9
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-    lineNumber: 84,
+    lineNumber: 103,
     columnNumber: 78
   }, this), children: [
     /* @__PURE__ */ jsxDEV("div", { className: "d-flex align-items-start", children: [
       /* @__PURE__ */ jsxDEV("span", { className: `icon-box text-${tone} me-3`, children: /* @__PURE__ */ jsxDEV(Icon, { name: icon }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-        lineNumber: 97,
+        lineNumber: 116,
         columnNumber: 60
       }, this) }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-        lineNumber: 97,
+        lineNumber: 116,
         columnNumber: 13
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "mb-0", children: question.text }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-        lineNumber: 98,
+        lineNumber: 117,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-      lineNumber: 96,
+      lineNumber: 115,
       columnNumber: 9
     }, this),
     switches.map((option) => /* @__PURE__ */ jsxDEV("div", { className: "form-check form-switch mt-3", children: [
@@ -98,66 +107,67 @@ function ConfirmDialog({ question, onClose }) {
         false,
         {
           fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-          lineNumber: 101,
+          lineNumber: 120,
           columnNumber: 13
         },
         this
       ),
       /* @__PURE__ */ jsxDEV("label", { className: "form-check-label fw-bold", htmlFor: `${id}-${option.key}`, children: option.label }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-        lineNumber: 110,
+        lineNumber: 129,
         columnNumber: 13
       }, this),
       /* @__PURE__ */ jsxDEV("p", { className: "small text-muted mb-0", id: `${id}-${option.key}-help`, children: option.help }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-        lineNumber: 111,
+        lineNumber: 130,
         columnNumber: 13
       }, this)
     ] }, option.key, true, {
       fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-      lineNumber: 100,
+      lineNumber: 119,
       columnNumber: 35
     }, this)),
     skipped.length > 0 && /* @__PURE__ */ jsxDEV("div", { className: "mt-3", "data-region": "skipped", children: [
       /* @__PURE__ */ jsxDEV("p", { className: "small fw-bold mb-1", children: text("skipped_nodes", skipped.length) }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-        lineNumber: 114,
+        lineNumber: 133,
         columnNumber: 13
       }, this),
       /* @__PURE__ */ jsxDEV("ul", { className: "list-group list-group-flush border rounded overflow-auto small", children: [
         skipped.slice(0, LISTED).map((name, index) => /* @__PURE__ */ jsxDEV("li", { className: "list-group-item py-1", children: name }, index, false, {
           fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-          lineNumber: 116,
+          lineNumber: 135,
           columnNumber: 64
         }, this)),
         skipped.length > LISTED && /* @__PURE__ */ jsxDEV("li", { className: "list-group-item py-1 text-muted", children: text("skipped_more", skipped.length - LISTED) }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-          lineNumber: 117,
+          lineNumber: 136,
           columnNumber: 45
         }, this)
       ] }, void 0, true, {
         fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-        lineNumber: 115,
+        lineNumber: 134,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-      lineNumber: 113,
+      lineNumber: 132,
       columnNumber: 32
     }, this),
     error !== "" && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-danger mt-3 mb-0", role: "alert", "data-region": "confirm-error", children: error }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-      lineNumber: 122,
+      lineNumber: 141,
       columnNumber: 26
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/components/common/ConfirmDialog.tsx",
-    lineNumber: 84,
+    lineNumber: 103,
     columnNumber: 12
   }, this);
 }
 __name(ConfirmDialog, "ConfirmDialog");
 export {
-  ConfirmDialog as default
+  ConfirmDialog as default,
+  turnOffQuestion
 };
 //# sourceMappingURL=ConfirmDialog.dev.js.map

@@ -52,7 +52,7 @@ describe('Status', () => {
     });
 
     it('puts a switch back when it could not be saved', async() => {
-        answer({'set_enabled': () => {
+        answer({'get_navigations': () => ({navigations: [{key: 'primary', blocking: 0}]}), 'set_enabled': () => {
             throw new Error('No connection');
         }});
         draw();
@@ -62,6 +62,24 @@ describe('Status', () => {
         await waitFor(() => expect(toasts).toEqual([['No connection', 'danger']]));
         expect(screen.getByText('1 of 2 on')).toBeInTheDocument();
         expect(screen.getByLabelText('Apply the changes of primary navigation')).toBeChecked();
+    });
+
+    it('asks before turning off a navigation that blocks pages', async() => {
+        answer({'get_navigations': () => ({navigations: [{key: 'primary', blocking: 2}]}), 'set_enabled': () => ({})});
+        draw();
+        const primary = screen.getByLabelText('Apply the changes of primary navigation');
+
+        fireEvent.click(primary);
+        const dialog = await screen.findByRole('dialog');
+        expect(within(dialog).getByText(strings.navigation_turn_off)).toBeInTheDocument();
+        expect(primary).toBeChecked();
+        expect(calls()).toEqual([['get_navigations', {}]]);
+
+        fireEvent.click(within(dialog).getByText(strings.status_confirm_yes));
+
+        await waitFor(() => expect(primary).not.toBeChecked());
+        expect(calls()[1]).toEqual(['set_enabled', {menu: 'primary', value: false}]);
+        await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     });
 
     it('asks before turning the whole plugin off, and locks the other switches', async() => {

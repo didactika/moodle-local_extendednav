@@ -10,76 +10,96 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  */
 import { useState } from "react";
 import { describeError, toast } from "../../moodle";
-import { setEnabled } from "../../repository";
+import { countBlocking, setEnabled } from "../../repository";
 import { useText } from "../../text";
+import ConfirmDialog, { turnOffQuestion } from "../common/ConfirmDialog";
 import Icon from "../common/Icon";
 import Menu from "../common/Menu";
 function Power({ menu, on, locked, onChange }) {
   const text = useText();
   const [saving, setSaving] = useState(false);
-  const toggle = /* @__PURE__ */ __name(async () => {
+  const [question, setQuestion] = useState(null);
+  const save = /* @__PURE__ */ __name(async (value) => {
+    await setEnabled(menu, value);
+    onChange(value);
+    void toast(text("saved"));
+  }, "save");
+  const toggle = /* @__PURE__ */ __name(async (button) => {
     if (saving) {
       return;
     }
     setSaving(true);
     try {
-      await setEnabled(menu, !on);
-      onChange(!on);
-      void toast(text("saved"));
+      if (on && await countBlocking(menu) > 0) {
+        setQuestion(turnOffQuestion(text, button, () => save(false)));
+      } else {
+        await save(!on);
+      }
     } catch (error) {
       void toast(describeError(error), "danger");
     } finally {
       setSaving(false);
     }
   }, "toggle");
-  return /* @__PURE__ */ jsxDEV(
-    "button",
-    {
-      type: "button",
-      className: `btn btn-sm rounded-pill ${on ? "btn-outline-success" : "btn-outline-secondary"}`,
-      "data-action": "toggleenabled",
-      "aria-pressed": on,
-      title: text(on ? "navigation_on_help" : "navigation_off_help"),
-      "aria-busy": saving || void 0,
-      disabled: locked,
-      onClick: () => void toggle(),
-      children: [
-        /* @__PURE__ */ jsxDEV(Icon, { name: on ? "i/checkedcircle" : "i/uncheckedcircle" }, void 0, false, {
-          fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 76,
-          columnNumber: 9
-        }, this),
-        " ",
-        text(on ? "navigation_on" : "navigation_off")
-      ]
-    },
-    void 0,
-    true,
-    {
+  return /* @__PURE__ */ jsxDEV(Fragment, { children: [
+    /* @__PURE__ */ jsxDEV(
+      "button",
+      {
+        type: "button",
+        className: `btn btn-sm rounded-pill ${on ? "btn-outline-success" : "btn-outline-secondary"}`,
+        "data-action": "toggleenabled",
+        "aria-pressed": on,
+        title: text(on ? "navigation_on_help" : "navigation_off_help"),
+        "aria-busy": saving || void 0,
+        disabled: locked,
+        onClick: (event) => void toggle(event.currentTarget),
+        children: [
+          /* @__PURE__ */ jsxDEV(Icon, { name: on ? "i/checkedcircle" : "i/uncheckedcircle" }, void 0, false, {
+            fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
+            lineNumber: 87,
+            columnNumber: 9
+          }, this),
+          " ",
+          text(on ? "navigation_on" : "navigation_off")
+        ]
+      },
+      void 0,
+      true,
+      {
+        fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
+        lineNumber: 77,
+        columnNumber: 14
+      },
+      this
+    ),
+    question && /* @__PURE__ */ jsxDEV(ConfirmDialog, { question, onClose: () => setQuestion(null) }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-      lineNumber: 66,
-      columnNumber: 12
-    },
-    this
-  );
+      lineNumber: 89,
+      columnNumber: 18
+    }, this)
+  ] }, void 0, true, {
+    fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
+    lineNumber: 77,
+    columnNumber: 12
+  }, this);
 }
 __name(Power, "Power");
 function Words({ icon, tone, label }) {
   return /* @__PURE__ */ jsxDEV(Fragment, { children: [
     /* @__PURE__ */ jsxDEV("span", { className: tone, children: /* @__PURE__ */ jsxDEV(Icon, { name: icon }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-      lineNumber: 87,
+      lineNumber: 99,
       columnNumber: 37
     }, this) }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-      lineNumber: 87,
+      lineNumber: 99,
       columnNumber: 14
     }, this),
     " ",
     label
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-    lineNumber: 87,
+    lineNumber: 99,
     columnNumber: 12
   }, this);
 }
@@ -101,34 +121,34 @@ function ExportMenu({ name, urls }) {
       buttonClass: "btn btn-outline-secondary dropdown-toggle",
       button: /* @__PURE__ */ jsxDEV(Words, { icon: "i/export", tone: "text-info", label: text("export") }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-        lineNumber: 109,
+        lineNumber: 121,
         columnNumber: 17
       }, this),
       children: () => entries.map(({ url, title, help }, index) => /* @__PURE__ */ jsxDEV("span", { className: "d-block", children: [
         index > 0 && /* @__PURE__ */ jsxDEV("span", { className: "dropdown-divider d-block", role: "separator" }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 112,
+          lineNumber: 124,
           columnNumber: 27
         }, this),
         /* @__PURE__ */ jsxDEV("a", { className: "dropdown-item", href: url, children: [
           /* @__PURE__ */ jsxDEV("span", { className: "d-block fw-bold", children: title }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-            lineNumber: 114,
+            lineNumber: 126,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ jsxDEV("span", { className: "d-block small text-muted", children: help }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-            lineNumber: 115,
+            lineNumber: 127,
             columnNumber: 17
           }, this)
         ] }, void 0, true, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 113,
+          lineNumber: 125,
           columnNumber: 13
         }, this)
       ] }, title, true, {
         fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-        lineNumber: 111,
+        lineNumber: 123,
         columnNumber: 59
       }, this))
     },
@@ -136,7 +156,7 @@ function ExportMenu({ name, urls }) {
     false,
     {
       fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-      lineNumber: 103,
+      lineNumber: 115,
       columnNumber: 12
     },
     this
@@ -151,13 +171,13 @@ function Head({ name, urls, power, onDiscover, children }) {
       /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-3", children: [
         /* @__PURE__ */ jsxDEV("h2", { className: "h4 fw-bold mb-0", children: name }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 144,
+          lineNumber: 156,
           columnNumber: 17
         }, this),
         power
       ] }, void 0, true, {
         fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-        lineNumber: 143,
+        lineNumber: 155,
         columnNumber: 13
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "d-flex flex-wrap align-items-center gap-2", "data-region": "actions", children: [
@@ -176,7 +196,7 @@ function Head({ name, urls, power, onDiscover, children }) {
             children: [
               /* @__PURE__ */ jsxDEV(Icon, { name: "i/search" }, void 0, false, {
                 fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-                lineNumber: 158,
+                lineNumber: 170,
                 columnNumber: 18
               }, this),
               " ",
@@ -187,61 +207,61 @@ function Head({ name, urls, power, onDiscover, children }) {
           true,
           {
             fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-            lineNumber: 148,
+            lineNumber: 160,
             columnNumber: 32
           },
           this
         ),
         urls.import && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-outline-secondary", href: urls.import, children: /* @__PURE__ */ jsxDEV(Words, { icon: "i/import", tone: "text-success", label: text("import") }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 160,
+          lineNumber: 172,
           columnNumber: 21
         }, this) }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 159,
+          lineNumber: 171,
           columnNumber: 33
         }, this),
         urls.exporteverything && /* @__PURE__ */ jsxDEV(ExportMenu, { name, urls }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 162,
+          lineNumber: 174,
           columnNumber: 43
         }, this),
         urls.export && !urls.exporteverything && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-outline-secondary", href: urls.export, children: /* @__PURE__ */ jsxDEV(Words, { icon: "i/export", tone: "text-info", label: text("export") }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 164,
+          lineNumber: 176,
           columnNumber: 21
         }, this) }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 163,
+          lineNumber: 175,
           columnNumber: 59
         }, this),
         urls.add && /* @__PURE__ */ jsxDEV("a", { className: "btn btn-primary", href: urls.add, "data-action": "addnode", children: [
           /* @__PURE__ */ jsxDEV(Icon, { name: "t/add" }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-            lineNumber: 167,
+            lineNumber: 179,
             columnNumber: 21
           }, this),
           " ",
           text("add_node")
         ] }, void 0, true, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-          lineNumber: 166,
+          lineNumber: 178,
           columnNumber: 30
         }, this)
       ] }, void 0, true, {
         fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-        lineNumber: 147,
+        lineNumber: 159,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-      lineNumber: 142,
+      lineNumber: 154,
       columnNumber: 9
     }, this),
     children
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/components/manage/Head.tsx",
-    lineNumber: 141,
+    lineNumber: 153,
     columnNumber: 12
   }, this);
 }

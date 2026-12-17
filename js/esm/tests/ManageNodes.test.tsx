@@ -227,12 +227,31 @@ describe('ManageNodes', () => {
     });
 
     it('turns the navigation off and says so in the column', async() => {
-        answer({'get_nodes': () => list(nodes), 'set_enabled': () => ({})});
+        answer({
+            'get_nodes': () => list(nodes),
+            'get_navigations': () => ({navigations: [{key: 'primary', blocking: 0}]}),
+            'set_enabled': () => ({}),
+        });
         draw();
         await screen.findByText('First');
         fireEvent.click(named(strings.navigation_on));
         expect(await screen.findByRole('button', {name: strings.navigation_off, pressed: false})).toBeInTheDocument();
         const column = document.querySelector('[data-region="origins"] [data-key="primary"]') as HTMLElement;
         expect(within(column).getByText(strings.navigation_off)).toBeInTheDocument();
+    });
+
+    it('asks before turning off a navigation that blocks pages', async() => {
+        answer({
+            'get_nodes': () => list(nodes),
+            'get_navigations': () => ({navigations: [{key: 'primary', blocking: 1}]}),
+            'set_enabled': () => ({}),
+        });
+        draw();
+        await screen.findByText('First');
+        fireEvent.click(named(strings.navigation_on));
+        const dialog = await screen.findByRole('dialog');
+        expect(named(strings.navigation_on)).toBeInTheDocument();
+        fireEvent.click(within(dialog).getByRole('button', {name: strings.status_confirm_yes}));
+        expect(await screen.findByRole('button', {name: strings.navigation_off, pressed: false})).toBeInTheDocument();
     });
 });

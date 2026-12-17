@@ -51,16 +51,20 @@ final class screen implements react_component_renderable, renderable {
         'moodle' => ['cancel'],
     ];
 
+    /** @var array Texts of the question before turning off a navigation that blocks pages. */
+    private const TURNOFF = [
+        'strings' => ['navigation_turn_off', 'navigation_turn_off_title', 'status_confirm_yes'],
+    ];
+
     /**
      * @var array What each screen says and draws: its strings of the plugin, its strings of Moodle and its icons of Moodle,
      * besides the ones of the parts it is made of.
      */
     private const SCREENS = [
         'Status' => [
-            'parts' => [self::CONFIRM],
-            'strings' => ['saved', 'status_confirm', 'status_confirm_title', 'status_confirm_yes', 'status_desc',
-                'status_group_count', 'status_manage', 'status_plugin', 'status_plugin_desc', 'status_plugin_off', 'status_switch',
-                'status_upgrade_pending'],
+            'parts' => [self::CONFIRM, self::TURNOFF],
+            'strings' => ['saved', 'status_confirm', 'status_confirm_title', 'status_desc', 'status_group_count', 'status_manage',
+                'status_plugin', 'status_plugin_desc', 'status_plugin_off', 'status_switch', 'status_upgrade_pending'],
         ],
         'Exceptions' => [
             'parts' => [self::LISTING],
@@ -87,7 +91,7 @@ final class screen implements react_component_renderable, renderable {
             'icons' => ['i/report'],
         ],
         'ManageNodes' => [
-            'parts' => [self::LISTING, self::ORIGINS, self::CONFIRM],
+            'parts' => [self::LISTING, self::ORIGINS, self::CONFIRM, self::TURNOFF],
             'strings' => ['add_node', 'delete_node_named', 'delete_nodes_text', 'delete_nodes_title', 'discover', 'discover_done',
                 'discover_help', 'discover_none', 'drag_node_named', 'edit_node', 'edit_node_named', 'empty_level_text',
                 'empty_level_title', 'empty_nodes_text', 'empty_nodes_title', 'exceptions_overview', 'exceptions_where', 'export',

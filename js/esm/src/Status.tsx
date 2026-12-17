@@ -23,12 +23,12 @@
  */
 
 import {useState} from 'react';
-import ConfirmDialog from './components/common/ConfirmDialog';
+import ConfirmDialog, {turnOffQuestion} from './components/common/ConfirmDialog';
 import type {Question} from './components/common/ConfirmDialog';
 import Icon from './components/common/Icon';
 import Screen from './components/common/Screen';
 import {describeError, toast} from './moodle';
-import {setEnabled, setPluginEnabled} from './repository';
+import {countBlocking, setEnabled, setPluginEnabled} from './repository';
 import {useText} from './text';
 import type {ScreenProps, StatusGroup} from './types';
 
@@ -129,13 +129,25 @@ function Page({pluginenabled, upgradepending, groups}: StatusProps) {
         });
     };
 
-    const toggleNavigation = async(key: string, on: boolean): Promise<void> => {
+    const toggleNavigation = async(key: string, on: boolean, input: HTMLInputElement): Promise<void> => {
         const set = (value: boolean): void => setStates((before) => ({...before, [key]: value}));
-        set(on);
+        const turn = async(): Promise<void> => {
+            set(on);
+            try {
+                await save(key, () => setEnabled(key, on));
+            } catch (error) {
+                set(!on);
+                throw error;
+            }
+        };
         try {
-            await save(key, () => setEnabled(key, on));
+            // Off, the pages its nodes block can be opened: the switch stays on until that is confirmed.
+            if (!on && await countBlocking(key) > 0) {
+                setQuestion(turnOffQuestion(text, input, turn));
+            } else {
+                await turn();
+            }
         } catch (error) {
-            set(!on);
             void toast(describeError(error), 'danger');
         }
     };
@@ -205,7 +217,7 @@ function Page({pluginenabled, upgradepending, groups}: StatusProps) {
                                 checked={states[row.key]}
                                 saving={saving.includes(row.key)}
                                 disabled={!plugin}
-                                onChange={(on) => void toggleNavigation(row.key, on)}
+                                onChange={(on, input) => void toggleNavigation(row.key, on, input)}
                             />
                         </li>)}
                     </ul>

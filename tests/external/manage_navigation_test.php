@@ -44,6 +44,12 @@ final class manage_navigation_test extends \advanced_testcase {
         $this->assertArrayNotHasKey('profile', $keys);
         $this->assertTrue($keys['course']['scopes']);
         $this->assertTrue(manage_navigation::get_navigations()['pluginenabled']);
+        $this->assertSame(0, $keys['course']['blocking']);
+
+        $this->getDataGenerator()->get_plugin_generator('local_extendednav')->create_node(['menu' => 'course', 'nodekey' => 'staff',
+            'title' => 'Staff', 'url' => '/report/log/index.php', 'visibility' => 0, 'blockaccess' => 1]);
+        $keys = array_column(manage_navigation::get_navigations()['navigations'], null, 'key');
+        $this->assertSame(1, $keys['course']['blocking']);
 
         $this->setUser($this->getDataGenerator()->create_user());
         $this->expectException(\required_capability_exception::class);

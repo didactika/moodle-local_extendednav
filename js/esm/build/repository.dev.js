@@ -21,8 +21,13 @@ const placeNodes = /* @__PURE__ */ __name((scope, nodekeys, beforekey, afterkey)
 const resetOrder = /* @__PURE__ */ __name((scope) => call("reset_order", scope), "resetOrder");
 const discoverNodes = /* @__PURE__ */ __name((menu) => call("discover_nodes", { menu }), "discoverNodes");
 const setEnabled = /* @__PURE__ */ __name((menu, value) => call("set_enabled", { menu, value }), "setEnabled");
+const countBlocking = /* @__PURE__ */ __name(async (menu) => {
+  const { navigations } = await call("get_navigations", {});
+  return navigations.find(({ key }) => key === menu)?.blocking ?? 0;
+}, "countBlocking");
 const setPluginEnabled = /* @__PURE__ */ __name((value) => call("set_plugin_enabled", { value }), "setPluginEnabled");
 export {
+  countBlocking,
   deleteNodes,
   discoverNodes,
   getActivity,

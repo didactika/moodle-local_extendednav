@@ -189,6 +189,17 @@ export const discoverNodes = (menu: string): Promise<{activities: number; found:
 export const setEnabled = (menu: string, value: boolean): Promise<unknown> => call('set_enabled', {menu, value});
 
 /**
+ * Counts the nodes of a navigation that block a page, for the whole site and in its exceptions.
+ *
+ * @param menu The navigation.
+ * @returns How many there are.
+ */
+export const countBlocking = async(menu: string): Promise<number> => {
+    const {navigations} = await call<{navigations: {key: string; blocking: number}[]}>('get_navigations', {});
+    return navigations.find(({key}) => key === menu)?.blocking ?? 0;
+};
+
+/**
  * Turns the whole plugin on or off.
  *
  * @param value Whether it is on.
