@@ -20,9 +20,17 @@ When all of them are blocked for the user, they see a page that explains that th
 ## What blocking covers
 
 - An item that the user can see opens its URL again, even when another item blocks it.
+- An item of Moodle in the navigation of a course, an activity or a category blocks its page in each of them: with **Participants** blocked for the whole site, the list of participants is blocked in every course, except the ones with an exception for that item.
 - A URL with query parameters only blocks the pages that have those parameters: `/course/view.php?id=5` blocks course 5, not course 6.
 - External URLs are never blocked.
-- Site administrators are never blocked, and neither are the pages of administration, of login and of plugins.
+- Site administrators are never blocked, even when the item is hidden from administrators too. The pages of the administration, of login and of this plugin are never blocked either.
+
+## Blocking in a category, a course or an activity
+
+An [exception](page:guides/exceptions) blocks pages too, with two limits:
+
+- It blocks only the pages inside its own category, course or activity. A teacher who blocks **Participants** in a course blocks it in that course, and cannot block the Dashboard or a page of another course.
+- A node added in a course does not open a page that the site blocks. To open that page in the course, change there the item that blocks it.
 
 ## Safety checks
 
@@ -30,4 +38,4 @@ The form refuses the changes that would leave every user without a landing page,
 
 ## Turning blocking off
 
-The button **On** next to **Primary navigation** on the management page applies its items and the blocking. When it is off, Moodle shows its primary navigation unchanged and no page is blocked.
+To stop blocking one page, clear **Block URL access** in the form of its item. To stop blocking the pages of one navigation, turn that navigation off. To stop blocking every page, turn off the switch **Extended navigation** in [Navigation status](page:reference/settings-and-capabilities), which turns off the whole plugin. The pages are blocked again when the navigation, or the plugin, is turned on.

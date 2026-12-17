@@ -23,6 +23,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Selectors from 'local_extendednav/local/selectors';
+
 /**
  * Marks where the dragged rows would land.
  *
@@ -68,7 +70,7 @@ export const init = (wrap, {selectedKeys, place, move}) => {
     };
 
     Array.from(body.rows).forEach((row) => {
-        const handle = row.querySelector('[data-region="handle"]');
+        const handle = row.querySelector(Selectors.regions.handle);
         if (!handle) {
             return;
         }

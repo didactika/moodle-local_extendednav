@@ -34,6 +34,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Selectors from 'local_extendednav/local/selectors';
+
 /**
  * The values chosen, as the state keeps them: separated by commas.
  *
@@ -49,8 +51,8 @@ export const chosen = (value) => String(value || '').split(',').filter(Boolean);
  * @param {boolean} show Whether it opens.
  */
 export const open = (menu, show) => {
-    menu.querySelector(':scope > .dropdown-menu').hidden = !show;
-    menu.querySelector(':scope > [data-menu-toggle]').setAttribute('aria-expanded', show ? 'true' : 'false');
+    menu.querySelector(`:scope > ${Selectors.menu.panel}`).hidden = !show;
+    menu.querySelector(`:scope > ${Selectors.menu.toggle}`).setAttribute('aria-expanded', show ? 'true' : 'false');
 };
 
 /**
@@ -67,12 +69,12 @@ export const wire = (menus) => {
         menus.filter((menu) => event.target instanceof Node && !menu.contains(event.target)).forEach((menu) => open(menu, false));
     });
     window.addEventListener('keydown', (event) => {
-        const shown = menus.find((menu) => !menu.querySelector(':scope > .dropdown-menu').hidden);
+        const shown = menus.find((menu) => !menu.querySelector(`:scope > ${Selectors.menu.panel}`).hidden);
         if (event.key === 'Escape' && shown) {
             event.preventDefault();
             event.stopPropagation();
             open(shown, false);
-            shown.querySelector(':scope > [data-menu-toggle]').focus();
+            shown.querySelector(`:scope > ${Selectors.menu.toggle}`).focus();
         }
     }, true);
 };
@@ -95,7 +97,7 @@ export const paint = (menu, value, counts) => {
             count.textContent = counts[count.dataset.count];
         }
     });
-    const label = menu.querySelector('[data-region="menu-label"]');
+    const label = menu.querySelector(Selectors.menu.label);
     let text = label.dataset.label;
     if (values.length === 1) {
         text = menu.querySelector(`[data-option="${values[0]}"]`)?.nextElementSibling?.textContent.trim() || text;
@@ -103,8 +105,8 @@ export const paint = (menu, value, counts) => {
         text = `${label.dataset.label}: ${values.length}`;
     }
     label.textContent = text;
-    menu.querySelector(':scope > [data-menu-toggle]').classList.toggle('border-primary', values.length > 0);
-    menu.querySelector(':scope > [data-menu-clear]').hidden = values.length === 0;
+    menu.querySelector(`:scope > ${Selectors.menu.toggle}`).classList.toggle('border-primary', values.length > 0);
+    menu.querySelector(`:scope > ${Selectors.menu.clear}`).hidden = values.length === 0;
 };
 
 /**

@@ -14,7 +14,7 @@ Every item has a visibility, and it can also be limited to some languages. Only 
 | Restricted | Shown to the users it is restricted to: the ones who have one of the allowed roles, in any context, the ones who meet its [access restrictions](page:guides/conditions), or the ones who do both when it has both. It needs at least one of them | Whoever does not see it cannot open its URL |
 | Not visible | Hidden from everyone | Nobody can open its URL |
 
-<Screenshot src="asset:node-form.webp" alt="The form of an item, with its visibility, allowed roles and the option to block the URL" caption="An item restricted to two roles, with its URL blocked for everybody else." url="/local/extendednav/edit.php" />
+<Screenshot src="asset:node-form-access.webp" alt="The section Who sees it of the form of an item, with its visibility, allowed roles, languages and the option to block the URL" caption="An item restricted to two roles, with its URL blocked for everybody else." url="/local/extendednav/edit.php" />
 
 ## Languages
 
@@ -24,7 +24,7 @@ To translate an item, create one item per language: for example `help_en` for En
 
 ## Submenus
 
-An item can have a **parent**, to show it in the submenu of that item. The plugin offers one level of submenus in both menus. An item that has submenu items opens its submenu instead of following its URL; the list marks its URL with a warning icon, and the URL still counts for blocking.
+The primary navigation and the user menu have one level of submenus. A **submenu** is an item without a URL that holds links: it opens them instead of leading to a page. Set the **Parent** of a link to show it in a submenu. When an item of Moodle holds links, it opens them instead of following its URL; its form says so, and the URL still counts for blocking.
 
 ## The active item
 

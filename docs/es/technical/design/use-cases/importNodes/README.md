@@ -19,9 +19,9 @@ Análisis: [README](../../../analysis/use-cases/importNodes/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `importer::import` | servicio | `classes/local/io/importer.php:110` |
-| `exporter::export_nodes` | servicio | `classes/local/io/importer.php:66` |
-| `yaml::parse` | servicio | `classes/yaml.php:61` |
+| `importer::import` | servicio | `classes/local/io/importer.php` |
+| `exporter::export_nodes` | servicio | `classes/local/io/exporter.php` |
+| `yaml::parse` | servicio | `classes/yaml.php` |
 
 ## Secuencia
 
@@ -39,3 +39,4 @@ Análisis: [README](../../../analysis/use-cases/importNodes/README.md)
 | --- | --- |
 | `local_extendednav` | inserción, actualización |
 | `logstore_standard_log` | inserción |
+| `local_extendednav_log` | inserción |

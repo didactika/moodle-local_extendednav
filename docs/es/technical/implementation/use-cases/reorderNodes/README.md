@@ -20,7 +20,7 @@ Diseño: [README](../../../design/use-cases/reorderNodes/README.md)
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
 | `reorder_nodes` | servicio web | `classes/external/reorder_nodes.php` | sí |
-| Pantalla de gestión | AMD | `amd/src/manage.js` | sí |
+| Pantalla de gestión | AMD | `amd/src/manage/index.js` | sí |
 | `change_nodes::move` | servicio web | `classes/external/change_nodes.php` | sí |
 | `manager::move` | método | `classes/local/node/manager.php` | sí |
 

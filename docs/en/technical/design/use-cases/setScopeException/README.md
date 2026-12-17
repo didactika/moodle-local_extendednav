@@ -21,6 +21,7 @@ Analysis: [README](../../../analysis/use-cases/setScopeException/README.md)
 | --- | --- | --- |
 | `get_scopes::execute` | service | `classes/external/get_scopes.php` |
 | `repository::get_scoped_nodes` | service | `classes/local/node/repository.php` |
+| `inheritance::apply`, `drop_content`, `drop_order`, `settle` | service | `classes/local/node/inheritance.php` |
 | `manager::ensure_row`, `set_visibility`, `save_order` | service | `classes/local/node/manager.php` |
 
 ## Sequence
@@ -33,6 +34,7 @@ Analysis: [README](../../../analysis/use-cases/setScopeException/README.md)
 | --- | --- | --- | --- |
 | `local_extendednav_get_scopes(menu, search)` | the navigation and a part of a name | the scopes: context, name, type and changes | no capability, unknown navigation |
 | `local_extendednav_delete_nodes(menu, contextid, nodekeys)` | the scope and the nodes | how many exceptions were removed | no capability, a scope that is not a category, a course or an activity |
+| `local_extendednav_reset_order(menu, contextid)` | the scope | 1 when it had an order of its own, 0 when not | no capability, the whole site |
 
 ## Data touched
 

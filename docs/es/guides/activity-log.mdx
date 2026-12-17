@@ -18,10 +18,13 @@ Cada fila muestra cuándo se hizo el cambio, el nodo (un enlace a su formulario 
 | **Acción** | Muestra solo los cambios de las acciones elegidas, con el número de cada una |
 | **Fecha** | Hoy, los últimos 7 días, este mes, los últimos 30 días, o dos días a su elección |
 
-El botón del final de la fila de filtros los borra. En una pantalla estrecha, los menús se agrupan en un único menú, **Filtros**. Nada recarga la página.
+El registro va por páginas. Debajo, **Filas por página** fija cuántos cambios tiene cada una, y las flechas llevan a la primera página, a la anterior, a la siguiente y a la última. El botón del final de la fila de filtros los borra. En una pantalla estrecha, los menús se agrupan en un único menú, **Filtros**. Nada recarga la página.
 
-Los cambios se registran como eventos en el registro estándar del sitio, que el registro de actividad lee, así que siguen la configuración de conservación del registro. Si el registro estándar está desactivado, la página lo indica.
+El plugin guarda estas entradas en una tabla propia, así que la página se abre al momento por largo que sea el registro de Moodle, y funciona aunque el registro estándar esté desactivado. Cada cambio sigue siendo también un evento de Moodle, y los registros del sitio lo recogen como cualquier otro.
+
+> [!NOTE]
+> Al actualizar el plugin desde una versión sin esta tabla, una tarea copia los cambios anteriores desde el registro estándar de Moodle, empezando por los más recientes, cada vez que se ejecuta el cron hasta que termina. Mientras tanto, la página avisa de que pueden faltar algunos. No se elimina nada del registro de Moodle, y los cambios que este ya no conserva no se pueden recuperar.
 
 ## Mantener el registro breve
 
-En un sitio con muchos cambios el registro crece. En **Administración del sitio > Informes > Navegación ampliada > Ajustes del registro de actividad**, active **Limpiar el registro de actividad** y establezca **Conservar las entradas durante**, en días, semanas u otra unidad, sin límite superior. Una tarea programada elimina entonces cada día las entradas del plugin más antiguas que ese tiempo, y nada más del registro de Moodle. La tarea se activa y se desactiva con el ajuste. Consulte [Ajustes y capacidades](page:reference/settings-and-capabilities).
+En un sitio con muchos cambios el registro crece. En **Administración del sitio > Informes > Navegación ampliada > Ajustes del registro de actividad**, active **Limpiar el registro de actividad** y establezca **Conservar las entradas durante**, en días, semanas u otra unidad, sin límite superior. Una tarea programada elimina entonces cada día las entradas del plugin más antiguas que ese tiempo, y nada del registro de Moodle, que sigue su propia retención. La tarea se activa y se desactiva con el ajuste; está desactivada mientras lo esté la limpieza. Consulte [Ajustes y capacidades](page:reference/settings-and-capabilities).

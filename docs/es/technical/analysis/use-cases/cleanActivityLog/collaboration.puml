@@ -2,8 +2,7 @@
 title UC-010 Depurar el registro de actividad — colaboración
 boundary LogSettings
 control CleanTask
-entity StandardLog
+entity ActivityLog
 LogSettings --> CleanTask : 1: activar o desactivar
-CleanTask --> StandardLog : 2: leer los identificadores por tiempo
-CleanTask --> StandardLog : 3: eliminar por identificador
+CleanTask --> ActivityLog : 2: eliminar por tiempo
 @enduml

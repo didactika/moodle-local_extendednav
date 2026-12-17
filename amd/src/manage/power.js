@@ -23,7 +23,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
+import {setEnabled} from 'local_extendednav/local/repository';
+import {turnOff} from 'local_extendednav/local/turn_off';
 import {describeError, toast} from 'local_extendednav/local/ui';
 
 /**
@@ -47,7 +48,7 @@ const paint = (button, on, strings) => {
  *
  * @param {HTMLElement} page The page.
  * @param {string} menu Key of the navigation.
- * @param {Object} strings Texts: onhelp, offhelp, saved.
+ * @param {Object} strings Texts: onhelp, offhelp, saved and the ones of the question before turning it off.
  */
 export const init = (page, menu, strings) => {
     const button = page.querySelector('[data-action="toggleenabled"]');
@@ -55,16 +56,21 @@ export const init = (page, menu, strings) => {
         return;
     }
     paint(button, button.getAttribute('aria-pressed') === 'true', strings);
+
+    const save = async(on) => {
+        await setEnabled(menu, on);
+        paint(button, on, strings);
+        // The column of the navigations says which are off.
+        const item = page.querySelector(`[data-region="origins"] .list-group-item.active`);
+        item?.querySelector('.badge')?.toggleAttribute('hidden', on);
+        toast(strings.saved);
+    };
+
     button.addEventListener('click', async() => {
         const on = button.getAttribute('aria-pressed') !== 'true';
         button.disabled = true;
         try {
-            await Ajax.call([{methodname: 'local_extendednav_set_enabled', args: {menu, value: on}}])[0];
-            paint(button, on, strings);
-            // The column of the navigations says which are off.
-            const item = page.querySelector(`[data-region="origins"] .list-group-item.active`);
-            item?.querySelector('.badge')?.toggleAttribute('hidden', on);
-            toast(strings.saved);
+            await (on ? save(true) : turnOff(menu, button, strings, () => save(false)));
         } catch (error) {
             toast(describeError(error), 'danger');
         } finally {

@@ -19,9 +19,9 @@ Análisis: [README](../../../analysis/use-cases/showMenus/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `hooks::extend_primary_navigation` | gancho | `classes/hooks.php:74` |
-| `hooks::before_top_of_body` | gancho | `classes/hooks.php:108` |
-| `access::is_shown` | servicio | `classes/local/node/access.php:166` |
+| `hooks::extend_primary_navigation` | gancho | `classes/hooks.php` |
+| `hooks::before_top_of_body` | gancho | `classes/hooks.php` |
+| `access::is_shown` | servicio | `classes/local/node/access.php` |
 
 ## Secuencia
 

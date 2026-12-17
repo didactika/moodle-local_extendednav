@@ -17,6 +17,7 @@
 namespace local_extendednav\local\navigation;
 
 use local_extendednav\local\node\access;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\node\repository;
 use local_extendednav\local\node\text;
 use local_extendednav\local\support\url_helper;
@@ -137,10 +138,15 @@ final class preferences_injector {
 
         $context = \context_user::instance((int)$user->id);
         // With the navigation turned off, the site changes nothing, and each user still arranges their own page.
-        $rows = menu_manager::is_enabled(preferences::KEY)
-            ? repository::get_scoped_nodes(preferences::KEY, $context)
-            : array_filter(repository::get_scoped_nodes(preferences::KEY, $context), static fn(\stdClass $row): bool =>
-                (int)($row->contextid ?? 0) === (int)$context->id);
+        if (menu_manager::is_enabled(preferences::KEY)) {
+            $rows = repository::get_scoped_nodes(preferences::KEY, $context);
+            $places = $rows;
+        } else {
+            $own = repository::get_exceptions(preferences::KEY, (int)$context->id);
+            $rows = array_column(inheritance::with_content($own), null, 'nodekey');
+            $places = array_column(array_filter($own, static fn(\stdClass $row): bool =>
+                inheritance::of($row) !== inheritance::PLACE), null, 'nodekey');
+        }
         $natives = (new preferences())->get_native_nodes();
 
         // The sections and links the site adds.
@@ -205,7 +211,7 @@ final class preferences_injector {
             }
         }
 
-        foreach (self::order(array_keys($groups), $rows) as $groupkey) {
+        foreach (self::order(array_keys($groups), $places) as $groupkey) {
             if (!self::shown($groupkey, $rows)) {
                 continue;
             }
@@ -214,7 +220,7 @@ final class preferences_injector {
                 self::rename($group, $rows[$groupkey] ?? null);
             }
             $added = 0;
-            foreach (self::order($members[$groupkey], $rows) as $itemkey) {
+            foreach (self::order($members[$groupkey], $places) as $itemkey) {
                 if (self::shown($itemkey, $rows)) {
                     self::rename($items[$itemkey], $rows[$itemkey] ?? null);
                     ($group ?? $settings)->add_node($items[$itemkey]);

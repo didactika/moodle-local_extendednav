@@ -25,6 +25,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+import Selectors from 'local_extendednav/local/selectors';
+
 /** The least height of a box, in pixels (18rem), however short the window is. */
 const LEAST = 288;
 
@@ -38,7 +40,7 @@ let started = false;
  * Give every box of a table on the page the height the window leaves it.
  */
 const fit = () => {
-    document.querySelectorAll('[data-region="tablewrap"]').forEach((element) => {
+    document.querySelectorAll(Selectors.regions.tablewrap).forEach((element) => {
         // A box that is hidden, while the empty state takes its place, keeps the height measured while it was shown.
         if (!element.offsetParent) {
             return;
@@ -64,6 +66,6 @@ export const init = () => {
         // Measured again when what is above a box finishes drawing and moves it.
         const observer = new ResizeObserver(fit);
         observer.observe(document.body);
-        document.querySelectorAll('[data-region="tablewrap"]').forEach((box) => observer.observe(box.closest('.card') || box));
+        document.querySelectorAll(Selectors.regions.tablewrap).forEach((box) => observer.observe(box.closest('.card') || box));
     }
 };

@@ -22,7 +22,9 @@ Design: [README](../../../design/use-cases/setScopeException/README.md)
 | `get_scopes` | web service | `classes/external/get_scopes.php` | yes |
 | `repository` | class | `classes/local/node/repository.php` | yes |
 | `manager` | class | `classes/local/node/manager.php` | yes |
-| Scope menu | AMD | `amd/src/manage.js` | yes |
+| `inheritance` | class | `classes/local/node/inheritance.php` | yes |
+| `settle_exceptions` | task | `classes/task/settle_exceptions.php` | yes |
+| Scope menu | AMD | `amd/src/manage/index.js` | yes |
 
 ## Tests
 
@@ -32,5 +34,9 @@ Design: [README](../../../design/use-cases/setScopeException/README.md)
 | An exception leaves the site alone | main flow | `tests/local/node/scope_test.php` |
 | Moving in a scope | RN-013 | `tests/local/node/scope_test.php` |
 | Deleting a node | RN-014 | `tests/local/node/scope_test.php` |
+| What changes nothing is no exception | RN-013, RN-039 | `tests/local/node/inheritance_test.php` |
+| The copies of earlier versions | RN-039 | `tests/local/node/inheritance_test.php` |
+| The contexts deleted | RN-040 | `tests/observer_test.php` |
+| The order in a backup | RN-017 | `tests/backup_test.php` |
 | The scopes of a navigation | main flow | `tests/external/node_services_test.php` |
 | Export and import of an exception | main flow | `tests/local/io/importer_scope_test.php` |

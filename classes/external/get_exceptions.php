@@ -38,7 +38,7 @@ final class get_exceptions extends node_service {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'search' => new external_value(PARAM_RAW, 'Part of the name of a category or a course.', VALUE_DEFAULT, ''),
+            'search' => new external_value(PARAM_TEXT, 'Part of the name of a category or a course.', VALUE_DEFAULT, ''),
             'kind' => new external_value(
                 PARAM_TEXT,
                 'category, course and activity, separated by commas, or empty.',
@@ -46,7 +46,7 @@ final class get_exceptions extends node_service {
                 ''
             ),
             'page' => new external_value(PARAM_INT, 'Page, from 0.', VALUE_DEFAULT, 0),
-            'perpage' => new external_value(PARAM_INT, 'Rows per page, from 1 to 100.', VALUE_DEFAULT, 12),
+            'perpage' => new external_value(PARAM_INT, 'Rows per page, from 1 to 100, or 0 for all.', VALUE_DEFAULT, 12),
         ]);
     }
 
@@ -56,14 +56,14 @@ final class get_exceptions extends node_service {
      * @param string $search Part of a name.
      * @param string $kind Kinds of context.
      * @param int $page Page, from 0.
-     * @param int $perpage Rows per page.
+     * @param int $perpage Rows per page, 0 for every row.
      * @return array
      */
     public static function execute(string $search = '', string $kind = '', int $page = 0, int $perpage = 12): array {
         $params = self::validate_parameters(self::execute_parameters(), compact('search', 'kind', 'page', 'perpage'));
         self::require_manage();
-        if ($params['page'] < 0 || $params['perpage'] < 1 || $params['perpage'] > exceptions::MAX_PAGE_SIZE) {
-            throw new \invalid_parameter_exception('Page must be non-negative and perpage between 1 and 100.');
+        if ($params['page'] < 0 || $params['perpage'] < 0 || $params['perpage'] > exceptions::MAX_PAGE_SIZE) {
+            throw new \invalid_parameter_exception('Page must be non-negative and perpage between 0 and 100.');
         }
         return exceptions::get($params['search'], $params['kind'], $params['page'], $params['perpage']);
     }
@@ -89,10 +89,12 @@ final class get_exceptions extends node_service {
                 'kind' => new external_value(PARAM_ALPHA, 'category, course or activity.'),
                 'icon' => $text('Icon of the kind: the one of the module for an activity.'),
                 'component' => $text('Component of the icon.'),
-                'total' => new external_value(PARAM_INT, 'Nodes it changes.'),
+                'total' => new external_value(PARAM_INT, 'Nodes it changes or adds.'),
                 'navigations' => new external_multiple_structure(new external_single_structure([
                     'name' => $text('Name of the navigation.'),
-                    'count' => new external_value(PARAM_INT, 'Nodes it changes in that navigation.'),
+                    'count' => new external_value(PARAM_INT, 'Nodes it changes or adds in that navigation.'),
+                    'ordered' => new external_value(PARAM_BOOL, 'Whether it gives that navigation an order of its own.'),
+                    'changes' => new external_multiple_structure($text('A kind of change, in words.')),
                     'url' => $text('Page of that navigation in the context.'),
                 ])),
                 'url' => $text('Page of the navigations of the context.'),

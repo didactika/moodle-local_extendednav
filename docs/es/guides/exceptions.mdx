@@ -37,33 +37,43 @@ Quien gestiona la navegación del sitio puede cambiar la navegación de cualquie
 | **Añadir nodos a una categoría, un curso o una actividad** | Añadir nodos propios |
 | **Eliminar los nodos de una categoría, un curso o una actividad** | Eliminar los nodos añadidos y volver a lo que fija el sitio |
 
-Los campos y los botones de un cambio que la persona no puede hacer no se muestran. Conceda una capacidad a otros roles, como los profesores sin permiso de edición, en un curso o en una categoría con los permisos de Moodle. Consulte [Ajustes y capacidades](page:reference/settings-and-capabilities).
+Un cambio que la persona no puede hacer no se ofrece: su campo no está en el formulario, y su botón en la fila está desactivado. Conceda una capacidad a otros roles, como los profesores sin permiso de edición, en un curso o en una categoría con los permisos de Moodle. Consulte [Ajustes y capacidades](page:reference/settings-and-capabilities).
 
 ## Ver todas las excepciones
 
-En **Administración del sitio > Apariencia > Navegación ampliada > Excepciones**, la lista muestra cada categoría, curso y actividad que cambia una navegación, con el número de nodos que cambia en cada una. Una actividad muestra su curso y sus categorías bajo su nombre. Busque por el nombre de una categoría o de un curso (una actividad se encuentra por su curso), reduzca la lista a categorías, cursos o actividades y seleccione una para abrir su página. Las preferencias que organiza cada usuario son suyas y no se enumeran aquí.
+En **Administración del sitio > Apariencia > Navegación ampliada > Excepciones**, la lista muestra cada categoría, curso y actividad que cambia una navegación, con el número de nodos que cambia o añade en cada una y, cuando mueve alguno, **Orden cambiado**. Una actividad muestra su curso y sus categorías bajo su nombre. Busque por el nombre de una categoría o de un curso (una actividad se encuentra por su curso), reduzca la lista a categorías, cursos o actividades y seleccione una para abrir su página. La lista va por páginas, con **Filas por página** y las flechas debajo. Las preferencias que organiza cada usuario son suyas y no se enumeran aquí.
 
 <Screenshot src="asset:exceptions-overview.webp" alt="La lista de las categorías, los cursos y las actividades que cambian una navegación" caption="Todas las excepciones del sitio, en una lista." url="/local/extendednav/exceptions.php" />
 
 ## Hacer una excepción
 
-La lista muestra lo que muestran las páginas de la categoría, el curso o la actividad: los nodos del sitio y los que hereda. Cambie un nodo como lo haría para el sitio: ocúltelo, muévalo o edítelo. El primer cambio de un nodo da a la categoría, al curso o a la actividad una fila propia, que empieza como copia del nodo al que sustituye. La fila muestra **Excepción**; un nodo que procede de una categoría superior muestra **Heredado**.
+La lista muestra lo que muestran las páginas de la categoría, el curso o la actividad: los nodos del sitio y los que hereda. Cambie un nodo como lo haría para el sitio: ocúltelo, muévalo o edítelo. Un nodo cambiado muestra **Excepción** y deja de seguir al sitio; un nodo que procede de una categoría superior muestra **Heredado**. Los nodos que no se cambian siguen al sitio: si el sitio renombra u oculta uno, el curso lo refleja.
 
 - Gana el ámbito más cercano: la actividad sobre su curso, el curso sobre su categoría y la categoría sobre el sitio.
-- Cuando una categoría o un curso cambia el orden de cualquier nodo, fija el orden de toda su navegación.
+- Cuando una categoría o un curso mueve cualquier nodo, fija el orden de toda su navegación y nada más: ningún nodo pasa a ser una excepción, y la lista indica que el orden es propio.
+- Un nodo que queda como lo tiene el sitio, por ejemplo uno ocultado y vuelto a mostrar, deja de ser una excepción.
 - Un nodo añadido para un curso existe solo allí.
+- **Bloquear el acceso por URL** bloquea solo las páginas que están dentro de la categoría, el curso o la actividad. Consulte [Cómo funciona el bloqueo](page:concepts/how-blocking-works).
 
 ## Volver al sitio
 
-El botón al final de la fila de una excepción (**Volver**) elimina los cambios de la categoría, el curso o la actividad para ese nodo, y su navegación vuelve a seguir al sitio. Eliminar un nodo del sitio elimina también sus excepciones.
+El botón al final de la fila de una excepción (**Volver**) elimina los cambios de la categoría, el curso o la actividad para ese nodo, que vuelve a seguir al sitio y conserva su lugar. Para renunciar al orden, seleccione **Volver al orden heredado**, encima de la lista; lo que se cambió en cada nodo se conserva. Eliminar un nodo del sitio elimina también sus excepciones.
 
 ## Copias de seguridad y restauraciones
 
-Las excepciones de un **curso** y de sus **actividades** forman parte del curso: van en la copia de seguridad del curso, o de la actividad, y vuelven al restaurarla, también como curso nuevo o en otro curso. Los grupos, las agrupaciones, las fechas, los elementos de calificación y las actividades de sus condiciones se emparejan con los restaurados. Un nodo que el curso o la actividad ya cambia se conserva tal como está. Una copia hecha con una versión anterior a la 2.0, que tenía una sola navegación para todas las actividades, da cada nodo a los tipos de actividad que lo tienen.
+Las excepciones de un **curso** y de sus **actividades** forman parte del curso: van en la copia de seguridad del curso, o de la actividad, y vuelven al restaurarla, también como curso nuevo o en otro curso. Los grupos, las agrupaciones, las fechas, los elementos de calificación y las actividades de sus condiciones se emparejan con los restaurados. Un nodo que el curso o la actividad ya cambia se conserva tal como está. Una copia hecha con una versión anterior a la 2.0, que tenía una sola navegación para todas las actividades, da cada nodo a los tipos de actividad que lo tienen. Las copias de seguridad de las versiones hasta la 2.1.0 contienen una copia de cada nodo de un curso que movió alguno: las que son iguales a los nodos del sitio no se restauran como excepciones.
 
 El sitio decide si van en una copia de seguridad y si vuelven con una restauración. En **Administración del sitio > Cursos > Copias de seguridad**, **Configuración general de copias de seguridad** tiene **Incluir los cambios de navegación** y **Configuración general de restauración** tiene **Restaurar los cambios de navegación**; ambas están activadas por defecto.
 
 <Screenshot src="asset:backup-defaults.webp" alt="La configuración general de copias de seguridad, con la opción Incluir los cambios de navegación" caption="Si los cambios de un curso van en sus copias de seguridad." url="/admin/settings.php?section=backupgeneralsettings" />
+
+## Reiniciar o eliminar un curso
+
+Reiniciar un curso conserva sus excepciones: forman parte de la configuración del curso, como sus actividades, y no son datos de sus usuarios. Eliminar una categoría, un curso o una actividad elimina sus excepciones y las de todo lo que contiene. Lo que se hizo antes en ellas se conserva en el [registro de actividad](page:guides/activity-log).
+
+## Excepciones de versiones anteriores
+
+Hasta la versión 2.1.0, mover un nodo de un curso copiaba todos los nodos de su navegación, y las copias dejaban de seguir al sitio. Tras la actualización, una tarea elimina las copias que aún son iguales al nodo del sitio y conserva el orden. Una copia distinta, porque el sitio cambió el nodo después, no se puede distinguir de un cambio hecho a propósito: se queda como excepción, y **Volver** la elimina.
 
 ## Exportar e importar
 
