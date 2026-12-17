@@ -13,6 +13,8 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 
 ## [Unreleased]
 
+## [2.2.0-m503] - 2026-12-17
+
 ### Added
 
 - A category, a course, an activity or a user with an order of its own says so above the list of its nodes, with Go back to the inherited order, which keeps what was changed in each node. The web service local_extendednav_reset_order does the same, and local_extendednav_get_nodes says whether the order is its own (ownorder).
