@@ -23,9 +23,12 @@
 
 import {add as addToast} from 'core/toast';
 import {init as initSearchClear} from 'local_extendednav/local/search_clear';
+import {init as initTips} from 'local_extendednav/local/tips';
 
-// Every page of the plugin loads this module, so its search fields get the button that empties them.
+// Every page of the plugin loads this module, so its search fields get the button that empties them, and its titles their
+// tooltip.
 initSearchClear();
+initTips();
 
 /**
  * Calls a function once the calls to the returned one stop for a while.
