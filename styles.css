@@ -1063,7 +1063,7 @@
     min-width: 0;
     height: 1.5rem;
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-sm);
     background-color: transparent;
     color: var(--dd-muted);
     font-size: 0.75rem;
@@ -1219,7 +1219,7 @@
     height: 1.75rem;
     padding: 0;
     border: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius-sm);
     background-color: transparent;
     color: var(--dd-primary-ink);
     transform: translateY(-50%);
@@ -1266,7 +1266,7 @@
     width: var(--dd-h);
     height: var(--dd-h);
     padding: 0;
-    border-radius: 50%;
+    border-radius: var(--dd-radius);
 }
 
 .len .btn-icon.btn-sm,
@@ -1276,6 +1276,7 @@
 #page-local-extendednav-manage .modal .btn-icon.btn-sm {
     width: var(--dd-h-sm);
     height: var(--dd-h-sm);
+    border-radius: var(--dd-radius-sm);
 }
 
 .len .btn-icon .icon,
@@ -1291,83 +1292,20 @@
 .path-admin-local-extendednav .modal .btn-link.btn-icon,
 #page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon,
 #page-local-extendednav-manage .modal .btn-link.btn-icon {
-    --dd-c: var(--dd-muted);
     background-color: transparent;
-    color: var(--dd-c);
+    color: var(--dd-muted);
     text-decoration: none;
-    transition: background-color var(--dd-ease), color var(--dd-ease), opacity var(--dd-ease), transform var(--dd-ease);
+    transition: background-color var(--dd-ease), color var(--dd-ease);
 }
 
-.len .btn-link.btn-icon.text-primary,
-.path-local-extendednav .modal .btn-link.btn-icon.text-primary,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-primary,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-primary,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-primary {
-    --dd-c: var(--dd-primary);
-}
-
-.len .btn-link.btn-icon.text-body,
-.path-local-extendednav .modal .btn-link.btn-icon.text-body,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-body,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-body,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-body {
-    --dd-c: var(--dd-ink);
-}
-
-.len .btn-link.btn-icon.text-info,
-.path-local-extendednav .modal .btn-link.btn-icon.text-info,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-info,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-info,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-info {
-    --dd-c: var(--dd-info);
-}
-
-.len .btn-link.btn-icon.text-success,
-.path-local-extendednav .modal .btn-link.btn-icon.text-success,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-success,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-success,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-success {
-    --dd-c: var(--dd-success);
-}
-
-.len .btn-link.btn-icon.text-warning,
-.path-local-extendednav .modal .btn-link.btn-icon.text-warning,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-warning,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-warning,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-warning {
-    --dd-c: color-mix(in srgb, var(--dd-warning) 70%, var(--dd-ink));
-}
-
-.len .btn-link.btn-icon.text-danger,
-.path-local-extendednav .modal .btn-link.btn-icon.text-danger,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.text-danger,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.text-danger,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.text-danger {
-    --dd-c: var(--dd-danger);
-}
-
-.len .btn-link.btn-icon:not(.disabled, :disabled),
-.path-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled),
-.path-admin-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled),
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:not(.disabled, :disabled),
-#page-local-extendednav-manage .modal .btn-link.btn-icon:not(.disabled, :disabled) {
-    background-color: color-mix(in srgb, var(--dd-c) 9%, var(--dd-surface));
-}
-
-.len .btn-link.btn-icon:not(.disabled, :disabled):hover,
-.len .btn-link.btn-icon:not(.disabled, :disabled):focus-visible,
-.path-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled):hover,
-.path-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled):focus-visible,
-.path-admin-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled):hover,
-.path-admin-local-extendednav .modal .btn-link.btn-icon:not(.disabled, :disabled):focus-visible,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:not(.disabled, :disabled):hover,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:not(.disabled, :disabled):focus-visible,
-#page-local-extendednav-manage .modal .btn-link.btn-icon:not(.disabled, :disabled):hover,
-#page-local-extendednav-manage .modal .btn-link.btn-icon:not(.disabled, :disabled):focus-visible {
+.len .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible),
+.path-local-extendednav .modal .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible),
+.path-admin-local-extendednav .modal .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible),
+#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible),
+#page-local-extendednav-manage .modal .btn-link.btn-icon:not(:disabled):is(:hover, :focus-visible) {
     outline: 0;
-    background-color: color-mix(in srgb, var(--dd-c) 18%, var(--dd-surface));
-    color: color-mix(in srgb, var(--dd-c) 80%, var(--dd-ink));
-    transform: translateY(-1px);
+    background-color: var(--dd-surface-3);
+    color: var(--dd-ink);
 }
 
 .len .btn-link.btn-icon:focus-visible,
@@ -1378,20 +1316,44 @@
     box-shadow: 0 0 0 3px var(--dd-ring);
 }
 
-.len .btn-link.btn-icon.disabled,
-.len .btn-link.btn-icon:disabled,
-.path-local-extendednav .modal .btn-link.btn-icon.disabled,
-.path-local-extendednav .modal .btn-link.btn-icon:disabled,
-.path-admin-local-extendednav .modal .btn-link.btn-icon.disabled,
-.path-admin-local-extendednav .modal .btn-link.btn-icon:disabled,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon.disabled,
-#page-admin-setting-local_extendednav_settings .modal .btn-link.btn-icon:disabled,
-#page-local-extendednav-manage .modal .btn-link.btn-icon.disabled,
-#page-local-extendednav-manage .modal .btn-link.btn-icon:disabled {
+.len .btn.btn-tonal,
+.path-local-extendednav .modal .btn.btn-tonal,
+.path-admin-local-extendednav .modal .btn.btn-tonal,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-tonal,
+#page-local-extendednav-manage .modal .btn.btn-tonal {
+    border-color: transparent;
+    background-color: var(--dd-c-soft);
+    box-shadow: none;
+    color: var(--dd-c-ink);
+    transition: background-color var(--dd-ease), color var(--dd-ease), box-shadow var(--dd-ease);
+}
+
+.len .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active),
+.path-local-extendednav .modal .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active),
+.path-admin-local-extendednav .modal .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active),
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active),
+#page-local-extendednav-manage .modal .btn.btn-tonal:not(:disabled):is(:hover, :focus, :active) {
+    border-color: transparent;
+    background-color: var(--dd-c-soft-2);
+    color: var(--dd-c-ink);
+}
+
+.len .btn.btn-tonal:focus-visible,
+.path-local-extendednav .modal .btn.btn-tonal:focus-visible,
+.path-admin-local-extendednav .modal .btn.btn-tonal:focus-visible,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-tonal:focus-visible,
+#page-local-extendednav-manage .modal .btn.btn-tonal:focus-visible {
+    outline: 0;
+    box-shadow: 0 0 0 3px var(--dd-ring);
+}
+
+.len .btn.btn-tonal:disabled,
+.path-local-extendednav .modal .btn.btn-tonal:disabled,
+.path-admin-local-extendednav .modal .btn.btn-tonal:disabled,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-tonal:disabled,
+#page-local-extendednav-manage .modal .btn.btn-tonal:disabled {
+    background-color: var(--dd-surface-3);
     color: var(--dd-muted);
-    opacity: 0.35;
-    cursor: not-allowed;
-    pointer-events: auto;
 }
 
 .len .btn:disabled,
@@ -1399,6 +1361,7 @@
 .path-admin-local-extendednav .modal .btn:disabled,
 #page-admin-setting-local_extendednav_settings .modal .btn:disabled,
 #page-local-extendednav-manage .modal .btn:disabled {
+    opacity: 0.55;
     cursor: not-allowed;
     pointer-events: auto;
 }
@@ -1411,12 +1374,22 @@
     background-color: transparent;
 }
 
-.len [data-region=foot] .btn-icon,
-.path-local-extendednav .modal [data-region=foot] .btn-icon,
-.path-admin-local-extendednav .modal [data-region=foot] .btn-icon,
-#page-admin-setting-local_extendednav_settings .modal [data-region=foot] .btn-icon,
-#page-local-extendednav-manage .modal [data-region=foot] .btn-icon {
-    border-radius: var(--dd-radius-sm);
+.len [data-region=foot] .btn.btn-icon,
+.path-local-extendednav .modal [data-region=foot] .btn.btn-icon,
+.path-admin-local-extendednav .modal [data-region=foot] .btn.btn-icon,
+#page-admin-setting-local_extendednav_settings .modal [data-region=foot] .btn.btn-icon,
+#page-local-extendednav-manage .modal [data-region=foot] .btn.btn-icon {
+    border-color: color-mix(in srgb, var(--dd-ink) 55%, var(--dd-surface));
+    background-color: transparent;
+    color: var(--dd-c-ink);
+}
+
+.len [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active),
+.path-local-extendednav .modal [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active),
+.path-admin-local-extendednav .modal [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active),
+#page-admin-setting-local_extendednav_settings .modal [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active),
+#page-local-extendednav-manage .modal [data-region=foot] .btn.btn-icon:not(:disabled):is(:hover, :focus, :active) {
+    background-color: var(--dd-c-soft);
 }
 
 .len [data-column=actions],
@@ -1425,16 +1398,6 @@
 #page-admin-setting-local_extendednav_settings .modal [data-column=actions],
 #page-local-extendednav-manage .modal [data-column=actions] {
     white-space: nowrap;
-}
-
-.len [data-column=actions] .btn-link.btn-icon:disabled,
-.path-local-extendednav .modal [data-column=actions] .btn-link.btn-icon:disabled,
-.path-admin-local-extendednav .modal [data-column=actions] .btn-link.btn-icon:disabled,
-#page-admin-setting-local_extendednav_settings .modal [data-column=actions] .btn-link.btn-icon:disabled,
-#page-local-extendednav-manage .modal [data-column=actions] .btn-link.btn-icon:disabled {
-    background-color: var(--dd-surface-3);
-    color: var(--dd-muted);
-    opacity: 0.55;
 }
 
 .len [data-column=actions] .btn-icon + .btn-icon,

@@ -82,7 +82,7 @@ function Row({ row }) {
       lineNumber: 58,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ jsxDEV("td", { className: "text-end text-nowrap", "data-column": "actions", children: /* @__PURE__ */ jsxDEV("a", { className: "btn btn-link btn-icon btn-sm text-primary", href: row.url, title: open, "aria-label": open, children: /* @__PURE__ */ jsxDEV(Icon, { name: "t/edit" }, void 0, false, {
+    /* @__PURE__ */ jsxDEV("td", { className: "text-end text-nowrap", "data-column": "actions", children: /* @__PURE__ */ jsxDEV("a", { className: "btn btn-primary btn-tonal btn-icon btn-sm", href: row.url, title: open, "aria-label": open, children: /* @__PURE__ */ jsxDEV(Icon, { name: "t/edit" }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/Exceptions.tsx",
       lineNumber: 69,
       columnNumber: 17

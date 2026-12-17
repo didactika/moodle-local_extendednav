@@ -65,7 +65,7 @@ function Row({row}: {row: ExceptionRow}) {
             </span>
         </td>
         <td className="text-end text-nowrap" data-column="actions">
-            <a className="btn btn-link btn-icon btn-sm text-primary" href={row.url} title={open} aria-label={open}>
+            <a className="btn btn-primary btn-tonal btn-icon btn-sm" href={row.url} title={open} aria-label={open}>
                 <Icon name="t/edit" />
             </a>
         </td>

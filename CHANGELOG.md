@@ -29,7 +29,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - The search of the web services that list nodes, activity, exceptions and kinds of activity takes plain text: one with an HTML tag is refused.
 - The privacy API exports the changes of the activity log that a user made and, when their data is deleted, keeps the entries without the user and their address.
 - The lists that come in pages have four arrows, rounded squares: first, previous, next and last page.
-- Every row of a list of nodes has the same buttons: an action that cannot be done on a node is disabled, in grey and without a tooltip, instead of leaving a gap.
+- Every row of a list of nodes has the same buttons: an action that cannot be done on a node is disabled, in grey and without a tooltip, instead of leaving a gap. These buttons, and every other that holds only an icon, are rounded squares instead of circles.
 - The list of the nodes names the folder it shows only inside a folder; at the top it repeated the name of the navigation.
 
 ### Fixed

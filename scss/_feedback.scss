@@ -60,7 +60,7 @@
             min-width: 0;
             height: 1.5rem;
             padding: 0;
-            border-radius: 50%;
+            border-radius: var(--dd-radius-sm);
             background-color: transparent;
             color: var(--dd-muted);
             font-size: 0.75rem;
@@ -164,7 +164,7 @@
         height: 1.75rem;
         padding: 0;
         border: 0;
-        border-radius: 50%;
+        border-radius: var(--dd-radius-sm);
         background-color: transparent;
         color: var(--dd-primary-ink);
         transform: translateY(-50%);
@@ -187,7 +187,7 @@
         }
     }
 
-    // A button that holds only an icon is a circle as wide as it is tall.
+    // A button that holds only an icon is a rounded square as wide as it is tall: the circle is for people.
     & .btn-icon {
         display: inline-flex;
         align-items: center;
@@ -196,11 +196,12 @@
         width: var(--dd-h);
         height: var(--dd-h);
         padding: 0;
-        border-radius: 50%;
+        border-radius: var(--dd-radius);
 
         &.btn-sm {
             width: var(--dd-h-sm);
             height: var(--dd-h-sm);
+            border-radius: var(--dd-radius-sm);
         }
 
         & .icon {
@@ -208,67 +209,55 @@
         }
     }
 
-    // The quick actions of a row: each in the colour of what it does, on a soft tint of it, so they are told apart at a
-    // glance. Every row has the same ones in the same place; the ones a row does not allow are grey and do nothing.
+    // A plain icon button, such as the one that clears the filters or the handle of a row, is grey and only takes a tint under
+    // the pointer.
     & .btn-link.btn-icon {
-        --dd-c: var(--dd-muted);
         background-color: transparent;
-        color: var(--dd-c);
+        color: var(--dd-muted);
         text-decoration: none;
-        transition: background-color var(--dd-ease), color var(--dd-ease), opacity var(--dd-ease), transform var(--dd-ease);
+        transition: background-color var(--dd-ease), color var(--dd-ease);
 
-        &.text-primary {
-            --dd-c: var(--dd-primary);
-        }
-
-        // An action in the colour of the text, such as hiding a node: the ink, never the muted grey of a disabled button.
-        &.text-body {
-            --dd-c: var(--dd-ink);
-        }
-
-        &.text-info {
-            --dd-c: var(--dd-info);
-        }
-
-        &.text-success {
-            --dd-c: var(--dd-success);
-        }
-
-        &.text-warning {
-            --dd-c: color-mix(in srgb, var(--dd-warning) 70%, var(--dd-ink));
-        }
-
-        &.text-danger {
-            --dd-c: var(--dd-danger);
-        }
-
-        &:not(.disabled, :disabled) {
-            background-color: color-mix(in srgb, var(--dd-c) 9%, var(--dd-surface));
-        }
-
-        &:not(.disabled, :disabled):hover,
-        &:not(.disabled, :disabled):focus-visible {
+        &:not(:disabled):is(:hover, :focus-visible) {
             outline: 0;
-            background-color: color-mix(in srgb, var(--dd-c) 18%, var(--dd-surface));
-            color: color-mix(in srgb, var(--dd-c) 80%, var(--dd-ink));
-            transform: translateY(-1px);
+            background-color: var(--dd-surface-3);
+            color: var(--dd-ink);
         }
 
         &:focus-visible {
             box-shadow: 0 0 0 3px var(--dd-ring);
         }
+    }
 
-        &.disabled,
+    // A tonal button is a soft tint of the colour of its role with its icon in a dark shade of it, as the quick actions of a row.
+    // Every row has the same ones in the same place; the ones a row does not allow are grey, so they are told apart from the
+    // ones beside them, and do nothing.
+    & .btn.btn-tonal {
+        border-color: transparent;
+        background-color: var(--dd-c-soft);
+        box-shadow: none;
+        color: var(--dd-c-ink);
+        transition: background-color var(--dd-ease), color var(--dd-ease), box-shadow var(--dd-ease);
+
+        &:not(:disabled):is(:hover, :focus, :active) {
+            border-color: transparent;
+            background-color: var(--dd-c-soft-2);
+            color: var(--dd-c-ink);
+        }
+
+        &:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+
         &:disabled {
+            background-color: var(--dd-surface-3);
             color: var(--dd-muted);
-            opacity: 0.35;
-            cursor: not-allowed;
-            pointer-events: auto;
         }
     }
 
     // What cannot act says so under the pointer, which Bootstrap lets pass through a disabled button.
     & .btn:disabled {
+        opacity: 0.55;
         cursor: not-allowed;
         pointer-events: auto;
     }
@@ -278,20 +267,19 @@
         background-color: transparent;
     }
 
-    // The arrows of a pager are rounded squares.
-    & [data-region="foot"] .btn-icon {
-        border-radius: var(--dd-radius-sm);
+    // The arrows of a pager: a quiet line with the icon in the colour of the text.
+    & [data-region="foot"] .btn.btn-icon {
+        border-color: color-mix(in srgb, var(--dd-ink) 55%, var(--dd-surface));
+        background-color: transparent;
+        color: var(--dd-c-ink);
+
+        &:not(:disabled):is(:hover, :focus, :active) {
+            background-color: var(--dd-c-soft);
+        }
     }
 
     & [data-column="actions"] {
         white-space: nowrap;
-
-        // Grey and not a fainter tint, so an action that cannot be done is told apart from the ones beside it.
-        & .btn-link.btn-icon:disabled {
-            background-color: var(--dd-surface-3);
-            color: var(--dd-muted);
-            opacity: 0.55;
-        }
 
         & .btn-icon + .btn-icon {
             margin-left: 0.25rem;

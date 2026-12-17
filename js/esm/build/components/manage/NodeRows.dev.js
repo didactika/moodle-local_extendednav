@@ -126,7 +126,7 @@ function Actions({ row, editUrl, onAction }) {
       "button",
       {
         type: "button",
-        className: `btn btn-link btn-icon btn-sm ${tone}`,
+        className: `btn btn-${tone} btn-tonal btn-icon btn-sm`,
         "data-action": name,
         "data-key": row.nodekey,
         title: label,
@@ -148,11 +148,11 @@ function Actions({ row, editUrl, onAction }) {
       this
     );
   }, "button");
-  const off = /* @__PURE__ */ __name((label, icon) => /* @__PURE__ */ jsxDEV(
+  const off = /* @__PURE__ */ __name((label, icon, tone) => /* @__PURE__ */ jsxDEV(
     "button",
     {
       type: "button",
-      className: "btn btn-link btn-icon btn-sm",
+      className: `btn btn-${tone} btn-tonal btn-icon btn-sm`,
       "aria-label": text(label, row.title),
       disabled: true,
       children: /* @__PURE__ */ jsxDEV(Icon, { name: icon }, void 0, false, {
@@ -166,29 +166,29 @@ function Actions({ row, editUrl, onAction }) {
     {
       fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
       lineNumber: 113,
-      columnNumber: 50
+      columnNumber: 64
     },
     this
   ), "off");
   const edit = text("edit_node_named", row.title);
-  let visibility = row.visibility === 0 ? off("show_node_named", "t/hide") : off("hide_node_named", "t/show");
+  let visibility = row.visibility === 0 ? off("show_node_named", "t/hide", "secondary") : off("hide_node_named", "t/show", "secondary");
   if (row.canhide) {
-    visibility = button("hide", "t/show", "text-body");
+    visibility = button("hide", "t/show", "secondary");
   } else if (row.canshow) {
-    visibility = button("show", "t/hide", "text-primary");
+    visibility = button("show", "t/hide", "secondary");
   }
   return /* @__PURE__ */ jsxDEV("span", { className: "d-inline-flex align-items-center gap-1", "data-region": "rowactions", children: [
     visibility,
     row.canedit ? /* @__PURE__ */ jsxDEV(
       "a",
       {
-        className: "btn btn-link btn-icon btn-sm text-primary",
+        className: "btn btn-primary btn-tonal btn-icon btn-sm",
         href: editUrl(row),
         title: edit,
         "aria-label": edit,
         children: /* @__PURE__ */ jsxDEV(Icon, { name: "t/edit" }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-          lineNumber: 133,
+          lineNumber: 135,
           columnNumber: 10
         }, this)
       },
@@ -196,15 +196,15 @@ function Actions({ row, editUrl, onAction }) {
       false,
       {
         fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-        lineNumber: 128,
+        lineNumber: 130,
         columnNumber: 24
       },
       this
-    ) : off("edit_node_named", "t/edit"),
-    row.candelete ? button("delete", "t/delete", "text-danger") : off("delete_node_named", "t/delete")
+    ) : off("edit_node_named", "t/edit", "primary"),
+    row.candelete ? button("delete", "t/delete", "danger") : off("delete_node_named", "t/delete", "danger")
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-    lineNumber: 126,
+    lineNumber: 128,
     columnNumber: 12
   }, this);
 }
@@ -241,7 +241,7 @@ function NodeRows({ rows, selected, reorderable, ...handlers }) {
       false,
       {
         fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-        lineNumber: 171,
+        lineNumber: 173,
         columnNumber: 72
       },
       this
@@ -300,7 +300,7 @@ function NodeRows({ rows, selected, reorderable, ...handlers }) {
               },
               children: /* @__PURE__ */ jsxDEV(Icon, { name: "i/dragdrop" }, void 0, false, {
                 fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-                lineNumber: 230,
+                lineNumber: 232,
                 columnNumber: 18
               }, this)
             },
@@ -308,13 +308,13 @@ function NodeRows({ rows, selected, reorderable, ...handlers }) {
             false,
             {
               fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-              lineNumber: 215,
+              lineNumber: 217,
               columnNumber: 49
             },
             this
           ) }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 214,
+            lineNumber: 216,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("td", { "data-column": "select", children: !row.virtual && /* @__PURE__ */ jsxDEV(
@@ -332,22 +332,22 @@ function NodeRows({ rows, selected, reorderable, ...handlers }) {
             false,
             {
               fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-              lineNumber: 233,
+              lineNumber: 235,
               columnNumber: 34
             },
             this
           ) }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 232,
+            lineNumber: 234,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("th", { scope: "row", "data-column": "title", children: /* @__PURE__ */ jsxDEV(Title, { row, ...handlers }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 243,
+            lineNumber: 245,
             columnNumber: 49
           }, this) }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 243,
+            lineNumber: 245,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("td", { className: "d-none d-md-table-cell", "data-column": "visibility", children: !row.virtual && /* @__PURE__ */ jsxDEV("span", { className: "d-inline-flex flex-wrap align-items-center gap-1", children: [
@@ -355,29 +355,29 @@ function NodeRows({ rows, selected, reorderable, ...handlers }) {
             row.flags.map((flag) => badge(flag.label, flag.detail, "light"))
           ] }, void 0, true, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 245,
+            lineNumber: 247,
             columnNumber: 34
           }, this) }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 244,
+            lineNumber: 246,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("td", { className: "d-none d-xl-table-cell", "data-column": "url", children: /* @__PURE__ */ jsxDEV("span", { className: "text-truncate d-block", title: row.url || void 0, children: row.url }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 251,
+            lineNumber: 253,
             columnNumber: 17
           }, this) }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 250,
+            lineNumber: 252,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ jsxDEV("td", { className: "text-end text-nowrap", "data-column": "actions", children: !row.virtual && /* @__PURE__ */ jsxDEV(Actions, { row, ...handlers }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 254,
+            lineNumber: 256,
             columnNumber: 34
           }, this) }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-            lineNumber: 253,
+            lineNumber: 255,
             columnNumber: 13
           }, this)
         ]
@@ -386,7 +386,7 @@ function NodeRows({ rows, selected, reorderable, ...handlers }) {
       true,
       {
         fileName: "public/local/extendednav/js/esm/src/components/manage/NodeRows.tsx",
-        lineNumber: 181,
+        lineNumber: 183,
         columnNumber: 16
       },
       this

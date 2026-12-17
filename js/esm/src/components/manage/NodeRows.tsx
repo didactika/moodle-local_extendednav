@@ -102,7 +102,7 @@ function Actions({row, editUrl, onAction}: {row: NodeRow} & Pick<NodeHandlers, '
         const label = text(`${name}_node_named`, row.title);
         return <button
             type="button"
-            className={`btn btn-link btn-icon btn-sm ${tone}`}
+            className={`btn btn-${tone} btn-tonal btn-icon btn-sm`}
             data-action={name}
             data-key={row.nodekey}
             title={label}
@@ -110,28 +110,30 @@ function Actions({row, editUrl, onAction}: {row: NodeRow} & Pick<NodeHandlers, '
             onClick={(event) => onAction(name, row, event.currentTarget)}
         ><Icon name={icon} /></button>;
     };
-    const off = (label: string, icon: string) => <button
+    const off = (label: string, icon: string, tone: string) => <button
         type="button"
-        className="btn btn-link btn-icon btn-sm"
+        className={`btn btn-${tone} btn-tonal btn-icon btn-sm`}
         aria-label={text(label, row.title)}
         disabled
     ><Icon name={icon} /></button>;
     const edit = text('edit_node_named', row.title);
-    let visibility = row.visibility === 0 ? off('show_node_named', 't/hide') : off('hide_node_named', 't/show');
+    let visibility = row.visibility === 0
+        ? off('show_node_named', 't/hide', 'secondary')
+        : off('hide_node_named', 't/show', 'secondary');
     if (row.canhide) {
-        visibility = button('hide', 't/show', 'text-body');
+        visibility = button('hide', 't/show', 'secondary');
     } else if (row.canshow) {
-        visibility = button('show', 't/hide', 'text-primary');
+        visibility = button('show', 't/hide', 'secondary');
     }
     return <span className="d-inline-flex align-items-center gap-1" data-region="rowactions">
         {visibility}
         {row.canedit ? <a
-            className="btn btn-link btn-icon btn-sm text-primary"
+            className="btn btn-primary btn-tonal btn-icon btn-sm"
             href={editUrl(row)}
             title={edit}
             aria-label={edit}
-        ><Icon name="t/edit" /></a> : off('edit_node_named', 't/edit')}
-        {row.candelete ? button('delete', 't/delete', 'text-danger') : off('delete_node_named', 't/delete')}
+        ><Icon name="t/edit" /></a> : off('edit_node_named', 't/edit', 'primary')}
+        {row.candelete ? button('delete', 't/delete', 'danger') : off('delete_node_named', 't/delete', 'danger')}
     </span>;
 }
 
