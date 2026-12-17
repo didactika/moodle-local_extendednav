@@ -21,10 +21,16 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import {Component, useMemo} from 'react';
+import {Component, useEffect, useMemo} from 'react';
 import type {ReactNode} from 'react';
+import {loadModule} from '../../moodle';
 import {createText, TextContext} from '../../text';
 import ErrorState from './ErrorState';
+
+/** The module of the tooltips. */
+interface Tips {
+    init(): void;
+}
 
 /**
  * The message shown instead of a screen that could not be drawn.
@@ -50,12 +56,16 @@ class ErrorBoundary extends Component<{children: ReactNode}, {failed: boolean}> 
 }
 
 /**
- * Gives the screen its texts.
+ * Gives the screen its texts and its tooltips.
  *
  * @param props The texts and the screen.
  * @returns The screen.
  */
 export default function Screen({strings, children}: {strings: Record<string, string>; children: ReactNode}) {
     const text = useMemo(() => createText(strings), [strings]);
+    useEffect(() => {
+        // The titles of the screen and its dialogs are read in the tooltip of the theme.
+        void loadModule<Tips>('local_extendednav/local/tips').then((module) => module.init());
+    }, []);
     return <TextContext value={text}><ErrorBoundary>{children}</ErrorBoundary></TextContext>;
 }

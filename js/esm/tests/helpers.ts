@@ -107,6 +107,7 @@ export const prepare = (): void => {
     mockAmdModule('core/modal', FakeModal);
     mockAmdModule('core/toast', {add: async(message: string, {type}: {type: string}) => toasts.push([message, type])});
     mockAmdModule('local_extendednav/local/select_menu', {init: () => undefined});
+    mockAmdModule('local_extendednav/local/tips', {init: () => undefined});
 };
 
 /**

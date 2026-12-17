@@ -8,21 +8,22 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  * @copyright  2026 Didactika.org
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-import { Component, useMemo } from "react";
+import { Component, useEffect, useMemo } from "react";
+import { loadModule } from "../../moodle";
 import { createText, TextContext } from "../../text";
 import ErrorState from "./ErrorState";
 function Failed() {
   return /* @__PURE__ */ jsxDEV("div", { className: "len", children: /* @__PURE__ */ jsxDEV("div", { className: "card", children: /* @__PURE__ */ jsxDEV(ErrorState, { onRetry: () => window.location.reload() }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/components/common/Screen.tsx",
-    lineNumber: 36,
+    lineNumber: 42,
     columnNumber: 9
   }, this) }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/components/common/Screen.tsx",
-    lineNumber: 35,
+    lineNumber: 41,
     columnNumber: 33
   }, this) }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/components/common/Screen.tsx",
-    lineNumber: 35,
+    lineNumber: 41,
     columnNumber: 12
   }, this);
 }
@@ -38,20 +39,23 @@ class ErrorBoundary extends Component {
   render() {
     return this.state.failed ? /* @__PURE__ */ jsxDEV(Failed, {}, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/components/common/Screen.tsx",
-      lineNumber: 48,
+      lineNumber: 54,
       columnNumber: 36
     }, this) : this.props.children;
   }
 }
 function Screen({ strings, children }) {
   const text = useMemo(() => createText(strings), [strings]);
+  useEffect(() => {
+    void loadModule("local_extendednav/local/tips").then((module) => module.init());
+  }, []);
   return /* @__PURE__ */ jsxDEV(TextContext, { value: text, children: /* @__PURE__ */ jsxDEV(ErrorBoundary, { children }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/components/common/Screen.tsx",
-    lineNumber: 60,
+    lineNumber: 70,
     columnNumber: 38
   }, this) }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/components/common/Screen.tsx",
-    lineNumber: 60,
+    lineNumber: 70,
     columnNumber: 12
   }, this);
 }

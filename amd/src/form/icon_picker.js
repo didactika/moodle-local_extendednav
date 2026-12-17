@@ -31,6 +31,7 @@ import Notification from 'core/notification';
 import Templates from 'core/templates';
 import {getString} from 'core/str';
 import {getIcons} from 'local_extendednav/local/repository';
+import {init as initTips} from 'local_extendednav/local/tips';
 
 /** @var {Number} Icons added to the grid at a time. */
 const BATCH = 150;
@@ -304,6 +305,7 @@ export const init = async(fieldName) => {
     if (!field || !place) {
         return;
     }
+    initTips();
     const [choose, clear, remove, removeCustom] = await Promise.all([
         getString('icon_choose', 'local_extendednav'),
         getString('icon_clear', 'local_extendednav'),
