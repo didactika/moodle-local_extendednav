@@ -580,17 +580,28 @@
     scroll-padding-block-start: 3rem;
 }
 
+.len .table-responsive[data-region=tablewrap] .table {
+    border-top: 0;
+}
+
 .len .table-responsive[data-region=tablewrap] thead th {
     position: sticky;
     inset-block-start: 0;
     z-index: 1;
     border-bottom-width: 0;
     background-color: var(--dd-surface);
-    box-shadow: inset 0 -1px 0 var(--dd-line);
+    box-shadow: inset 0 -1px 0 var(--dd-hairline);
 }
 
 .len .table-responsive[data-region=tablewrap] tbody tr:first-child > * {
     border-top-width: 0;
+}
+
+.len [data-region=foot] {
+    position: relative;
+    z-index: 1;
+    margin-top: -1px;
+    background-color: var(--dd-surface);
 }
 
 .len [data-region=empty]:not([hidden]),
@@ -615,7 +626,7 @@
 
 .len .table thead th {
     border-top: 0;
-    border-bottom: 1px solid var(--dd-line);
+    border-bottom: 1px solid var(--dd-hairline);
     color: var(--dd-muted);
     font-size: 0.75rem;
     font-weight: 600;
@@ -799,7 +810,7 @@
 
     .len .table-responsive .table thead th:first-child {
         z-index: 2;
-        box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-line);
+        box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-hairline);
     }
 
     .len .table-responsive .table th[data-column=select],
@@ -811,7 +822,7 @@
     }
 
     .len .table-responsive .table thead th[data-column=select] {
-        box-shadow: inset 0 -1px 0 var(--dd-line);
+        box-shadow: inset 0 -1px 0 var(--dd-hairline);
     }
 
     .len .table-responsive .table :is(th, td)[data-column=select] + :is(th, td) {
@@ -825,7 +836,7 @@
 
     .len .table-responsive .table thead th[data-column=select] + th {
         z-index: 2;
-        box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-line);
+        box-shadow: inset -1px 0 0 var(--dd-hairline, rgba(0, 0, 0, 0.08)), inset 0 -1px 0 var(--dd-hairline);
     }
 
     .len .table-responsive .table th:first-child:not([data-column=select]),
@@ -1383,12 +1394,47 @@
     pointer-events: auto;
 }
 
+.len .btn:disabled,
+.path-local-extendednav .modal .btn:disabled,
+.path-admin-local-extendednav .modal .btn:disabled,
+#page-admin-setting-local_extendednav_settings .modal .btn:disabled,
+#page-local-extendednav-manage .modal .btn:disabled {
+    cursor: not-allowed;
+    pointer-events: auto;
+}
+
+.len .btn:is([class*=btn-outline-], .btn-link):disabled,
+.path-local-extendednav .modal .btn:is([class*=btn-outline-], .btn-link):disabled,
+.path-admin-local-extendednav .modal .btn:is([class*=btn-outline-], .btn-link):disabled,
+#page-admin-setting-local_extendednav_settings .modal .btn:is([class*=btn-outline-], .btn-link):disabled,
+#page-local-extendednav-manage .modal .btn:is([class*=btn-outline-], .btn-link):disabled {
+    background-color: transparent;
+}
+
+.len [data-region=foot] .btn-icon,
+.path-local-extendednav .modal [data-region=foot] .btn-icon,
+.path-admin-local-extendednav .modal [data-region=foot] .btn-icon,
+#page-admin-setting-local_extendednav_settings .modal [data-region=foot] .btn-icon,
+#page-local-extendednav-manage .modal [data-region=foot] .btn-icon {
+    border-radius: var(--dd-radius-sm);
+}
+
 .len [data-column=actions],
 .path-local-extendednav .modal [data-column=actions],
 .path-admin-local-extendednav .modal [data-column=actions],
 #page-admin-setting-local_extendednav_settings .modal [data-column=actions],
 #page-local-extendednav-manage .modal [data-column=actions] {
     white-space: nowrap;
+}
+
+.len [data-column=actions] .btn-link.btn-icon:disabled,
+.path-local-extendednav .modal [data-column=actions] .btn-link.btn-icon:disabled,
+.path-admin-local-extendednav .modal [data-column=actions] .btn-link.btn-icon:disabled,
+#page-admin-setting-local_extendednav_settings .modal [data-column=actions] .btn-link.btn-icon:disabled,
+#page-local-extendednav-manage .modal [data-column=actions] .btn-link.btn-icon:disabled {
+    background-color: var(--dd-surface-3);
+    color: var(--dd-muted);
+    opacity: 0.55;
 }
 
 .len [data-column=actions] .btn-icon + .btn-icon,

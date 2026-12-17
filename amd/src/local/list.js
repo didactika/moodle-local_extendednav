@@ -378,20 +378,18 @@ export default class List {
      * @returns {Promise<void>}
      */
     async renderPager() {
-        const {from, to} = pageRange(this.state.page, this.state.perpage, this.total);
+        const {from, to, lastpage} = pageRange(this.state.page, this.state.perpage, this.total);
         fitPageSizes(this.region('perpage'), this.state.perpage, this.total);
         const range = this.region('range');
         if (range) {
             range.textContent = await getString('pager_range', 'local_extendednav', {from, to, total: this.total});
         }
-        const prev = this.root.querySelector('[data-action="prev"]');
-        const next = this.root.querySelector('[data-action="next"]');
-        if (prev) {
-            prev.disabled = this.state.page === 0;
-        }
-        if (next) {
-            next.disabled = to >= this.total;
-        }
+        this.root.querySelectorAll(':is([data-action="first"], [data-action="prev"])').forEach((arrow) => {
+            arrow.disabled = this.state.page <= 0;
+        });
+        this.root.querySelectorAll(':is([data-action="next"], [data-action="last"])').forEach((arrow) => {
+            arrow.disabled = this.state.page >= lastpage;
+        });
     }
 
     /**
@@ -432,10 +430,14 @@ export default class List {
             return;
         }
         const action = event.target.closest('[data-action]')?.dataset.action;
-        if (action === 'prev') {
-            this.update({page: Math.max(0, this.state.page - 1)});
-        } else if (action === 'next') {
-            this.update({page: this.state.page + 1});
+        const pages = {
+            first: 0,
+            prev: Math.max(0, this.state.page - 1),
+            next: this.state.page + 1,
+            last: pageRange(this.state.page, this.state.perpage, this.total).lastpage,
+        };
+        if (pages[action] !== undefined) {
+            this.update({page: pages[action]});
         } else if (action === 'clearsearch' || action === 'clearfilters') {
             const search = this.region('search');
             if (search) {

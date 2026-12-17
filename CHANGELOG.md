@@ -27,6 +27,9 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - The clean-up of the activity log deletes the entries of the plugin's table only; the events in the log of Moodle follow the retention of that log.
 - The search of the web services that list nodes, activity, exceptions and kinds of activity takes plain text: one with an HTML tag is refused.
 - The privacy API exports the changes of the activity log that a user made and, when their data is deleted, keeps the entries without the user and their address.
+- The lists that come in pages have four arrows, rounded squares: first, previous, next and last page.
+- Every row of a list of nodes has the same buttons: an action that cannot be done on a node is disabled, in grey and without a tooltip, instead of leaving a gap.
+- The list of the nodes names the folder it shows only inside a folder; at the top it repeated the name of the navigation.
 
 ### Fixed
 
@@ -39,6 +42,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - The arrows and Escape in the menu of a select, such as Rows per page, no longer leave an error of Bootstrap in the console of the browser, from Moodle 5.0.
 - On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
 - With the drawer of the blocks open, the help button of Moodle no longer covers Next page in the lists.
+- The line under the header of a table is as light as the lines between its rows, and where the table meets the search above it or the foot below it there is one line instead of two.
 
 ## [2.1.0-m405] - 2026-11-26
 

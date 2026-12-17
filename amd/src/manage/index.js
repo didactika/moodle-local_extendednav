@@ -111,6 +111,7 @@ export const init = async(selector) => {
                 ...row,
                 selectable: !row.virtual,
                 visible: row.visibility === 1,
+                ishidden: row.visibility === 0,
                 canmove: response.reorderable && !row.virtual,
                 hasdetails: row.details.length > 0,
                 editurl: editUrl(config, row),
@@ -137,9 +138,11 @@ export const init = async(selector) => {
                 url.searchParams.set('parent', instance.state.parent === 'admingeneral' ? '' : instance.state.parent || '');
                 add.href = url.toString();
             }
-            // The top of the folders is named as the navigation shown.
-            renderPath(root.querySelector('[data-region="path"]'), response.path || [], config.treetop || t.tree_top,
-                !config.tree || Boolean(instance.state.search || instance.state.status || instance.state.origin
+            // The top of the folders is named as the navigation shown. There is no path at the top, nor in a search, which looks
+            // in every level.
+            const path = response.path || [];
+            renderPath(root.querySelector('[data-region="path"]'), path, config.treetop || t.tree_top,
+                !config.tree || !path.length || Boolean(instance.state.search || instance.state.status || instance.state.origin
                     || instance.state.restriction));
             enableDragging(instance.region('tablewrap'), {
                 selectedKeys: () => instance.selectedRows().map((row) => row.nodekey),
