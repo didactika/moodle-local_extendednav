@@ -48,6 +48,7 @@ if ($menukey === menu_manager::ACTIVITIES) {
     $PAGE->navbar->add(get_string('origin_group_activity', 'local_extendednav'), $PAGE->url);
     $origins = menu_manager::get_origins($menukey, '/local/extendednav/manage.php');
     echo $OUTPUT->header();
+    echo $OUTPUT->heading(get_string('manage_nodes', 'local_extendednav'));
     echo (new screen('Kinds', [
         'opens' => 'manage',
         'name' => get_string('origin_group_activity', 'local_extendednav'),
@@ -84,6 +85,7 @@ $address = static fn(string $script, array $more = []): string =>
     (new moodle_url('/local/extendednav/' . $script, $params + $more))->out(false);
 
 echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('manage_nodes', 'local_extendednav'));
 echo (new screen('ManageNodes', [
     'menu' => $menukey,
     'contextid' => 0,

@@ -32,5 +32,6 @@ require_once($CFG->libdir . '/adminlib.php');
 admin_externalpage_setup('local_extendednav_status');
 
 echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('status_page', 'local_extendednav'));
 echo (new screen('Status', menu_manager::get_status_context(), ['region' => 'status']))->render();
 echo $OUTPUT->footer();

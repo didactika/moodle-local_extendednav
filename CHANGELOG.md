@@ -31,6 +31,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - The lists that come in pages have four arrows, rounded squares: first, previous, next and last page.
 - Every row of a list of nodes has the same buttons: an action that cannot be done on a node is disabled, in grey and without a tooltip, instead of leaving a gap. These buttons, and every other that holds only an icon, are rounded squares instead of circles.
 - The list of the nodes names the folder it shows only inside a folder; at the top it repeated the name of the navigation.
+- Manage navigation, Exceptions, Navigation status and the activity log have their name as a title above what they show, where the pages only had the name of the site.
 - Above a list of nodes, Add node is the last button, to the right, and Find items, Import and Export always show their words, the last two with their icon in colour.
 - The tooltips of the screens and dialogs of the plugin are the ones of Moodle, instead of the box the browser draws for a title. They open at once under the pointer and with the keyboard, and a name that is read whole no longer has one that repeats it.
 

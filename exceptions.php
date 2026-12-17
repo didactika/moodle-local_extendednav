@@ -31,5 +31,6 @@ require_once($CFG->libdir . '/adminlib.php');
 admin_externalpage_setup('local_extendednav_exceptions');
 
 echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('exceptions_overview', 'local_extendednav'));
 echo (new screen('Exceptions', [], ['region' => 'exceptions']))->render();
 echo $OUTPUT->footer();

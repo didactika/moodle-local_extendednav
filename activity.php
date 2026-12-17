@@ -40,6 +40,7 @@ if ($menukey === menu_manager::ACTIVITIES) {
     $PAGE->set_url(new moodle_url('/local/extendednav/activity.php', ['menu' => $menukey]));
     $origins = menu_manager::get_origins($menukey, '/local/extendednav/activity.php');
     echo $OUTPUT->header();
+    echo $OUTPUT->heading(get_string('activity_report', 'local_extendednav'));
     echo (new screen('Kinds', [
         'opens' => 'activity',
         'name' => get_string('origin_group_activity', 'local_extendednav'),
@@ -57,9 +58,9 @@ if ($menu === null) {
 
 $PAGE->set_url(new moodle_url('/local/extendednav/activity.php', ['menu' => $menukey]));
 $PAGE->set_title(get_string('activity_report', 'local_extendednav') . ' - ' . $menu->get_name());
-$PAGE->set_heading(get_string('activity_report', 'local_extendednav'));
 
 echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('activity_report', 'local_extendednav'));
 echo (new screen('ActivityLog', [
     'menu' => $menukey,
     'name' => $menu->get_name(),
