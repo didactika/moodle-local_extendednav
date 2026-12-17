@@ -67,13 +67,15 @@ Feature: Block the URLs of items users cannot see
 
   @javascript
   Scenario: A course blocks its own page, only in that course
-    Given the following "courses" exist:
+    Given the guided tours of extended navigation are off
+    And the following "courses" exist:
       | fullname | shortname |
       | Course 2 | C2        |
     And the following "course enrolments" exist:
       | user     | course | role    |
       | student1 | C2     | student |
     And I am on the "Course 1" "course" page logged in as "teacher1"
+    And I change window size to "large"
     And I navigate to "Navigation" in current page administration
     And I click on "Hide Participants" "button" in the "Participants" "table_row"
     And I click on "Block the URL too" "checkbox" in the "Hide Participants?" "dialogue"
