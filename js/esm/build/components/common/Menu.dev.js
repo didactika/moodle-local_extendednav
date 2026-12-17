@@ -16,7 +16,6 @@ function Menu({
   label,
   button = label,
   buttonClass = "custom-select form-select",
-  buttonTitle,
   active = false,
   onClear,
   className = "dropdown d-inline-flex",
@@ -65,7 +64,6 @@ function Menu({
         "aria-haspopup": "true",
         "aria-expanded": open,
         "aria-label": label,
-        title: buttonTitle,
         onClick: () => setOpen(!open),
         children: button
       },
@@ -73,7 +71,7 @@ function Menu({
       false,
       {
         fileName: "public/local/extendednav/js/esm/src/components/common/Menu.tsx",
-        lineNumber: 93,
+        lineNumber: 92,
         columnNumber: 9
       },
       this
@@ -94,7 +92,7 @@ function Menu({
         },
         children: /* @__PURE__ */ jsxDEV(Icon, { name: "e/cancel" }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/common/Menu.tsx",
-          lineNumber: 116,
+          lineNumber: 114,
           columnNumber: 10
         }, this)
       },
@@ -102,7 +100,7 @@ function Menu({
       false,
       {
         fileName: "public/local/extendednav/js/esm/src/components/common/Menu.tsx",
-        lineNumber: 104,
+        lineNumber: 102,
         columnNumber: 21
       },
       this
@@ -121,14 +119,14 @@ function Menu({
       false,
       {
         fileName: "public/local/extendednav/js/esm/src/components/common/Menu.tsx",
-        lineNumber: 117,
+        lineNumber: 115,
         columnNumber: 9
       },
       this
     )
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/components/common/Menu.tsx",
-    lineNumber: 92,
+    lineNumber: 91,
     columnNumber: 12
   }, this);
 }

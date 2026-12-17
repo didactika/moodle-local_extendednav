@@ -1399,6 +1399,61 @@
     background-color: transparent;
 }
 
+.len [data-region=head] [data-region=actions] .btn,
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn,
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn,
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn,
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: var(--dd-h);
+    padding: 0.3125rem 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.len [data-region=head] [data-region=actions] .btn .icon,
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn .icon,
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn .icon,
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn .icon,
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn .icon {
+    width: auto;
+    min-width: 1em;
+    margin: 0;
+    font-size: 1em;
+}
+
+.len [data-region=head] [data-region=actions] .btn.dropdown-toggle::after,
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn.dropdown-toggle::after,
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn.dropdown-toggle::after,
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn.dropdown-toggle::after,
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn.dropdown-toggle::after {
+    margin: 0;
+}
+
+.len [data-region=head] [data-region=actions] .btn.btn-outline-secondary,
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary,
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary,
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary,
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary {
+    border-color: color-mix(in srgb, var(--dd-ink) 20%, var(--dd-surface));
+    background-color: transparent;
+    color: var(--dd-ink);
+}
+
+.len [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]),
+.path-local-extendednav .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]),
+.path-admin-local-extendednav .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]),
+#page-admin-setting-local_extendednav_settings .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]),
+#page-local-extendednav-manage .modal [data-region=head] [data-region=actions] .btn.btn-outline-secondary:not(:disabled):is(:hover, :focus, :active, [aria-expanded=true]) {
+    border-color: var(--dd-line);
+    background-color: var(--dd-c-soft);
+    color: var(--dd-ink);
+}
+
 .len [data-region=foot] .btn.btn-icon,
 .path-local-extendednav .modal [data-region=foot] .btn.btn-icon,
 .path-admin-local-extendednav .modal [data-region=foot] .btn.btn-icon,

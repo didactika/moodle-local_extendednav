@@ -287,6 +287,43 @@
         background-color: transparent;
     }
 
+    // What can be done with the whole of a navigation: the words in the colour of the text, inside a light line, so the colour of
+    // each icon and the filled button at the end are what stands out.
+    & [data-region="head"] [data-region="actions"] .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: var(--dd-h);
+        padding: 0.3125rem 1rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        white-space: nowrap;
+
+        & .icon {
+            width: auto;
+            min-width: 1em;
+            margin: 0;
+            font-size: 1em;
+        }
+
+        &.dropdown-toggle::after {
+            margin: 0;
+        }
+
+        &.btn-outline-secondary {
+            border-color: color-mix(in srgb, var(--dd-ink) 20%, var(--dd-surface));
+            background-color: transparent;
+            color: var(--dd-ink);
+
+            &:not(:disabled):is(:hover, :focus, :active, [aria-expanded="true"]) {
+                border-color: var(--dd-line);
+                background-color: var(--dd-c-soft);
+                color: var(--dd-ink);
+            }
+        }
+    }
+
     // The arrows of a pager: a quiet line with the icon in the colour of the text.
     & [data-region="foot"] .btn.btn-icon {
         border-color: color-mix(in srgb, var(--dd-ink) 55%, var(--dd-surface));

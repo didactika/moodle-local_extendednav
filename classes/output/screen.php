@@ -102,8 +102,8 @@ final class screen implements react_component_renderable, renderable {
                 'show_nodes_title', 'show_selected', 'status_page', 'title', 'tree_path', 'url', 'vis_all', 'vis_hidden',
                 'vis_roles', 'visibility'],
             'moodle' => ['actions', 'delete', 'hide', 'move', 'selectall', 'show'],
-            'icons' => ['e/undo', 'i/checkedcircle', 'i/dragdrop', 'i/externallink', 'i/folder', 'i/import', 'i/search',
-                'i/uncheckedcircle', 't/add', 't/delete', 't/download', 't/edit', 't/hide', 't/show'],
+            'icons' => ['e/undo', 'i/checkedcircle', 'i/dragdrop', 'i/export', 'i/externallink', 'i/folder', 'i/import',
+                'i/search', 'i/uncheckedcircle', 't/add', 't/delete', 't/edit', 't/hide', 't/show'],
         ],
     ];
 

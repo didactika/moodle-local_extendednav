@@ -34,7 +34,6 @@ interface MenuProps {
     button?: ReactNode;
     /** The classes of a button that is not a select. */
     buttonClass?: string;
-    buttonTitle?: string;
     /** Whether it narrows the list, which tints it. */
     active?: boolean;
     /** Clears what it narrows; it gives the menu a cross while it is active. */
@@ -52,8 +51,8 @@ interface MenuProps {
  * @param props What the button says and what the menu holds.
  * @returns The button and the menu.
  */
-export default function Menu({name, label, button = label, buttonClass = 'custom-select form-select', buttonTitle, active = false,
-    onClear, className = 'dropdown d-inline-flex', end = false, children}: MenuProps) {
+export default function Menu({name, label, button = label, buttonClass = 'custom-select form-select', active = false, onClear,
+    className = 'dropdown d-inline-flex', end = false, children}: MenuProps) {
     const text = useText();
     const [open, setOpen] = useState(false);
     const root = useRef<HTMLSpanElement>(null);
@@ -98,7 +97,6 @@ export default function Menu({name, label, button = label, buttonClass = 'custom
             aria-haspopup="true"
             aria-expanded={open}
             aria-label={label}
-            title={buttonTitle}
             onClick={() => setOpen(!open)}
         >{button}</button>
         {onClear && <button

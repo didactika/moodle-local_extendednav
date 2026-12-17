@@ -78,13 +78,13 @@ export function Power({menu, on, locked, onChange}: {menu: string; on: boolean; 
 }
 
 /**
- * A button of the head whose words are left out until the page is wide.
+ * What a button of the head holds, its icon in a colour of its own.
  *
- * @param props Its icon and its words.
+ * @param props The icon, its colour and the words.
  * @returns What the button holds.
  */
-function Words({icon, label}: {icon: string; label: string}) {
-    return <><Icon name={icon} /> <span className="d-none d-xl-inline">{label}</span></>;
+function Words({icon, tone, label}: {icon: string; tone: string; label: string}) {
+    return <><span className={tone}><Icon name={icon} /></span> {label}</>;
 }
 
 /**
@@ -106,8 +106,7 @@ function ExportMenu({name, urls}: {name: string; urls: HeadUrls}) {
         end
         label={text('export')}
         buttonClass="btn btn-outline-secondary dropdown-toggle"
-        buttonTitle={text('export')}
-        button={<Words icon="t/download" label={text('export')} />}
+        button={<Words icon="i/export" tone="text-info" label={text('export')} />}
     >
         {() => entries.map(({url, title, help}, index) => <span key={title} className="d-block">
             {index > 0 && <span className="dropdown-divider d-block" role="separator" />}
@@ -146,34 +145,27 @@ export default function Head({name, urls, power, onDiscover, children}: HeadProp
                 {power}
             </div>
             <div className="d-flex flex-wrap align-items-center gap-2" data-region="actions">
-                {urls.add && <a className="btn btn-primary" href={urls.add} data-action="addnode">
-                    <Icon name="t/add" /> {text('add_node')}
-                </a>}
                 {onDiscover && <button
                     type="button"
                     className="btn btn-outline-secondary"
                     data-action="discover"
                     title={text('discover_help')}
-                    aria-label={text('discover')}
                     disabled={discovering}
                     onClick={() => {
                         setDiscovering(true);
                         void onDiscover().finally(() => setDiscovering(false));
                     }}
-                ><Words icon="i/search" label={text('discover')} /></button>}
-                {urls.import && <a
-                    className="btn btn-outline-secondary"
-                    href={urls.import}
-                    title={text('import')}
-                    aria-label={text('import')}
-                ><Words icon="i/import" label={text('import')} /></a>}
+                ><Icon name="i/search" /> {text('discover')}</button>}
+                {urls.import && <a className="btn btn-outline-secondary" href={urls.import}>
+                    <Words icon="i/import" tone="text-success" label={text('import')} />
+                </a>}
                 {urls.exporteverything && <ExportMenu name={name} urls={urls} />}
-                {urls.export && !urls.exporteverything && <a
-                    className="btn btn-outline-secondary"
-                    href={urls.export}
-                    title={text('export')}
-                    aria-label={text('export')}
-                ><Words icon="t/download" label={text('export')} /></a>}
+                {urls.export && !urls.exporteverything && <a className="btn btn-outline-secondary" href={urls.export}>
+                    <Words icon="i/export" tone="text-info" label={text('export')} />
+                </a>}
+                {urls.add && <a className="btn btn-primary" href={urls.add} data-action="addnode">
+                    <Icon name="t/add" /> {text('add_node')}
+                </a>}
             </div>
         </div>
         {children}
