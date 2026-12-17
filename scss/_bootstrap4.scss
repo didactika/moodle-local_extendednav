@@ -11,6 +11,11 @@
 /* stylelint-disable declaration-no-important */
 .len,
 #{$len-modal} {
+    // Bootstrap 4 gives a small button almost square corners; here it has the ones of the rest. Bootstrap 5 keeps its own.
+    & .btn-sm {
+        border-radius: var(--bs-btn-border-radius, var(--dd-radius-sm));
+    }
+
     & .gap-1 {
         gap: 0.25rem !important;
     }

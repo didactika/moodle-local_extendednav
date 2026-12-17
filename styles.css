@@ -5,6 +5,14 @@
 /* stylelint-disable max-line-length */
 /* stylelint-disable declaration-no-important */
 
+.len .btn-sm,
+.path-local-extendednav .modal .btn-sm,
+.path-admin-local-extendednav .modal .btn-sm,
+#page-admin-setting-local_extendednav_settings .modal .btn-sm,
+#page-local-extendednav-manage .modal .btn-sm {
+    border-radius: var(--bs-btn-border-radius, var(--dd-radius-sm));
+}
+
 .len .gap-1,
 .path-local-extendednav .modal .gap-1,
 .path-admin-local-extendednav .modal .gap-1,
