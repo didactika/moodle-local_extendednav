@@ -192,8 +192,9 @@
         }
     }
 
-    // A button that holds only an icon is a rounded square as wide as it is tall: the circle is for people.
-    & .btn-icon {
+    // A button that holds only an icon is a rounded square as wide as it is tall: the circle is for people. Moodle draws it round
+    // with both classes, so it takes both to change it.
+    & .btn.btn-icon {
         display: inline-flex;
         align-items: center;
         justify-content: center;

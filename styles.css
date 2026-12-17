@@ -1270,11 +1270,11 @@
     box-shadow: 0 0 0 3px var(--dd-ring);
 }
 
-.len .btn-icon,
-.path-local-extendednav .modal .btn-icon,
-.path-admin-local-extendednav .modal .btn-icon,
-#page-admin-setting-local_extendednav_settings .modal .btn-icon,
-#page-local-extendednav-manage .modal .btn-icon {
+.len .btn.btn-icon,
+.path-local-extendednav .modal .btn.btn-icon,
+.path-admin-local-extendednav .modal .btn.btn-icon,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-icon,
+#page-local-extendednav-manage .modal .btn.btn-icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1286,21 +1286,21 @@
     font-size: 1rem;
 }
 
-.len .btn-icon.btn-sm,
-.path-local-extendednav .modal .btn-icon.btn-sm,
-.path-admin-local-extendednav .modal .btn-icon.btn-sm,
-#page-admin-setting-local_extendednav_settings .modal .btn-icon.btn-sm,
-#page-local-extendednav-manage .modal .btn-icon.btn-sm {
+.len .btn.btn-icon.btn-sm,
+.path-local-extendednav .modal .btn.btn-icon.btn-sm,
+.path-admin-local-extendednav .modal .btn.btn-icon.btn-sm,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-icon.btn-sm,
+#page-local-extendednav-manage .modal .btn.btn-icon.btn-sm {
     width: var(--dd-h-sm);
     height: var(--dd-h-sm);
     border-radius: var(--dd-radius-sm);
 }
 
-.len .btn-icon .icon,
-.path-local-extendednav .modal .btn-icon .icon,
-.path-admin-local-extendednav .modal .btn-icon .icon,
-#page-admin-setting-local_extendednav_settings .modal .btn-icon .icon,
-#page-local-extendednav-manage .modal .btn-icon .icon {
+.len .btn.btn-icon .icon,
+.path-local-extendednav .modal .btn.btn-icon .icon,
+.path-admin-local-extendednav .modal .btn.btn-icon .icon,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-icon .icon,
+#page-local-extendednav-manage .modal .btn.btn-icon .icon {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1311,11 +1311,11 @@
     line-height: 1;
 }
 
-.len .btn-icon .icon::before,
-.path-local-extendednav .modal .btn-icon .icon::before,
-.path-admin-local-extendednav .modal .btn-icon .icon::before,
-#page-admin-setting-local_extendednav_settings .modal .btn-icon .icon::before,
-#page-local-extendednav-manage .modal .btn-icon .icon::before {
+.len .btn.btn-icon .icon::before,
+.path-local-extendednav .modal .btn.btn-icon .icon::before,
+.path-admin-local-extendednav .modal .btn.btn-icon .icon::before,
+#page-admin-setting-local_extendednav_settings .modal .btn.btn-icon .icon::before,
+#page-local-extendednav-manage .modal .btn.btn-icon .icon::before {
     flex: none;
 }
 

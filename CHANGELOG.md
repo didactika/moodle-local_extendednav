@@ -46,7 +46,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
 - With the drawer of the blocks open, the help button of Moodle no longer covers Next page in the lists.
 - The cross that clears a filter is no longer underlined under the pointer.
-- On Moodle 4.5, the buttons for the nodes selected have the rounded corners of the other buttons.
+- On Moodle 4.5, the buttons for the nodes selected have the rounded corners of the other buttons, and the button that clears the filters is a rounded square instead of a circle.
 - The line under the header of a table is as light as the lines between its rows, and where the table meets the search above it or the foot below it there is one line instead of two.
 
 ## [2.1.0-m405] - 2026-11-26
