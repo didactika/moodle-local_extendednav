@@ -79,7 +79,11 @@ class local_extendednav_generator extends component_generator_base {
             $record->sortorder = (int)$data['sortorder'];
         }
 
-        $existing = $DB->get_record('local_extendednav', ['menu' => $menu, 'nodekey' => $record->nodekey]);
+        $existing = $DB->get_record('local_extendednav', [
+            'menu' => $menu,
+            'nodekey' => $record->nodekey,
+            'contextid' => (int)($record->contextid ?? 0),
+        ]);
         if ($existing) {
             $record->id = $existing->id;
             return manager::update($record, false);
