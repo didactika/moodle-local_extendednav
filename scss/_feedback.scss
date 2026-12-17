@@ -202,17 +202,16 @@
         height: var(--dd-h);
         padding: 0;
         border-radius: var(--dd-radius);
-        font-size: 0.9375rem;
+        font-size: 1rem;
 
         &.btn-sm {
             width: var(--dd-h-sm);
             height: var(--dd-h-sm);
             border-radius: var(--dd-radius-sm);
-            font-size: 0.8125rem;
         }
 
-        // The icon is as big as the text of a button of that size, not the 1rem that Moodle gives every icon. One wider than that,
-        // such as the eye, goes out of its box by both sides and stays in the middle.
+        // The icon takes the size of its button: 1rem, as every icon of Moodle, and less in the arrows of a pager. One wider than
+        // that, such as the eye, goes out of its box by both sides and stays in the middle.
         & .icon {
             display: inline-flex;
             align-items: center;
@@ -324,8 +323,9 @@
         }
     }
 
-    // The arrows of a pager: a quiet line with the icon in the colour of the text.
+    // The arrows of a pager: a quiet line with a small icon in the colour of the text.
     & [data-region="foot"] .btn.btn-icon {
+        font-size: 0.8125rem;
         border-color: color-mix(in srgb, var(--dd-ink) 55%, var(--dd-surface));
         background-color: transparent;
         color: var(--dd-c-ink);
