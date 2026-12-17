@@ -1664,8 +1664,8 @@
     font-size: 0.875rem;
 }
 
-#page.show-drawer-right .len [data-region=foot] > .d-flex {
-    padding-right: 3.5rem;
+#page.show-drawer-right:has(.len [data-region=foot]) :is(.btn-footer-popover, .btn-footer-communication) {
+    margin-right: -1.75rem;
 }
 
 /* stylelint-disable declaration-no-important */
