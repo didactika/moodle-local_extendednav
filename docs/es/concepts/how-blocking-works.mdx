@@ -4,7 +4,7 @@ summary: Qué ocurre cuando un usuario abre la URL de un elemento que no puede v
 order: 20
 ---
 
-Un elemento con **Bloquear el acceso a la URL** impide que los usuarios que no pueden verlo abran su página, y no solo que lo vean en el menú.
+Un elemento con **Bloquear el acceso por URL** impide que los usuarios que no pueden verlo abran su página, y no solo que lo vean en el menú.
 
 ## A dónde va un usuario bloqueado
 
@@ -22,7 +22,7 @@ Cuando todas están bloqueadas para el usuario, ve una página que explica que l
 - Un elemento que el usuario puede ver vuelve a abrir su URL, aunque otro elemento la bloquee.
 - Una URL con parámetros solo bloquea las páginas que tienen esos parámetros: `/course/view.php?id=5` bloquea el curso 5, no el 6.
 - Las URL externas nunca se bloquean.
-- Los administradores del sitio nunca se bloquean, ni tampoco las páginas de administración, de inicio de sesión y de plugins.
+- Los administradores del sitio nunca se bloquean, aunque el elemento esté oculto también a los administradores. Tampoco se bloquean nunca las páginas de la administración, de inicio de sesión y de este plugin.
 
 ## Comprobaciones de seguridad
 
@@ -30,4 +30,4 @@ El formulario rechaza los cambios que dejarían a todos los usuarios sin una pá
 
 ## Desactivar el bloqueo
 
-El botón **Activada** junto a **Navegación principal** en la página de gestión aplica sus elementos y el bloqueo. Cuando está desactivada, Moodle muestra su navegación principal sin cambios y no se bloquea ninguna página.
+Para dejar de bloquear una página, desmarque **Bloquear el acceso por URL** en el formulario de su elemento. Para dejar de bloquear todas, desactive el interruptor **Navegación ampliada** en [Estado de las navegaciones](page:reference/settings-and-capabilities), que desactiva todo el plugin. Desactivar una sola navegación no detiene su bloqueo: Moodle la dibuja como lo hace sin el plugin, pero las URL de sus elementos siguen bloqueadas.

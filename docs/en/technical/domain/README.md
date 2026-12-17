@@ -9,7 +9,7 @@ sourceOfTruth: code
 
 ## Purpose
 
-The menus of Moodle are the same for everyone and only partly configurable. Extended navigation lets an administrator shape the two menus every user sees and decide, item by item, who sees it and who may open its page. This model names the concepts behind that.
+The menus of Moodle are the same for everyone and only partly configurable. Extended navigation lets an administrator shape the navigations every user sees and decide, item by item, who sees it and who may open its page. This model names the concepts behind that.
 
 ## Hierarchy of entities
 

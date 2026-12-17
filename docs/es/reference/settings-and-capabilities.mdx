@@ -6,11 +6,11 @@ order: 40
 
 ## Activar o desactivar una navegación
 
-Todo lo relativo a las navegaciones está en la página de gestión, en **Administración del sitio > Apariencia > Navegación ampliada > Gestionar la navegación**. El botón junto al nombre de cada navegación aplica o no sus cambios. Muestra **Activada**, en verde, mientras se aplican los cambios: púlselo para desactivarlos. Entonces muestra **Desactivada**, en gris, y la columna de las navegaciones marca esa navegación como **Desactivada**: pulse el botón para aplicar de nuevo los cambios. Mientras una navegación está desactivada, Moodle la dibuja como lo hace sin el plugin, y sus nodos y su orden se conservan. Las demás navegaciones conservan sus cambios.
+Todo lo relativo a las navegaciones está en la página de gestión, en **Administración del sitio > Apariencia > Navegación ampliada > Gestionar la navegación**. El botón junto al nombre de cada navegación aplica o no sus cambios. Muestra **Activada**, en verde, mientras se aplican los cambios: púlselo para desactivarlos. Entonces muestra **Desactivada**, en gris, y la columna de las navegaciones marca esa navegación como **Desactivada**: pulse el botón para aplicar de nuevo los cambios. Mientras una navegación está desactivada, Moodle la dibuja como lo hace sin el plugin, y sus nodos y su orden se conservan. Las demás navegaciones conservan sus cambios, y las URL que bloquean los nodos siguen bloqueadas: solo desactivar todo el plugin las abre.
 
 | Navegación | Cuando está desactivada |
 |---|---|
-| Navegación principal | Moodle muestra su navegación principal y no se bloquea ninguna URL |
+| Navegación principal | Moodle muestra su navegación principal |
 | Menú de usuario | Moodle muestra su menú de usuario |
 | Preferencias | Moodle muestra su página Preferencias, y cada usuario sigue organizando la suya |
 | Página principal del sitio, curso, actividad, categoría | Moodle muestra su propia navegación en esas páginas |
@@ -21,6 +21,8 @@ Si un nodo se oculta también a los administradores se decide en el formulario d
 ## Todas las navegaciones en una página
 
 **Administración del sitio > Apariencia > Navegación ampliada > Estado de las navegaciones** enumera cada navegación con su propio interruptor, en grupos: **Sitio**, **Navegaciones secundarias**, **Actividades** (los tipos de actividad que el sitio no usa aparecen plegados en **Sin uso en el sitio**) y **Administración del sitio**. La cabecera de cada grupo dice cuántas de sus navegaciones están activadas. Un interruptor aquí equivale al botón junto al nombre de la navegación en la página de gestión, y cada cambio se guarda al momento. El nombre de una navegación abre su página de gestión.
+
+<Screenshot src="asset:navigation-status.webp" alt="La página Estado de las navegaciones, con el interruptor de todo el plugin arriba y un interruptor por navegación, en grupos" caption="Todas las navegaciones y su interruptor, en una página." url="/local/extendednav/status.php" />
 
 El interruptor superior, **Navegación ampliada**, activa o desactiva todo el plugin:
 

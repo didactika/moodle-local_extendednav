@@ -37,7 +37,7 @@ Ocultar un elemento de un menú no impide que un usuario escriba su URL. Con el 
 ## Precondiciones
 
 - El plugin está activado.
-- Al menos un nodo tiene **Bloquear el acceso a la URL**.
+- Al menos un nodo tiene **Bloquear el acceso por URL**.
 
 ## Postcondiciones
 

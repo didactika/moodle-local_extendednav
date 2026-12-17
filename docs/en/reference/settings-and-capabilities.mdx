@@ -6,11 +6,11 @@ order: 40
 
 ## Turn a navigation on or off
 
-Everything about the navigations is on the management page, at **Site administration > Appearance > Extended navigation > Manage navigation**. The button next to the name of each navigation applies its changes or not. It shows **On**, in green, while the changes are applied: press it to turn them off. It then shows **Off**, in grey, and the column of the navigations marks that navigation as **Off**: press the button to apply the changes again. While a navigation is off, Moodle draws it as it does without the plugin, and its nodes and their order are kept. The other navigations keep their changes.
+Everything about the navigations is on the management page, at **Site administration > Appearance > Extended navigation > Manage navigation**. The button next to the name of each navigation applies its changes or not. It shows **On**, in green, while the changes are applied: press it to turn them off. It then shows **Off**, in grey, and the column of the navigations marks that navigation as **Off**: press the button to apply the changes again. While a navigation is off, Moodle draws it as it does without the plugin, and its nodes and their order are kept. The other navigations keep their changes, and the URLs that the nodes block stay blocked: only turning off the whole plugin opens them.
 
 | Navigation | When it is off |
 |---|---|
-| Primary navigation | Moodle shows its primary navigation, and no URL is blocked |
+| Primary navigation | Moodle shows its primary navigation |
 | User menu | Moodle shows its user menu |
 | Preferences | Moodle shows its Preferences page, and each user still arranges their own |
 | Site home, course, activity, category | Moodle shows its own navigation on those pages |
@@ -21,6 +21,8 @@ Whether a node is also hidden from administrators is decided in the form of each
 ## Every navigation in one page
 
 **Site administration > Appearance > Extended navigation > Navigation status** lists every navigation with its own switch, in groups: **Site**, **Secondary navigations**, **Activities** (the kinds of activity the site does not use come folded under **Not used on the site**) and **Site administration**. The header of each group says how many of its navigations are on. A switch here is the same as the button next to the name of the navigation on the management page, and each change is saved at once. The name of a navigation opens its management page.
+
+<Screenshot src="asset:navigation-status.webp" alt="The page Navigation status, with the switch of the whole plugin on top and one switch for each navigation, in groups" caption="Every navigation and its switch, in one page." url="/local/extendednav/status.php" />
 
 The switch on top, **Extended navigation**, turns the whole plugin on or off:
 

@@ -22,7 +22,7 @@ When all of them are blocked for the user, they see a page that explains that th
 - An item that the user can see opens its URL again, even when another item blocks it.
 - A URL with query parameters only blocks the pages that have those parameters: `/course/view.php?id=5` blocks course 5, not course 6.
 - External URLs are never blocked.
-- Site administrators are never blocked, and neither are the pages of administration, of login and of plugins.
+- Site administrators are never blocked, even when the item is hidden from administrators too. The pages of the administration, of login and of this plugin are never blocked either.
 
 ## Safety checks
 
@@ -30,4 +30,4 @@ The form refuses the changes that would leave every user without a landing page,
 
 ## Turning blocking off
 
-The button **On** next to **Primary navigation** on the management page applies its items and the blocking. When it is off, Moodle shows its primary navigation unchanged and no page is blocked.
+To stop blocking one page, clear **Block URL access** in the form of its item. To stop blocking every page, turn off the switch **Extended navigation** in [Navigation status](page:reference/settings-and-capabilities), which turns off the whole plugin. Turning off a single navigation does not stop its blocking: Moodle draws that navigation as it does without the plugin, but the URLs of its items stay blocked.

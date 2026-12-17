@@ -9,7 +9,7 @@ sourceOfTruth: code
 
 ## Propósito
 
-Los menús de Moodle son iguales para todos y solo se pueden configurar en parte. Extended navigation permite que un administrador dé forma a los dos menús que ve todo usuario y decida, elemento por elemento, quién lo ve y quién puede abrir su página. Este modelo nombra los conceptos que hay detrás.
+Los menús de Moodle son iguales para todos y solo se pueden configurar en parte. Navegación ampliada permite que un administrador dé forma a las navegaciones que ve todo usuario y decida, elemento por elemento, quién lo ve y quién puede abrir su página. Este modelo nombra los conceptos que hay detrás.
 
 ## Jerarquía de entidades
 

@@ -10,9 +10,9 @@ Besides the primary navigation and the user menu, the plugin changes the navigat
 
 ## Choose the navigation
 
-On the management page, the column to the left lists the navigations in one list: **Primary**, **User menu**, **Preferences**, **Site home**, **Course**, **Category**, **Activities** and **Site administration**. On a narrow screen the column is a select with a search, above the name of the page, with the same entries; it also lists the kinds of activity. The name of the navigation and its actions are above the list, and the column starts at the height of the list.
+On the management page, the column to the left lists the navigations in one list: **Primary**, **User menu**, **Preferences**, **Site home**, **Course**, **Category**, **Activities** and **Site administration**. On a narrow screen the column is a select with a search, above the name of the page, with the same entries; it also lists the kinds of activity. Above the list are the name of the navigation, the button that turns it on or off and its actions: **Import**, **Export** and, to the right, **Add node**. The column starts at the height of the list.
 
-**Activities** opens the list of the kinds of activity, because the kinds are many and each has its own navigation: a forum has **Subscriptions**, an assignment has **Submissions**, and a plugin can add an item to one kind only. The list shows each kind with its icon, how many activities of the kind the site has and in how many courses, what the site changes in its navigation (the items hidden, restricted, renamed and added), how many categories, courses and activities change it on their own and when it was last changed. The kinds the site uses come first. Search by name; select a kind to open its navigation. A change made in the navigation of the forums applies to every forum, and to no other kind.
+**Activities** opens the list of the kinds of activity, because the kinds are many and each has its own navigation: a forum has **Subscriptions**, an assignment has **Submissions**, and a plugin can add an item to one kind only. The list shows each kind with its icon, how many activities of the kind the site has and in how many courses, what the site changes in its navigation (the items hidden, restricted, renamed and added), how many categories, courses and activities change it on their own and when it was last changed. The kinds the site uses come first. The list comes in pages: choose how many kinds each one has in **Rows per page**, and move with the arrows, which go to the first, the previous, the next and the last page. Search by name, which looks in every page; select a kind to open its navigation. A change made in the navigation of the forums applies to every forum, and to no other kind.
 
 <Screenshot src="asset:manage-kinds.webp" alt="The list of the kinds of activity, with their use and what the site changes in each" caption="The kinds of activity: choose one to change its navigation." url="/local/extendednav/manage.php?menu=activities" />
 
@@ -45,7 +45,7 @@ The secondary navigations have no submenus and draw no icons, so their nodes hav
 
 ## The list
 
-The list shows every node of the navigation, with no pages, so the whole navigation can be ordered. In the primary navigation, the user menu, the Preferences and the site administration the nodes are folders: a node that holds others has a small folder after its name, and its name opens it. The path above the list shows where you are and takes you back. A search or a filter looks in every level at once, so folders and items are found wherever they are.
+The list shows every node of the navigation, with no pages, so the whole navigation can be ordered. In the primary navigation, the user menu, the Preferences and the site administration the nodes are folders: a node that holds others has a small folder after its name, and its name opens it. Inside a folder, the path above the list shows where you are and takes you back. A search or a filter looks in every level at once, so folders and items are found wherever they are.
 
 Search by title, key or URL. Three menus narrow the list, and each says how many nodes each option has:
 
@@ -57,7 +57,7 @@ The column **Visibility** shows the visibility of each node and, beside it, a ba
 
 <Screenshot src="asset:restrictions-dialog.webp" alt="The dialog Who sees, with a row for each badge of the visibility of a node" caption="Select a badge to read every restriction of the node." url="/local/extendednav/manage.php?menu=primary" />
 
-The buttons of each row are always in the same place: show or hide first, then edit, then delete. A row without one of them leaves its place empty, so each action is in one column and the titles start on the same line.
+Every row has the same buttons, in the same place: show or hide first, then edit, then delete. An action that cannot be done on a node, such as deleting a node of Moodle, stays in its place, disabled and in grey. Place the pointer over any other button to read what it does.
 
 The bar of the selection offers only what the nodes selected allow: **Show** when one of them is not visible to everyone, **Hide** when one of them is visible, and **Delete** when one of them was added. The question before **Hide** has two switches, **Hide from administrators too** and **Block the URL too**; the question lists the nodes it leaves as they are. **Block the URL too** is offered only when one of the nodes has an address of the site: a submenu, a section or an external link has none to block. The form of a node likewise offers **Block URL access** only while the node is a link of the site.
 
