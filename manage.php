@@ -47,6 +47,7 @@ if ($menukey === menu_manager::ACTIVITIES) {
     $PAGE->navbar->add(get_string('origin_group_activity', 'local_extendednav'), $PAGE->url);
     $groups = menu_manager::get_origin_groups($menukey, '/local/extendednav/manage.php');
     echo $OUTPUT->header();
+    echo $OUTPUT->heading(get_string('manage_nodes', 'local_extendednav'));
     echo $OUTPUT->render_from_template('local_extendednav/kinds/page', [
         'id' => 'len-kinds',
         'config' => json_encode(['opens' => 'manage']),
@@ -96,6 +97,7 @@ $config = json_encode([
 ]);
 
 echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('manage_nodes', 'local_extendednav'));
 echo $OUTPUT->render_from_template('local_extendednav/manage/page', [
     'id' => 'len-nodes',
     'config' => $config,
