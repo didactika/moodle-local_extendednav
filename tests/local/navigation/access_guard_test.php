@@ -17,6 +17,7 @@
 namespace local_extendednav\local\navigation;
 
 use local_extendednav\local\node\access;
+use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\navigation\access_guard::class)]
@@ -40,6 +41,9 @@ final class access_guard_test extends \advanced_testcase {
     /** @var \stdClass A teacher. */
     private $teacher;
 
+    /** @var \stdClass The course of both. */
+    private $course;
+
     /**
      * Creates a student and a teacher.
      */
@@ -51,6 +55,7 @@ final class access_guard_test extends \advanced_testcase {
         $generator = $this->getDataGenerator();
         $this->navgenerator = $generator->get_plugin_generator('local_extendednav');
         $course = $generator->create_course();
+        $this->course = $course;
         $this->student = $generator->create_user();
         $this->teacher = $generator->create_user();
         $generator->enrol_user($this->student->id, $course->id, 'student');
@@ -174,6 +179,103 @@ final class access_guard_test extends \advanced_testcase {
 
         $this->navgenerator->create_node(['nodekey' => 'mycourses', 'visibility' => 0, 'blockaccess' => 1]);
         $this->assertSame(access_guard::FALLBACKS_BLOCKED, access_guard::check_fallbacks(repository::get_all()));
+    }
+
+    /**
+     * Adds a node to a course or an activity, or changes one there, hidden and with its address blocked.
+     *
+     * @param string $menu Navigation key.
+     * @param \context $context Context of the exception.
+     * @param array $data Fields of the node.
+     */
+    private function block_in(string $menu, \context $context, array $data): void {
+        manager::save_scoped(manager::prepare(
+            $data + ['contextid' => $context->id, 'visibility' => access::VISIBILITY_HIDDEN, 'blockaccess' => 1],
+            $menu
+        ));
+    }
+
+    /**
+     * An exception of a course blocks the pages of the course and of its activities, and no page outside it.
+     */
+    public function test_exception_blocks_inside_its_context(): void {
+        $context = \context_course::instance($this->course->id);
+        $other = \context_course::instance($this->getDataGenerator()->create_course()->id);
+        $activity = $this->getDataGenerator()->create_module('page', ['course' => $this->course->id]);
+        $module = \context_module::instance($activity->cmid);
+        $this->block_in('course', $context, ['nodekey' => 'logs', 'title' => 'Logs', 'url' => '/report/log/index.php']);
+        $this->block_in('course', $context, ['nodekey' => 'home', 'title' => 'Home', 'url' => '/my/']);
+
+        $user = (int)$this->student->id;
+        $this->assertSame('/my/', access_guard::evaluate('/report/log/index.php?id=1', $user, $context));
+        $this->assertSame('/my/', access_guard::evaluate('/report/log/index.php?id=1', $user, $module));
+        $this->assertNull(access_guard::evaluate('/report/log/index.php?id=1', $user, $other));
+        $this->assertNull(access_guard::evaluate('/report/log/index.php?id=1', $user, \context_system::instance()));
+        $this->assertNull(access_guard::evaluate('/my/', $user, \context_user::instance($user)), 'Not a page of the course.');
+    }
+
+    /**
+     * A course can show a node the site blocks, but a link of its own opens nothing the site blocks.
+     */
+    public function test_exception_opens_only_the_node_it_changes(): void {
+        $context = \context_course::instance($this->course->id);
+        $node = ['nodekey' => 'logs', 'title' => 'Logs', 'url' => '/report/log/index.php'];
+        $this->navgenerator->create_node($node + ['menu' => 'course', 'visibility' => 0, 'blockaccess' => 1]);
+        $user = (int)$this->student->id;
+        $this->assertSame('/my/', access_guard::evaluate('/report/log/index.php', $user, $context));
+
+        manager::save_scoped(manager::prepare(['nodekey' => 'mine', 'title' => 'Mine', 'url' => '/report/log/index.php',
+            'contextid' => $context->id], 'course'));
+        $this->assertSame('/my/', access_guard::evaluate('/report/log/index.php', $user, $context), 'A link of its own.');
+
+        manager::save_scoped(manager::prepare($node + ['contextid' => $context->id], 'course'));
+        $this->assertNull(access_guard::evaluate('/report/log/index.php', $user, $context), 'The node itself.');
+        $this->assertSame('/my/', access_guard::evaluate('/report/log/index.php', $user), 'The rest of the site.');
+    }
+
+    /**
+     * A node of Moodle blocks the address it has in the course of the page, not the one of the course where it was first seen.
+     */
+    public function test_node_of_moodle_blocks_in_each_course(): void {
+        (new \local_extendednav\menu\secondary('course'))->record_seen([
+            'participants' => (object)['text' => 'Participants', 'action' => '/user/index.php?id=999'],
+        ]);
+        $context = \context_course::instance($this->course->id);
+        $page = "/user/index.php?id={$this->course->id}";
+        $here = static fn(): array => ['course' => ['participants' => $page]];
+        $user = (int)$this->student->id;
+        $this->assertNull(access_guard::evaluate($page, $user, $context, $here));
+
+        $this->block_in('course', $context, ['nodekey' => 'participants']);
+        $this->assertSame('/my/', access_guard::evaluate($page, $user, $context, $here));
+
+        $this->navgenerator->create_node(['menu' => 'course', 'nodekey' => 'participants', 'visibility' => 0, 'blockaccess' => 1]);
+        $second = $this->getDataGenerator()->create_course();
+        $page = "/user/index.php?id={$second->id}";
+        $here = static fn(): array => ['course' => ['participants' => $page]];
+        $this->assertSame('/my/', access_guard::evaluate($page, $user, \context_course::instance($second->id), $here));
+    }
+
+    /**
+     * A navigation that is off blocks nothing, and blocks again when it is turned on.
+     */
+    public function test_navigation_off_blocks_nothing(): void {
+        $context = \context_course::instance($this->course->id);
+        $this->navgenerator->create_node(['nodekey' => 'secret', 'title' => 'Secret', 'url' => '/mod/page/view.php?id=7',
+            'visibility' => 0, 'blockaccess' => 1]);
+        $this->block_in('course', $context, ['nodekey' => 'logs', 'title' => 'Logs', 'url' => '/report/log/index.php']);
+        $user = (int)$this->student->id;
+        $this->assertSame(['course' => 1, 'primary' => 1], repository::count_blocking());
+
+        set_config('enabled_primary', 0, 'local_extendednav');
+        $this->assertNull(access_guard::evaluate('/mod/page/view.php?id=7', $user));
+        $this->assertSame('/my/', access_guard::evaluate('/report/log/index.php', $user, $context), 'The others still block.');
+
+        set_config('enabled_course', 0, 'local_extendednav');
+        $this->assertNull(access_guard::evaluate('/report/log/index.php', $user, $context));
+
+        set_config('enabled_primary', 1, 'local_extendednav');
+        $this->assertSame('/my/', access_guard::evaluate('/mod/page/view.php?id=7', $user));
     }
 
     /**

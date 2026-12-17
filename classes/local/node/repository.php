@@ -148,6 +148,54 @@ class repository {
     }
 
     /**
+     * Returns the contexts with an exception that blocks a page, and the navigations where they have it.
+     *
+     * Few contexts block anything, so this is small even on a site with many exceptions.
+     *
+     * @return string[][] Navigation keys, by context id.
+     */
+    public static function get_blocking_contexts(): array {
+        global $DB;
+
+        $cache = \cache::make('local_extendednav', 'nodes');
+        $contexts = $cache->get('blocking');
+        if ($contexts === false) {
+            $contexts = [];
+            $rows = $DB->get_recordset_select(
+                'local_extendednav',
+                'contextid <> 0 AND blockaccess = 1 AND visibility <> :everyone',
+                ['everyone' => access::VISIBILITY_ALL],
+                '',
+                'DISTINCT contextid, menu'
+            );
+            foreach ($rows as $row) {
+                $contexts[(int)$row->contextid][] = $row->menu;
+            }
+            $rows->close();
+            $cache->set('blocking', $contexts);
+        }
+        return $contexts;
+    }
+
+    /**
+     * Returns how many nodes block a page in each navigation, for the whole site and in its exceptions.
+     *
+     * @return int[] By navigation key, without the navigations that block nothing.
+     */
+    public static function count_blocking(): array {
+        global $DB;
+
+        return array_map('intval', $DB->get_records_sql_menu(
+            'SELECT menu, COUNT(id)
+               FROM {local_extendednav}
+              WHERE blockaccess = 1 AND visibility <> :everyone
+           GROUP BY menu
+           ORDER BY menu',
+            ['everyone' => access::VISIBILITY_ALL]
+        ));
+    }
+
+    /**
      * Clears the node cache. Call it after any change to the table.
      */
     public static function purge(): void {
