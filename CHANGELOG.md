@@ -38,6 +38,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - In the overview of the exceptions, All shows every row: the list drew the first twelve, said that it showed all of them and offered no next page.
 - The arrows and Escape in the menu of a select, such as Rows per page, no longer leave an error of Bootstrap in the console of the browser, from Moodle 5.0.
 - On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
+- With the drawer of the blocks open, the help button of Moodle no longer covers Next page in the lists.
 
 ## [2.1.0-m405] - 2026-11-26
 
