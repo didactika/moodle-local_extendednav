@@ -89,6 +89,19 @@ describe('ManageNodes', () => {
         expect(calls()[1][1]).toMatchObject({hideadmins: -1, blockaccess: -1});
     });
 
+    it('disables what cannot be done on a node, without a tooltip', async() => {
+        const locked = {canhide: false, canshow: false, canedit: false, candelete: false};
+        const hidden = node(3, 'Third', {...locked, visibility: 0});
+        answer({'get_nodes': () => list([node(1, 'First'), node(2, 'Second', locked), hidden])});
+        draw();
+        await screen.findByText('First');
+        ['Hide Second', 'Edit Second', 'Delete Second', 'Show Third'].forEach((name) => {
+            const button = screen.getByRole('button', {name});
+            expect(button).toBeDisabled();
+            expect(button).not.toHaveAttribute('title');
+        });
+    });
+
     it('shows a node at once', async() => {
         draw();
         await screen.findByText('First');
@@ -182,15 +195,22 @@ describe('ManageNodes', () => {
             ? list([node(5, 'Inside', {parentkey: 'users'})], {path: [{key: 'users', title: 'Users'}]})
             : list([node(4, 'Users', {haschildren: true})]))});
         draw({tree: true});
-        fireEvent.click(await screen.findByRole('button', {name: 'Users'}));
+        const folder = await screen.findByRole('button', {name: 'Users'});
+        expect(screen.queryByRole('navigation', {name: strings.tree_path})).toBeNull();
+        folder.focus();
+        fireEvent.click(folder);
 
         expect(await screen.findByText('Inside')).toBeInTheDocument();
         expect(screen.getByRole('navigation', {name: strings.tree_path})).toHaveFocus();
         expect(calls()[1][1]).toMatchObject({parent: 'users'});
         expect(screen.getByText(strings.add_node).closest('a')).toHaveAttribute('href', `${props.urls.add}&parent=users`);
 
-        fireEvent.click(within(document.querySelector('[data-region="path"]') as HTMLElement).getByRole('button'));
+        const top = within(document.querySelector('[data-region="path"]') as HTMLElement).getByRole('button');
+        top.focus();
+        fireEvent.click(top);
         await waitFor(() => expect(keys()).toEqual(['users']));
+        expect(screen.queryByRole('navigation', {name: strings.tree_path})).toBeNull();
+        expect(document.querySelector('[data-region="list"]')).toHaveFocus();
     });
 
     it('gives a context back the order it inherits', async() => {

@@ -190,8 +190,16 @@ function NodeList({ nodes, page, editUrl }) {
   const { state, answer } = list;
   const filtered = Object.keys(CLEARED).some((key) => state[key] !== "");
   const clear = /* @__PURE__ */ __name(() => nodes.update(CLEARED), "clear");
+  const opened = useRef(false);
+  useEffect(() => {
+    if (opened.current && document.activeElement === document.body) {
+      const root = nodes.root.current;
+      (root?.querySelector('[data-region="path"]') ?? root)?.focus();
+    }
+    opened.current = false;
+  }, [answer, nodes.root]);
   const open = /* @__PURE__ */ __name((parent) => {
-    nodes.root.current?.querySelector('[data-region="path"]')?.focus();
+    opened.current = true;
     nodes.update({ parent, search: "" });
   }, "open");
   const columns = [
@@ -199,14 +207,14 @@ function NodeList({ nodes, page, editUrl }) {
       name: "handle",
       label: /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: text("moodle:move") }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-        lineNumber: 221,
+        lineNumber: 230,
         columnNumber: 20
       }, this),
       className: "d-none d-md-table-cell"
     },
     { name: "select", label: /* @__PURE__ */ jsxDEV(SelectAll, { total: selectable.length, chosen: chosen.length, onChange: nodes.selectAll }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 224,
+      lineNumber: 233,
       columnNumber: 33
     }, this) },
     { name: "title", label: text("title") },
@@ -216,7 +224,7 @@ function NodeList({ nodes, page, editUrl }) {
       name: "actions",
       label: /* @__PURE__ */ jsxDEV("span", { className: "visually-hidden", children: text("moodle:actions") }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-        lineNumber: 230,
+        lineNumber: 239,
         columnNumber: 20
       }, this),
       className: "text-end text-nowrap"
@@ -227,6 +235,7 @@ function NodeList({ nodes, page, editUrl }) {
     {
       ref: nodes.root,
       "data-region": "list",
+      tabIndex: -1,
       "aria-label": text("search_nodes"),
       style: chosen.length > 0 ? { paddingBottom: "5.5rem" } : void 0,
       children: [
@@ -254,39 +263,50 @@ function NodeList({ nodes, page, editUrl }) {
               false,
               {
                 fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-                lineNumber: 245,
+                lineNumber: 255,
                 columnNumber: 19
               },
               this
             ),
             empty: page.tree && state.parent ? /* @__PURE__ */ jsxDEV(EmptyState, { icon: "i/folder", title: text("empty_level_title"), text: text("empty_level_text") }, void 0, false, {
               fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-              lineNumber: 258,
+              lineNumber: 268,
               columnNumber: 19
             }, this) : /* @__PURE__ */ jsxDEV(EmptyState, { icon: "t/hide", title: text("empty_nodes_title"), text: text("empty_nodes_text"), children: page.urls.sample && /* @__PURE__ */ jsxDEV(FindNodes, { url: page.urls.sample, onFind: nodes.findNodes }, void 0, false, {
               fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-              lineNumber: 260,
+              lineNumber: 270,
               columnNumber: 42
             }, this) }, void 0, false, {
               fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-              lineNumber: 259,
+              lineNumber: 269,
               columnNumber: 19
             }, this),
             filtered,
             onClear: clear,
             toolbar: /* @__PURE__ */ jsxDEV(Filters, { nodes, restrictions: page.restrictions, filtered, onClear: clear }, void 0, false, {
               fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-              lineNumber: 264,
+              lineNumber: 274,
               columnNumber: 22
             }, this),
-            head: page.tree && !filtered && answer && /* @__PURE__ */ jsxDEV(LevelPath, { top: page.name, path: answer.path, onOpen: open }, void 0, false, {
-              fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-              lineNumber: 266,
-              columnNumber: 55
-            }, this),
+            head: page.tree && !filtered && answer !== null && answer.path.length > 0 && /* @__PURE__ */ jsxDEV(
+              LevelPath,
+              {
+                top: page.name,
+                path: answer.path,
+                onOpen: open
+              },
+              void 0,
+              false,
+              {
+                fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
+                lineNumber: 276,
+                columnNumber: 90
+              },
+              this
+            ),
             foot: /* @__PURE__ */ jsxDEV("div", { className: "px-3 py-2 border-top small text-muted", "data-region": "foot", role: "status", children: text("results_count", answer?.total ?? 0) }, void 0, false, {
               fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-              lineNumber: 267,
+              lineNumber: 281,
               columnNumber: 19
             }, this)
           },
@@ -294,7 +314,7 @@ function NodeList({ nodes, page, editUrl }) {
           false,
           {
             fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-            lineNumber: 241,
+            lineNumber: 251,
             columnNumber: 9
           },
           this
@@ -311,14 +331,14 @@ function NodeList({ nodes, page, editUrl }) {
           false,
           {
             fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-            lineNumber: 271,
+            lineNumber: 285,
             columnNumber: 9
           },
           this
         ),
         explained && /* @__PURE__ */ jsxDEV(RestrictionsDialog, { ...explained, editurl: editUrl(explained.row), onClose: () => setExplained(null) }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-          lineNumber: 277,
+          lineNumber: 291,
           columnNumber: 23
         }, this)
       ]
@@ -327,7 +347,7 @@ function NodeList({ nodes, page, editUrl }) {
     true,
     {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 234,
+      lineNumber: 243,
       columnNumber: 12
     },
     this
@@ -343,12 +363,12 @@ function Notices({ page, ownorder, onResetOrder }) {
       " ",
       /* @__PURE__ */ jsxDEV("a", { href: urls.status, children: text("status_page") }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-        lineNumber: 296,
+        lineNumber: 310,
         columnNumber: 41
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 295,
+      lineNumber: 309,
       columnNumber: 42
     }, this),
     urls.exceptions && /* @__PURE__ */ jsxDEV("p", { className: "small text-muted mb-0", "data-region": "scope", children: [
@@ -356,12 +376,12 @@ function Notices({ page, ownorder, onResetOrder }) {
       " ",
       /* @__PURE__ */ jsxDEV("a", { href: urls.exceptions, children: text("exceptions_overview") }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-        lineNumber: 299,
+        lineNumber: 313,
         columnNumber: 40
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 298,
+      lineNumber: 312,
       columnNumber: 29
     }, this),
     canorder && ownorder && /* @__PURE__ */ jsxDEV("p", { className: "small text-muted mb-0", role: "status", "data-region": "ownorder", children: [
@@ -380,19 +400,19 @@ function Notices({ page, ownorder, onResetOrder }) {
         false,
         {
           fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-          lineNumber: 302,
+          lineNumber: 316,
           columnNumber: 33
         },
         this
       )
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 301,
+      lineNumber: 315,
       columnNumber: 34
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-    lineNumber: 294,
+    lineNumber: 308,
     columnNumber: 12
   }, this);
 }
@@ -411,12 +431,12 @@ function Page(props) {
   return /* @__PURE__ */ jsxDEV("div", { className: "len", "data-region": "manage", "data-scope": props.scope, children: [
     /* @__PURE__ */ jsxDEV("p", { className: "text-muted mb-0", children: props.description }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 336,
+      lineNumber: 350,
       columnNumber: 9
     }, this),
     others && /* @__PURE__ */ jsxDEV(OriginBar, { origins }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 337,
+      lineNumber: 351,
       columnNumber: 20
     }, this),
     /* @__PURE__ */ jsxDEV(
@@ -426,13 +446,13 @@ function Page(props) {
         urls: { ...urls, add },
         power: sitewide && /* @__PURE__ */ jsxDEV(Power, { menu, on, locked: pluginoff, onChange: setOn }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-          lineNumber: 341,
+          lineNumber: 355,
           columnNumber: 32
         }, this),
         onDiscover: props.candiscover ? nodes.discover : void 0,
         children: /* @__PURE__ */ jsxDEV(Notices, { page: props, ownorder: answer?.ownorder ?? false, onResetOrder: nodes.askOrder }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-          lineNumber: 344,
+          lineNumber: 358,
           columnNumber: 13
         }, this)
       },
@@ -440,7 +460,7 @@ function Page(props) {
       false,
       {
         fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-        lineNumber: 338,
+        lineNumber: 352,
         columnNumber: 9
       },
       this
@@ -448,31 +468,31 @@ function Page(props) {
     /* @__PURE__ */ jsxDEV("div", { "data-region": "layout", "data-compact": compact ? "1" : void 0, children: [
       others && /* @__PURE__ */ jsxDEV(Origins, { origins, compact }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-        lineNumber: 347,
+        lineNumber: 361,
         columnNumber: 24
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-3", "data-region": "origin", children: /* @__PURE__ */ jsxDEV(NodeList, { nodes, page: props, editUrl }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-        lineNumber: 349,
+        lineNumber: 363,
         columnNumber: 17
       }, this) }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-        lineNumber: 348,
+        lineNumber: 362,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 346,
+      lineNumber: 360,
       columnNumber: 9
     }, this),
     nodes.question && /* @__PURE__ */ jsxDEV(ConfirmDialog, { question: nodes.question, onClose: nodes.closeQuestion }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-      lineNumber: 352,
+      lineNumber: 366,
       columnNumber: 28
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-    lineNumber: 335,
+    lineNumber: 349,
     columnNumber: 12
   }, this);
 }
@@ -480,11 +500,11 @@ __name(Page, "Page");
 function ManageNodes({ strings, ...props }) {
   return /* @__PURE__ */ jsxDEV(Screen, { strings, children: /* @__PURE__ */ jsxDEV(Page, { ...props }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-    lineNumber: 363,
+    lineNumber: 377,
     columnNumber: 38
   }, this) }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/ManageNodes.tsx",
-    lineNumber: 363,
+    lineNumber: 377,
     columnNumber: 12
   }, this);
 }

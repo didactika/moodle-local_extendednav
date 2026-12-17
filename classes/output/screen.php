@@ -35,8 +35,9 @@ final class screen implements react_component_renderable, renderable {
     private const LISTING = [
         'strings' => ['clear_filters', 'empty_search_text', 'empty_search_title', 'next_page', 'pager_range', 'previous_page',
             'rows_per_page'],
-        'moodle' => ['all', 'clear', 'filters', 'loading'],
-        'icons' => ['a/search', 'e/cancel', 'i/filter', 'i/next', 'i/previous', 'i/reload'],
+        'moodle' => ['all', 'clear', 'filters', 'firstpage', 'lastpage', 'loading'],
+        'icons' => ['a/search', 'e/cancel', 'i/filter', 'i/next', 'i/previous', 'i/reload', 't/angles-left',
+            't/angles-right'],
     ];
 
     /** @var array Texts and icons of the column and the select of the navigations. */

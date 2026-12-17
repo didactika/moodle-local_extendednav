@@ -210,9 +210,18 @@ function NodeList({nodes, page, editUrl}: {nodes: NodesControl; page: ManageNode
     const {state, answer} = list;
     const filtered = Object.keys(CLEARED).some((key) => state[key as keyof typeof CLEARED] !== '');
     const clear = (): void => nodes.update(CLEARED);
+    const opened = useRef(false);
+    useEffect(() => {
+        // What opens a level goes away with the one it was in, so the focus goes to the path of the level that is listed now or,
+        // at the top, which has none, to the list. It stays where it is when the user has moved it meanwhile.
+        if (opened.current && document.activeElement === document.body) {
+            const root = nodes.root.current;
+            (root?.querySelector<HTMLElement>('[data-region="path"]') ?? root)?.focus();
+        }
+        opened.current = false;
+    }, [answer, nodes.root]);
     const open = (parent: string): void => {
-        // What opens a level goes away with the one it was in, so the focus goes to where the list is now.
-        nodes.root.current?.querySelector<HTMLElement>('[data-region="path"]')?.focus();
+        opened.current = true;
         nodes.update({parent, search: ''});
     };
     const columns: Column[] = [
@@ -234,6 +243,7 @@ function NodeList({nodes, page, editUrl}: {nodes: NodesControl; page: ManageNode
     return <section
         ref={nodes.root}
         data-region="list"
+        tabIndex={-1}
         aria-label={text('search_nodes')}
         // The page leaves room at its foot for the floating bar, so the bar never covers the last rows.
         style={chosen.length > 0 ? {paddingBottom: '5.5rem'} : undefined}
@@ -262,8 +272,12 @@ function NodeList({nodes, page, editUrl}: {nodes: NodesControl; page: ManageNode
             filtered={filtered}
             onClear={clear}
             toolbar={<Filters nodes={nodes} restrictions={page.restrictions} filtered={filtered} onClear={clear} />}
-            // The top of the folders is named as the navigation. A search looks in every level, so it has no path.
-            head={page.tree && !filtered && answer && <LevelPath top={page.name} path={answer.path} onOpen={open} />}
+            // There is no path at the top of the folders, nor in a search, which looks in every level.
+            head={page.tree && !filtered && answer !== null && answer.path.length > 0 && <LevelPath
+                top={page.name}
+                path={answer.path}
+                onOpen={open}
+            />}
             foot={<div className="px-3 py-2 border-top small text-muted" data-region="foot" role="status">
                 {text('results_count', answer?.total ?? 0)}
             </div>}

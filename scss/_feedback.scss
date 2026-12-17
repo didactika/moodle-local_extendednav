@@ -209,7 +209,7 @@
     }
 
     // The quick actions of a row: each in the colour of what it does, on a soft tint of it, so they are told apart at a
-    // glance. They keep their place in every row; the ones a row does not allow are there, faded, and do nothing.
+    // glance. Every row has the same ones in the same place; the ones a row does not allow are grey and do nothing.
     & .btn-link.btn-icon {
         --dd-c: var(--dd-muted);
         background-color: transparent;
@@ -267,8 +267,31 @@
         }
     }
 
+    // What cannot act says so under the pointer, which Bootstrap lets pass through a disabled button.
+    & .btn:disabled {
+        cursor: not-allowed;
+        pointer-events: auto;
+    }
+
+    // Nor does it take the tint of the pointer.
+    & .btn:is([class*="btn-outline-"], .btn-link):disabled {
+        background-color: transparent;
+    }
+
+    // The arrows of a pager are rounded squares.
+    & [data-region="foot"] .btn-icon {
+        border-radius: var(--dd-radius-sm);
+    }
+
     & [data-column="actions"] {
         white-space: nowrap;
+
+        // Grey and not a fainter tint, so an action that cannot be done is told apart from the ones beside it.
+        & .btn-link.btn-icon:disabled {
+            background-color: var(--dd-surface-3);
+            color: var(--dd-muted);
+            opacity: 0.55;
+        }
 
         & .btn-icon + .btn-icon {
             margin-left: 0.25rem;

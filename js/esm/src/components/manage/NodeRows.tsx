@@ -49,9 +49,6 @@ interface Drop {
     where: 'before' | 'after';
 }
 
-/** An action a row does not offer keeps its place, so the others line up from row to row. */
-const gap = <span className="btn btn-link btn-icon btn-sm invisible" aria-hidden="true" />;
-
 /**
  * The title of a node, with its key and where it comes from.
  *
@@ -94,7 +91,7 @@ function Title({row, editUrl, onOpen}: {row: NodeRow} & Pick<NodeHandlers, 'edit
 }
 
 /**
- * The actions of a row.
+ * The actions of a row: the same ones in every row, disabled and without a tooltip when they cannot be done on it.
  *
  * @param props The row and what can be done with it.
  * @returns The content of the cell.
@@ -113,10 +110,18 @@ function Actions({row, editUrl, onAction}: {row: NodeRow} & Pick<NodeHandlers, '
             onClick={(event) => onAction(name, row, event.currentTarget)}
         ><Icon name={icon} /></button>;
     };
+    const off = (label: string, icon: string) => <button
+        type="button"
+        className="btn btn-link btn-icon btn-sm"
+        aria-label={text(label, row.title)}
+        disabled
+    ><Icon name={icon} /></button>;
     const edit = text('edit_node_named', row.title);
-    let visibility = row.canshow ? button('show', 't/hide', 'text-primary') : gap;
+    let visibility = row.visibility === 0 ? off('show_node_named', 't/hide') : off('hide_node_named', 't/show');
     if (row.canhide) {
         visibility = button('hide', 't/show', 'text-body');
+    } else if (row.canshow) {
+        visibility = button('show', 't/hide', 'text-primary');
     }
     return <span className="d-inline-flex align-items-center gap-1" data-region="rowactions">
         {visibility}
@@ -125,8 +130,8 @@ function Actions({row, editUrl, onAction}: {row: NodeRow} & Pick<NodeHandlers, '
             href={editUrl(row)}
             title={edit}
             aria-label={edit}
-        ><Icon name="t/edit" /></a> : gap}
-        {row.candelete ? button('delete', 't/delete', 'text-danger') : gap}
+        ><Icon name="t/edit" /></a> : off('edit_node_named', 't/edit')}
+        {row.candelete ? button('delete', 't/delete', 'text-danger') : off('delete_node_named', 't/delete')}
     </span>;
 }
 

@@ -59,6 +59,22 @@ describe('Exceptions', () => {
         expect(window.location.search).toBe('?page=1');
     });
 
+    it('goes to the last page and back to the first one', async() => {
+        answer({'get_exceptions': ({page: at}) => page(30, Number(at) * 12 + 1)});
+        render(<Exceptions strings={strings} />);
+        await screen.findByText('Course 1');
+        const arrow = (name: string) => screen.getByRole('button', {name: strings[name]});
+        expect(arrow('moodle:firstpage')).toBeDisabled();
+
+        fireEvent.click(arrow('moodle:lastpage'));
+        expect(await screen.findByText('25–30 of 30')).toBeInTheDocument();
+        expect(arrow('next_page')).toBeDisabled();
+        expect(arrow('moodle:lastpage')).toBeDisabled();
+
+        fireEvent.click(arrow('moodle:firstpage'));
+        expect(await screen.findByText('1–12 of 30')).toBeInTheDocument();
+    });
+
     it('searches once the typing stops, as plain text, from the first page', async() => {
         window.history.replaceState(null, '', '/?page=1');
         answer({'get_exceptions': () => page(30)});
