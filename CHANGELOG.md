@@ -34,8 +34,12 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - Above a list of nodes, Add node is the last button, to the right, and Find items, Import and Export always show their words, the last two with their icon in colour.
 - The tooltips of the screens and dialogs of the plugin are the ones of Moodle, instead of the box the browser draws for a title. They open at once under the pointer and with the keyboard, and a name that is read whole no longer has one that repeats it.
 
+- While a navigation is off, its nodes block no page, as while the whole plugin is off; before, the pages stayed blocked. Turning off a navigation whose nodes block a page asks first. The web service local_extendednav_get_navigations says how many of its nodes block a page (blocking).
+- Block URL access on an item of Moodle in the navigation of a course, an activity or a category blocks its page in every one of them, except where an exception changes that item. It only blocked it in the one where the item was first seen. After the upgrade, look at the items with the badge URL blocked: their pages are now blocked in the rest of the site too.
+
 ### Fixed
 
+- Block URL access works in the exceptions of a category, a course or an activity. It was saved, but the page could still be opened. An exception blocks only the pages inside its category, course or activity, and a node added there does not open a page that the site blocks.
 - Moving one node of a category, a course or an activity no longer makes an exception of every node of its navigation. Each one was copied and stopped following the site, so a node renamed or hidden in the site stayed as it was there. Now only the order is kept.
 - A node hidden and shown again, or saved without changing it, is no longer an exception.
 - A node renamed, hidden or changed in a category, a course or an activity keeps its place, instead of going first.

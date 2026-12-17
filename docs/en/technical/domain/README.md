@@ -51,7 +51,7 @@ The vertical position of an entity expresses its importance to the project objec
 | RN-001 | A node is shown to a user when its visibility allows them and its languages include their current language; a hidden parent hides its submenu. | Node, Role, Language | `access::is_shown` |
 | RN-002 | A node key is unique within its menu, and only letters, numbers, underscores and hyphens are allowed. | Node | `validator::validate` |
 | RN-003 | A change that would leave every user without a landing page is refused, and Site administration can never be hidden or nested. | Node | `validator::validate` |
-| RN-004 | A blocked URL sends the user to the first fallback page they may open; when none is allowed, to an explanation page. | Node | `access_guard::evaluate` |
+| RN-004 | A blocked URL sends the user to the first fallback page they may open; when none is allowed, to an explanation page. A navigation that is off blocks nothing, and an exception blocks only the pages inside its context. | Node | `access_guard::evaluate` |
 | RN-005 | Site administrators, external URLs and the pages of administration, login and plugins are never blocked. | Node | `access_guard::is_immune` |
 | RN-006 | The whole of an import file is checked before anything is saved. | ImportFile | `importer::import` |
 | RN-007 | Reordering keeps a parent with its submenu, and a submenu item moves only among its siblings. | Node, Submenu | `manager::reorder` |

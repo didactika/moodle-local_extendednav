@@ -31,7 +31,7 @@ Análisis: [README](../../../analysis/use-cases/blockUrl/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `access_guard::evaluate(current, userid)` | la ruta del sitio y el usuario | null si está permitida, la ruta a la que ir, o una cadena vacía | ninguno |
+| `access_guard::evaluate(current, userid, context, addresses)` | la ruta del sitio, el usuario, el contexto de la página, cuyas excepciones se aplican, y las direcciones que tienen en ella los nodos de Moodle | null si está permitida, la ruta a la que ir, o una cadena vacía | ninguno |
 
 ## Datos que toca
 

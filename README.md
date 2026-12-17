@@ -86,7 +86,7 @@ The [guides](https://docs.didactika.org/en/plugins/local-extendednav/guides/add-
 All of them are under **Site administration**.
 
 > [!NOTE]
-> Turning off a single navigation does not stop its blocking. To open every URL the items block, turn off the switch of the whole plugin in **Navigation status**.
+> While a navigation is off, its items block no URL. When any of them blocks one, turning the navigation off asks first.
 
 ## Capabilities
 
