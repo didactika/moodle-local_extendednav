@@ -1226,6 +1226,14 @@
     transition: background-color var(--dd-ease);
 }
 
+.len [data-menu-clear].btn-link,
+.path-local-extendednav .modal [data-menu-clear].btn-link,
+.path-admin-local-extendednav .modal [data-menu-clear].btn-link,
+#page-admin-setting-local_extendednav_settings .modal [data-menu-clear].btn-link,
+#page-local-extendednav-manage .modal [data-menu-clear].btn-link {
+    text-decoration: none;
+}
+
 .len [data-menu-clear] .icon,
 .path-local-extendednav .modal [data-menu-clear] .icon,
 .path-admin-local-extendednav .modal [data-menu-clear] .icon,

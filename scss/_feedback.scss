@@ -170,6 +170,11 @@
         transform: translateY(-50%);
         transition: background-color var(--dd-ease);
 
+        // Bootstrap underlines a link button under the pointer, and this one holds only an icon.
+        &.btn-link {
+            text-decoration: none;
+        }
+
         & .icon {
             width: 0.875rem;
             height: 0.875rem;
