@@ -39,10 +39,11 @@ import {init as initActions} from 'local_extendednav/manage/actions';
 import {init as enableDragging} from 'local_extendednav/manage/dragging';
 import {init as initOwnOrder} from 'local_extendednav/manage/own_order';
 import {init as initPower} from 'local_extendednav/manage/power';
+import {STRINGS as TURN_OFF} from 'local_extendednav/local/turn_off';
 import {render as renderPath} from 'local_extendednav/manage/tree_path';
 
 /** Strings of the page, all of local_extendednav but the ones of Moodle. */
-const STRINGS = ['drag_node_named', 'drag_nodes_named', 'navigation_on_help', 'navigation_off_help', 'edit_node_named',
+const STRINGS = [...TURN_OFF, 'drag_node_named', 'drag_nodes_named', 'navigation_on_help', 'navigation_off_help', 'edit_node_named',
     'delete_node_named', 'select_node_named', 'show_node_named', 'hide_node_named', 'delete_nodes_title', 'delete_nodes_text',
     'reset_nodes_title', 'reset_nodes_text', 'reset', 'empty_nodes_title', 'empty_nodes_text', 'empty_level_title',
     'empty_level_text', 'nodes_changed', 'saved', 'open_level_named',
@@ -239,7 +240,7 @@ export const init = async(selector) => {
         }
     });
     initOriginSelect(page);
-    initPower(page, config.menu, {onhelp: t.navigation_on_help, offhelp: t.navigation_off_help, saved: t.saved});
+    initPower(page, config.menu, {...t, onhelp: t.navigation_on_help, offhelp: t.navigation_off_help, saved: t.saved});
     const exportmenu = page.querySelector('[data-menu="export"]');
     if (exportmenu) {
         popupMenu(exportmenu);

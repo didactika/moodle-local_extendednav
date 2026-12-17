@@ -53,11 +53,12 @@ final class manage_navigation extends node_service {
      * Lists the navigations of the site.
      *
      * @return array The navigations, each with its key, name, short name, whether its changes are applied, whether it is a
-     *     tree and whether it has exceptions.
+     *     tree, whether it has exceptions and how many of its nodes block a page.
      */
     public static function get_navigations(): array {
         self::require_manage();
         $navigations = [];
+        $blocking = repository::count_blocking();
         foreach (menu_manager::get_menus() as $key => $menu) {
             $navigations[] = [
                 'key' => $key,
@@ -66,6 +67,7 @@ final class manage_navigation extends node_service {
                 'enabled' => menu_manager::is_enabled($key),
                 'tree' => nodes::is_tree($key),
                 'scopes' => nodes::supports_scopes($key),
+                'blocking' => $blocking[$key] ?? 0,
             ];
         }
         return ['pluginenabled' => (bool)get_config('local_extendednav', 'enable_plugin'), 'navigations' => $navigations];
@@ -86,6 +88,10 @@ final class manage_navigation extends node_service {
                 'enabled' => new external_value(PARAM_BOOL, 'Whether its changes are applied.'),
                 'tree' => new external_value(PARAM_BOOL, 'Whether its nodes are folders of any depth.'),
                 'scopes' => new external_value(PARAM_BOOL, 'Whether categories, courses, activities or users change it.'),
+                'blocking' => new external_value(
+                    PARAM_INT,
+                    'How many nodes block their page, for the whole site and in its exceptions; none does while it is off.'
+                ),
             ])),
         ]);
     }

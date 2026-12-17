@@ -28,9 +28,10 @@ import {describeError, toast} from 'local_extendednav/local/ui';
 import {confirmAction} from 'local_extendednav/local/action_dialog';
 import {setEnabled, setPluginEnabled} from 'local_extendednav/local/repository';
 import {loadStrings} from 'local_extendednav/local/strings';
+import {STRINGS as TURN_OFF, turnOff} from 'local_extendednav/local/turn_off';
 
 /** Strings of the page. */
-const STRINGS = ['saved', 'status_confirm_title', 'status_confirm', 'status_confirm_yes'];
+const STRINGS = [...TURN_OFF, 'saved', 'status_confirm_title', 'status_confirm'];
 
 /**
  * Says in the header of each group how many of its navigations are on.
@@ -122,15 +123,20 @@ export const init = async(selector) => {
     });
 
     page.querySelectorAll('[data-action="togglenavigation"]').forEach((input) => {
+        const save = async(on) => {
+            await setEnabled(input.dataset.key, on);
+            input.checked = on;
+            toast(t.saved);
+            countGroups(page);
+        };
         input.addEventListener('change', async() => {
             const on = input.checked;
+            // It moves once the change is saved, as turning it off may ask first.
+            input.checked = !on;
             input.disabled = true;
             try {
-                await setEnabled(input.dataset.key, on);
-                toast(t.saved);
-                countGroups(page);
+                await (on ? save(true) : turnOff(input.dataset.key, input, t, () => save(false)));
             } catch (error) {
-                input.checked = !on;
                 toast(describeError(error), 'danger');
             } finally {
                 input.disabled = page.dataset.pluginenabled !== '1';
