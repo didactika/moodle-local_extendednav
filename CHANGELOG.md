@@ -43,6 +43,7 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 - The arrows and Escape in the menu of a select, such as Rows per page, no longer leave an error of Bootstrap in the console of the browser, from Moodle 5.0.
 - On a narrow screen, the select of the navigations above the kinds of activity opens the navigation chosen; it did nothing.
 - With the drawer of the blocks open, the help button of Moodle no longer covers Next page in the lists.
+- The cross that clears a filter is no longer underlined under the pointer.
 - The line under the header of a table is as light as the lines between its rows, and where the table meets the search above it or the foot below it there is one line instead of two.
 
 ## [2.1.0-m405] - 2026-11-26
