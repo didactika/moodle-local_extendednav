@@ -47,15 +47,16 @@ if ($menukey === menu_manager::ACTIVITIES) {
     $PAGE->navbar->add(get_string('origin_group_activity', 'local_extendednav'), $PAGE->url);
     $groups = menu_manager::get_origin_groups($menukey, '/local/extendednav/manage.php');
     echo $OUTPUT->header();
-    echo $OUTPUT->render_from_template('local_extendednav/manage/kinds', [
+    echo $OUTPUT->heading(get_string('manage_nodes', 'local_extendednav'));
+    echo $OUTPUT->render_from_template('local_extendednav/kinds/page', [
+        'id' => 'len-kinds',
+        'config' => json_encode(['opens' => 'manage']),
         'name' => get_string('origin_group_activity', 'local_extendednav'),
         'description' => get_string('manage_nodes_desc', 'local_extendednav'),
         'origins' => $groups['origins'],
         'originoptions' => $groups['originoptions'],
-        'rows' => menu_manager::get_kind_rows('/local/extendednav/manage.php'),
     ]);
-    $PAGE->requires->js_call_amd('local_extendednav/kinds', 'init', ['[data-region="kinds"]']);
-    $PAGE->requires->js_call_amd('local_extendednav/local/select_menu', 'init');
+    $PAGE->requires->js_call_amd('local_extendednav/kinds/index', 'init', ['#len-kinds']);
     echo $OUTPUT->footer();
     die();
 }
@@ -96,6 +97,7 @@ $config = json_encode([
 ]);
 
 echo $OUTPUT->header();
+echo $OUTPUT->heading(get_string('manage_nodes', 'local_extendednav'));
 echo $OUTPUT->render_from_template('local_extendednav/manage/page', [
     'id' => 'len-nodes',
     'config' => $config,
@@ -121,5 +123,5 @@ echo $OUTPUT->render_from_template('local_extendednav/manage/page', [
     // The kinds of restriction the menu Restriction of the list offers.
     'restrictions' => \local_extendednav\local\listing\nodes::restriction_options(),
 ]);
-$PAGE->requires->js_call_amd('local_extendednav/manage', 'init', ['[data-region="manage"]']);
+$PAGE->requires->js_call_amd('local_extendednav/manage/index', 'init', ['[data-region="manage"]']);
 echo $OUTPUT->footer();

@@ -9,7 +9,7 @@ sourceOfTruth: code
 
 ## Arquitectura
 
-Extended navigation es un plugin local de Moodle con tres capas:
+Navegación ampliada es un plugin local de Moodle con tres capas:
 
 - **Puntos de entrada**: las páginas de gestión (`manage.php`, `edit.php`, `import.php`, `export.php`, `activity.php`), dos funciones de servicio web para ordenar y para los iconos, los ganchos de Moodle y un observador.
 - **Servicios**: clases en `classes/local/` y los menús de `classes/menu/`. `manager` y `importer` cambian nodos, `validator` rechaza los no válidos, `access` y `access_guard` deciden quién ve y quién abre.

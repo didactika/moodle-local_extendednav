@@ -18,6 +18,7 @@ namespace local_extendednav\local\io;
 
 use local_extendednav\menu_manager;
 use local_extendednav\local\node\access;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\node\manager;
 
 /**
@@ -220,6 +221,9 @@ final class exporter {
             } else {
                 $data[$field] = $value === null ? '' : (string)$value;
             }
+        }
+        if ($node->scope !== '' && inheritance::of($node) !== inheritance::NOTHING) {
+            $data['inherits'] = inheritance::of($node);
         }
         return $data;
     }

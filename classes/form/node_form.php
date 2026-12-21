@@ -20,6 +20,7 @@ use local_extendednav\local\navigation\access_guard;
 use local_extendednav\local\node\access;
 use local_extendednav\local\node\availability;
 use local_extendednav\local\node\display;
+use local_extendednav\local\node\inheritance;
 use local_extendednav\local\node\manager;
 use local_extendednav\local\node\repository;
 use local_extendednav\local\node\text;
@@ -456,7 +457,7 @@ class node_form extends \moodleform {
         $contextid = (int)($data['contextid'] ?? 0);
         // The nodes of a category or a course are checked against its own: they repeat the key of a node of the site on purpose.
         $others = $contextid === 0 ? repository::get_menu_nodes_by_key($menukey)
-            : array_column(repository::get_exceptions($menukey, $contextid), null, 'nodekey');
+            : array_column(inheritance::with_content(repository::get_exceptions($menukey, $contextid)), null, 'nodekey');
         if ($current !== null) {
             foreach ($others as $key => $other) {
                 if ((int)$other->id === (int)$current->id) {

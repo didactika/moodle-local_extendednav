@@ -25,10 +25,10 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-import Ajax from 'core/ajax';
 import Modal from 'core/modal';
 import Templates from 'core/templates';
 import {confirmAction} from 'local_extendednav/local/action_dialog';
+import {deleteNodes, setVisibility} from 'local_extendednav/local/repository';
 import {describeError, toast} from 'local_extendednav/local/ui';
 
 /** What each action needs of a row, and how it looks. */
@@ -51,7 +51,6 @@ const ACTIONS = {
  */
 export const init = ({root, list, config, t}) => {
     const scope = {menu: config.menu, contextid: config.contextid};
-    const call = (methodname, args) => Ajax.call([{methodname, args: {...scope, ...args}}])[0];
     const reset = Boolean(config.contextid);
 
     /**
@@ -64,9 +63,9 @@ export const init = ({root, list, config, t}) => {
      */
     const run = async(name, nodekeys, chosen) => {
         if (name === 'delete') {
-            await call('local_extendednav_delete_nodes', {nodekeys});
+            await deleteNodes(scope, nodekeys);
         } else {
-            await call('local_extendednav_set_visibility', {
+            await setVisibility(scope, {
                 nodekeys,
                 visibility: name === 'show' ? 1 : 0,
                 hideadmins: name === 'hide' && 'hideadmins' in chosen ? Number(chosen.hideadmins) : -1,

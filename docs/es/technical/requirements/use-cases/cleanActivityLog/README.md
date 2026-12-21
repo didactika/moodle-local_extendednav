@@ -32,17 +32,16 @@ extends:
 
 ## Contexto
 
-Los cambios en la navegación se escriben en el registro estándar de Moodle. En un sitio con muchos cambios el registro crece sin límite. El sitio puede conservar las entradas durante un tiempo y una tarea programada elimina las más antiguas. La depuración está desactivada de forma predeterminada y la tarea solo está activa mientras lo está la depuración.
+Los cambios en la navegación se escriben en el registro de actividad del plugin, una tabla propia. En un sitio con muchos cambios el registro crece sin límite. El sitio puede conservar las entradas durante un tiempo y una tarea programada elimina las más antiguas. La depuración está desactivada de forma predeterminada y la tarea solo está activa mientras lo está la depuración.
 
 ## Precondiciones
 
-- El registro estándar de Moodle está activado.
 - Un administrador activó la depuración y estableció durante cuánto tiempo se conservan las entradas.
 
 ## Postcondiciones
 
-- Éxito: Las entradas del plugin más antiguas que el tiempo conservado se eliminan; las demás, y todas las entradas de otro componente, quedan como estaban.
-- Fallo: No se elimina nada; la siguiente ejecución continúa donde esta se detuvo.
+- Éxito: Las entradas del plugin más antiguas que el tiempo conservado se eliminan; las demás, y el registro de Moodle, quedan como estaban.
+- Fallo: No se elimina nada; la siguiente ejecución lo intenta de nuevo.
 
 ## Flujo principal
 
@@ -50,26 +49,22 @@ Los cambios en la navegación se escriben en el registro estándar de Moodle. En
 | --- | --- | --- |
 | 1 | Un administrador activa **Depurar el registro de actividad** y establece **Conservar las entradas durante**, en Informes > Navegación ampliada > Ajustes del registro de actividad. | Guarda los ajustes y activa la tarea programada. |
 | 2 |  | Ejecuta la tarea una vez al día, a una hora aleatoria. |
-| 3 |  | Lee el momento hasta el que el registro está depurado; la primera vez, el de la entrada más antigua. |
-| 4 |  | Toma un día del registro cada vez y lee, por el índice del tiempo, los identificadores de las entradas del plugin, mil cada vez. |
-| 5 |  | Elimina esas entradas por sus identificadores y continúa con el siguiente lote y el siguiente día, hasta el tiempo conservado. |
-| 6 |  | Anota hasta dónde llegó y se detiene al alcanzar el tiempo conservado o al agotarse su tiempo. |
+| 3 |  | Elimina, por el índice del tiempo, las entradas más antiguas que el tiempo conservado. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
 | A1 | 1 | Un administrador desactiva la depuración o no establece ningún tiempo. | La tarea se desactiva y no elimina nada. | Paso 1 |
-| A2 | 6 | Se agota el tiempo de la ejecución. | El resto espera a la siguiente ejecución, que continúa desde el momento anotado. | Paso 6 |
-| A3 | 4 | El registro no tiene entradas. | No se lee ni se elimina nada. | Paso 6 |
+| A2 | 3 | Ninguna entrada es más antigua que el tiempo conservado. | No se elimina nada. | Paso 3 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-027 | Solo se eliminan las entradas del plugin más antiguas que el tiempo conservado, nunca las entradas de otro componente. |
+| RN-027 | Solo se eliminan las entradas del registro de actividad del plugin más antiguas que el tiempo conservado, nunca una entrada del registro de Moodle. |
 | RN-028 | La tarea solo está activa mientras la depuración está activada y tiene un tiempo; guardar cualquiera de los dos ajustes la activa o la desactiva. |
-| RN-029 | El registro se lee por tiempo, un día cada vez y por lotes, por el índice del tiempo, nunca la tabla entera de una vez. |
+| RN-029 | El registro de actividad se lee de la tabla del plugin, por su índice de la navegación y el tiempo, nunca del registro de Moodle. |
 
 ## Especificación
 

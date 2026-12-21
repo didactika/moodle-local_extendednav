@@ -4,7 +4,7 @@ summary: Qué ocurre cuando un usuario abre la URL de un elemento que no puede v
 order: 20
 ---
 
-Un elemento con **Bloquear el acceso a la URL** impide que los usuarios que no pueden verlo abran su página, y no solo que lo vean en el menú.
+Un elemento con **Bloquear el acceso por URL** impide que los usuarios que no pueden verlo abran su página, y no solo que lo vean en el menú.
 
 ## A dónde va un usuario bloqueado
 
@@ -20,9 +20,17 @@ Cuando todas están bloqueadas para el usuario, ve una página que explica que l
 ## Qué cubre el bloqueo
 
 - Un elemento que el usuario puede ver vuelve a abrir su URL, aunque otro elemento la bloquee.
+- Un elemento de Moodle en la navegación de un curso, una actividad o una categoría bloquea su página en cada uno de ellos: con **Participantes** bloqueado para todo el sitio, la lista de participantes se bloquea en todos los cursos, salvo en los que tienen una excepción para ese elemento.
 - Una URL con parámetros solo bloquea las páginas que tienen esos parámetros: `/course/view.php?id=5` bloquea el curso 5, no el 6.
 - Las URL externas nunca se bloquean.
-- Los administradores del sitio nunca se bloquean, ni tampoco las páginas de administración, de inicio de sesión y de plugins.
+- Los administradores del sitio nunca se bloquean, aunque el elemento esté oculto también a los administradores. Tampoco se bloquean nunca las páginas de la administración, de inicio de sesión y de este plugin.
+
+## Bloquear en una categoría, un curso o una actividad
+
+Una [excepción](page:guides/exceptions) también bloquea páginas, con dos límites:
+
+- Solo bloquea las páginas que están dentro de su categoría, su curso o su actividad. Un profesor que bloquea **Participantes** en un curso lo bloquea en ese curso, y no puede bloquear el Área personal ni una página de otro curso.
+- Un nodo añadido en un curso no abre una página que bloquea el sitio. Para abrir esa página en el curso, cambie allí el elemento que la bloquea.
 
 ## Comprobaciones de seguridad
 
@@ -30,4 +38,4 @@ El formulario rechaza los cambios que dejarían a todos los usuarios sin una pá
 
 ## Desactivar el bloqueo
 
-El botón **Activada** junto a **Navegación principal** en la página de gestión aplica sus elementos y el bloqueo. Cuando está desactivada, Moodle muestra su navegación principal sin cambios y no se bloquea ninguna página.
+Para dejar de bloquear una página, desmarque **Bloquear el acceso por URL** en el formulario de su elemento. Para dejar de bloquear las páginas de una navegación, desactive esa navegación. Para dejar de bloquear todas, desactive el interruptor **Navegación ampliada** en [Estado de las navegaciones](page:reference/settings-and-capabilities), que desactiva todo el plugin. Las páginas vuelven a bloquearse al activar de nuevo la navegación o el plugin.

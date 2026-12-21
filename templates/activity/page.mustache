@@ -20,7 +20,7 @@
     The activity log of a navigation: its name above, the navigations to the left (a select on a narrow screen) and, to the
     right, the search,
     the menu of the actions, with the rows of each, the menu of the date and the rows. The rows are loaded by
-    local_extendednav/activity.
+    local_extendednav/activity/index.
 
     @copyright  2026 Didactika.org
     @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
@@ -33,13 +33,15 @@
         "origins": [
             {"label": "Site", "items": [{"key": "primary", "name": "Primary navigation", "url": "#", "active": true}]}
         ],
-        "originoptions": [{"name": "Primary navigation", "url": "#", "selected": true}]
+        "originoptions": [{"name": "Primary navigation", "url": "#", "selected": true}],
+        "copying": false
     }
 }}
 <div class="len" data-region="activity">
     {{> local_extendednav/manage/origins_bar }}
     <div class="d-grid gap-3" data-region="head">
         <h2 class="h4 fw-bold mb-0">{{name}}</h2>
+        {{#copying}}<div class="alert alert-info mb-0" role="status">{{#str}}activity_copying, local_extendednav{{/str}}</div>{{/copying}}
     </div>
     <div data-region="layout">
         {{> local_extendednav/manage/origins }}

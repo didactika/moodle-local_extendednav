@@ -8,13 +8,13 @@ Cada elemento tiene una visibilidad, y también puede limitarse a algunos idioma
 
 ## Visibilidad
 
-| Visibilidad | En el menú | Con **Bloquear el acceso a la URL** |
+| Visibilidad | En el menú | Con **Bloquear el acceso por URL** |
 |---|---|---|
 | Visible para todos | Se muestra a todo usuario con sesión iniciada, sin límites | No disponible |
 | Restringido | Se muestra a los usuarios a los que está restringido: los que tienen uno de los roles permitidos, en cualquier contexto, los que cumplen sus [restricciones de acceso](page:guides/conditions), o los que cumplen ambas cosas cuando tiene las dos. Necesita al menos una de ellas | Quien no lo ve no puede abrir su URL |
 | No visible | Oculto para todos | Nadie puede abrir su URL |
 
-<Screenshot src="asset:node-form.webp" alt="El formulario de un elemento, con su visibilidad, los roles permitidos y la opción de bloquear la URL" caption="Un elemento restringido a dos roles, con su URL bloqueada para todos los demás." url="/local/extendednav/edit.php" />
+<Screenshot src="asset:node-form-access.webp" alt="La sección Quién lo ve del formulario de un elemento, con su visibilidad, los roles permitidos, los idiomas y la opción de bloquear la URL" caption="Un elemento restringido a dos roles, con su URL bloqueada para todos los demás." url="/local/extendednav/edit.php" />
 
 ## Idiomas
 
@@ -24,7 +24,7 @@ Para traducir un elemento, cree un elemento por idioma: por ejemplo `help_en` pa
 
 ## Submenús
 
-Un elemento puede tener un **padre**, para mostrarlo en el submenú de ese elemento. El plugin ofrece un nivel de submenús en ambos menús. Un elemento que tiene elementos de submenú abre su submenú en lugar de seguir su URL; la lista marca su URL con un icono de advertencia, y la URL sigue contando para el bloqueo.
+La navegación principal y el menú de usuario tienen un nivel de submenús. Un **submenú** es un elemento sin URL que contiene enlaces: los abre en lugar de llevar a una página. Establezca el **Padre** de un enlace para mostrarlo en un submenú. Cuando un elemento de Moodle contiene enlaces, los abre en lugar de seguir su URL; su formulario lo indica, y la URL sigue contando para el bloqueo.
 
 ## El elemento activo
 

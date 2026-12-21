@@ -107,6 +107,7 @@ echo $OUTPUT->render_from_template('local_extendednav/manage/page', [
     ) : '',
     // Adding, importing and exporting take the capabilities that change the navigations of the context.
     'canadd' => $scope->can('addnodes'),
+    'canorder' => $scope->can('changeorder'),
     'addurl' => (new moodle_url('/local/extendednav/edit.php', ['menu' => $menukey, 'contextid' => $contextid]))->out(false),
     // What this category, course or activity changes, to a file and from one.
     'importurl' => $canfiles
@@ -117,5 +118,5 @@ echo $OUTPUT->render_from_template('local_extendednav/manage/page', [
     // The kinds of restriction the menu Restriction of the list offers.
     'restrictions' => \local_extendednav\local\listing\nodes::restriction_options(),
 ]);
-$PAGE->requires->js_call_amd('local_extendednav/manage', 'init', ['[data-region="manage"]']);
+$PAGE->requires->js_call_amd('local_extendednav/manage/index', 'init', ['[data-region="manage"]']);
 echo $OUTPUT->footer();

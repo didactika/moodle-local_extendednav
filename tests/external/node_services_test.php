@@ -185,6 +185,11 @@ final class node_services_test extends \advanced_testcase {
         $this->assertSame(2, get_exceptions::execute('ancient')['total'], 'An activity is found by its course.');
         $this->assertSame(1, get_exceptions::execute('', 'category')['total']);
         $this->assertSame(0, get_exceptions::execute('nothing')['total']);
+
+        $page = get_exceptions::execute('', '', 1, 2);
+        $this->assertSame(3, $page['total']);
+        $this->assertCount(1, $page['rows'], 'The second page has what is left.');
+        $this->assertCount(3, get_exceptions::execute('', '', 0, 0)['rows'], 'With no size, every row comes at once.');
     }
 
     /**

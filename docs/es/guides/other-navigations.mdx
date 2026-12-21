@@ -10,9 +10,9 @@ Además de la navegación principal y el menú de usuario, el plugin cambia las 
 
 ## Elegir la navegación
 
-En la página de gestión, la columna de la izquierda enumera las navegaciones en una sola lista: **Principal**, **Menú de usuario**, **Preferencias**, **Página principal del sitio**, **Curso**, **Categoría**, **Actividades** y **Administración del sitio**. En una pantalla estrecha la columna es un selector con búsqueda, encima del nombre de la página, con las mismas entradas; también enumera los tipos de actividad. El nombre de la navegación y sus acciones están sobre la lista, y la columna empieza a la altura de la lista.
+En la página de gestión, la columna de la izquierda enumera las navegaciones en una sola lista: **Principal**, **Menú de usuario**, **Preferencias**, **Página principal del sitio**, **Curso**, **Categoría**, **Actividades** y **Administración del sitio**. En una pantalla estrecha la columna es un selector con búsqueda, encima del nombre de la página, con las mismas entradas; también enumera los tipos de actividad. Sobre la lista están el nombre de la navegación, el botón que la activa o la desactiva y sus acciones: **Importar**, **Exportar** y, a la derecha, **Añadir nodo**. La columna empieza a la altura de la lista.
 
-**Actividades** abre la lista de los tipos de actividad, porque los tipos son muchos y cada uno tiene su propia navegación: un foro tiene **Suscripciones**, una tarea tiene **Entregas**, y un plugin puede añadir un elemento a un solo tipo. La lista muestra cada tipo con su icono, cuántas actividades del tipo tiene el sitio y en cuántos cursos, lo que el sitio cambia en su navegación (los elementos ocultos, restringidos, renombrados y añadidos), cuántas categorías, cursos y actividades la cambian por su cuenta y cuándo se cambió por última vez. Los tipos que usa el sitio van primero. Busque por nombre; seleccione un tipo para abrir su navegación. Un cambio hecho en la navegación de los foros se aplica a todos los foros y a ningún otro tipo.
+**Actividades** abre la lista de los tipos de actividad, porque los tipos son muchos y cada uno tiene su propia navegación: un foro tiene **Suscripciones**, una tarea tiene **Entregas**, y un plugin puede añadir un elemento a un solo tipo. La lista muestra cada tipo con su icono, cuántas actividades del tipo tiene el sitio y en cuántos cursos, lo que el sitio cambia en su navegación (los elementos ocultos, restringidos, renombrados y añadidos), cuántas categorías, cursos y actividades la cambian por su cuenta y cuándo se cambió por última vez. Los tipos que usa el sitio van primero. La lista va por páginas: elija cuántos tipos tiene cada una en **Filas por página** y muévase con las flechas, que llevan a la primera página, a la anterior, a la siguiente y a la última. Busque por nombre, en todas las páginas a la vez; seleccione un tipo para abrir su navegación. Un cambio hecho en la navegación de los foros se aplica a todos los foros y a ningún otro tipo.
 
 <Screenshot src="asset:manage-kinds.webp" alt="La lista de los tipos de actividad, con su uso y lo que el sitio cambia en cada uno" caption="Los tipos de actividad: elija uno para cambiar su navegación." url="/local/extendednav/manage.php?menu=activities" />
 
@@ -20,7 +20,7 @@ En la página de gestión, la columna de la izquierda enumera las navegaciones e
 
 ## Activar o desactivar una navegación
 
-El botón junto al nombre de la navegación indica si se aplican sus cambios. Pulse **Activada** para desactivarlos: Moodle dibuja entonces esa navegación como lo hace sin el plugin, y las demás navegaciones conservan sus cambios. Pulse **Desactivada** para aplicarlos de nuevo. No se pierde nada mientras una navegación está desactivada.
+El botón junto al nombre de la navegación indica si se aplican sus cambios. Pulse **Activada** para desactivarlos: Moodle dibuja entonces esa navegación como lo hace sin el plugin, y las demás navegaciones conservan sus cambios. Pulse **Desactivada** para aplicarlos de nuevo. No se pierde nada mientras una navegación está desactivada, pero sus nodos no bloquean ninguna página: si alguno bloquea una, al desactivarla se pide confirmación.
 
 ## Ver lo que muestra Moodle
 
@@ -45,7 +45,7 @@ Las navegaciones secundarias no tienen submenús ni dibujan iconos, así que sus
 
 ## La lista
 
-La lista muestra todos los nodos de la navegación, sin páginas, para poder ordenar toda la navegación. En la navegación principal, el menú de usuario, las preferencias y la administración del sitio los nodos son carpetas: un nodo que contiene otros tiene una pequeña carpeta tras su nombre, y su nombre lo abre. La ruta sobre la lista indica dónde está y permite volver. Una búsqueda o un filtro mira en todos los niveles a la vez, de modo que las carpetas y los elementos se encuentran estén donde estén.
+La lista muestra todos los nodos de la navegación, sin páginas, para poder ordenar toda la navegación. En la navegación principal, el menú de usuario, las preferencias y la administración del sitio los nodos son carpetas: un nodo que contiene otros tiene una pequeña carpeta tras su nombre, y su nombre lo abre. Dentro de una carpeta, la ruta sobre la lista indica dónde está y permite volver. Una búsqueda o un filtro mira en todos los niveles a la vez, de modo que las carpetas y los elementos se encuentran estén donde estén.
 
 Busque por título, clave o URL. Tres menús reducen la lista, y cada uno indica cuántos nodos tiene cada opción:
 
@@ -57,7 +57,7 @@ La columna **Visibilidad** muestra la visibilidad de cada nodo y, junto a ella, 
 
 <Screenshot src="asset:restrictions-dialog.webp" alt="El diálogo Quién lo ve, con una fila por cada etiqueta de la visibilidad de un nodo" caption="Seleccione una etiqueta para leer todas las restricciones del nodo." url="/local/extendednav/manage.php?menu=primary" />
 
-Los botones de cada fila están siempre en el mismo lugar: primero mostrar u ocultar, después editar y después eliminar. Una fila sin alguno de ellos deja su lugar vacío, de modo que cada acción está en una columna y los títulos empiezan en la misma línea.
+Todas las filas tienen los mismos botones, en el mismo lugar: primero mostrar u ocultar, después editar y después eliminar. Una acción que no se puede hacer en un nodo, como eliminar un nodo de Moodle, sigue en su lugar, desactivada y en gris. Sitúe el puntero sobre cualquier otro botón para leer lo que hace.
 
 La barra de la selección ofrece solo lo que permiten los nodos seleccionados: **Mostrar** cuando alguno no es visible para todos, **Ocultar** cuando alguno es visible y **Eliminar** cuando alguno fue añadido. La pregunta antes de **Ocultar** tiene dos interruptores, **Ocultar también a los administradores** y **Bloquear también la URL**; la pregunta enumera los nodos que deja como están. **Bloquear también la URL** solo se ofrece cuando alguno de los nodos tiene una dirección del sitio: un submenú, una sección o un enlace externo no tienen ninguna que bloquear. Del mismo modo, el formulario de un nodo solo ofrece **Bloquear el acceso por URL** mientras el nodo es un enlace del sitio.
 

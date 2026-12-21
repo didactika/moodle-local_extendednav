@@ -20,7 +20,7 @@ Design: [README](../../../design/use-cases/reorderNodes/README.md)
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
 | `reorder_nodes` | web service | `classes/external/reorder_nodes.php` | yes |
-| Management screen | AMD | `amd/src/manage.js` | yes |
+| Management screen | AMD | `amd/src/manage/index.js` | yes |
 | `change_nodes::move` | web service | `classes/external/change_nodes.php` | yes |
 | `manager::move` | method | `classes/local/node/manager.php` | yes |
 

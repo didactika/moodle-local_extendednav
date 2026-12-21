@@ -19,10 +19,10 @@ Analysis: [README](../../../analysis/use-cases/manageNodes/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `validator::validate` | service | `classes/local/node/validator.php:46` |
-| `manager::create` | service | `classes/local/node/manager.php:104` |
-| `manager::update` | service | `classes/local/node/manager.php:134` |
-| `manager::delete` | service | `classes/local/node/manager.php:159` |
+| `validator::validate` | service | `classes/local/node/validator.php` |
+| `manager::create` | service | `classes/local/node/manager.php` |
+| `manager::update` | service | `classes/local/node/manager.php` |
+| `manager::delete` | service | `classes/local/node/manager.php` |
 
 ## Sequence
 
@@ -40,3 +40,4 @@ Analysis: [README](../../../analysis/use-cases/manageNodes/README.md)
 | --- | --- |
 | `local_extendednav` | insert, update, delete |
 | `logstore_standard_log` | insert (one event per change) |
+| `local_extendednav_log` | insert (one event per change) |

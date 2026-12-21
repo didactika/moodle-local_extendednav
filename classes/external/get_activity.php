@@ -39,7 +39,7 @@ final class get_activity extends node_service {
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
             'menu' => new external_value(PARAM_ALPHANUMEXT, 'Navigation key.'),
-            'search' => new external_value(PARAM_RAW, 'Part of a node key or of the name of a person.', VALUE_DEFAULT, ''),
+            'search' => new external_value(PARAM_TEXT, 'Part of a node key or of the name of a person.', VALUE_DEFAULT, ''),
             'status' => new external_value(
                 PARAM_TEXT,
                 'Actions separated by commas: created, updated, deleted. Empty for all of them.',
@@ -86,7 +86,7 @@ final class get_activity extends node_service {
         if ($params['page'] < 0 || $params['perpage'] < 0 || $params['perpage'] > activity::MAX_PAGE_SIZE) {
             throw new \invalid_parameter_exception('Page must be non-negative and perpage between 0 and 100.');
         }
-        return activity::get(
+        $result = activity::get(
             $params['menu'],
             $params['search'],
             $params['status'],
@@ -96,6 +96,8 @@ final class get_activity extends node_service {
             $params['page'],
             $params['perpage']
         );
+        // The plugin keeps its own log, whatever the log of Moodle does: the field stays for whoever reads it from outside.
+        return $result + ['haslog' => true];
     }
 
     /**
@@ -112,7 +114,7 @@ final class get_activity extends node_service {
                 'updated' => new external_value(PARAM_INT, 'Rows of nodes changed.'),
                 'deleted' => new external_value(PARAM_INT, 'Rows of nodes deleted.'),
             ]),
-            'haslog' => new external_value(PARAM_BOOL, 'Whether the standard log records the events.'),
+            'haslog' => new external_value(PARAM_BOOL, 'Whether the changes are recorded: always, in the log of the plugin.'),
             'rows' => new external_multiple_structure(new external_single_structure([
                 'id' => new external_value(PARAM_INT, 'Id of the record of the log.'),
                 'time' => $text('When it happened.'),

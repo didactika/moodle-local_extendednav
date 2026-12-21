@@ -39,4 +39,32 @@ $observers = [
         'eventname' => '\core\event\user_deleted',
         'callback' => '\local_extendednav\observer::user_deleted',
     ],
+    [
+        'eventname' => '\core\event\course_category_deleted',
+        'callback' => '\local_extendednav\observer::context_deleted',
+    ],
+    [
+        'eventname' => '\core\event\course_deleted',
+        'callback' => '\local_extendednav\observer::context_deleted',
+    ],
+    [
+        'eventname' => '\core\event\course_content_deleted',
+        'callback' => '\local_extendednav\observer::context_deleted',
+    ],
+    [
+        'eventname' => '\core\event\course_module_deleted',
+        'callback' => '\local_extendednav\observer::context_deleted',
+    ],
+    [
+        'eventname' => '\local_extendednav\event\node_created',
+        'callback' => '\local_extendednav\observer::node_changed',
+    ],
+    [
+        'eventname' => '\local_extendednav\event\node_updated',
+        'callback' => '\local_extendednav\observer::node_changed',
+    ],
+    [
+        'eventname' => '\local_extendednav\event\node_deleted',
+        'callback' => '\local_extendednav\observer::node_changed',
+    ],
 ];

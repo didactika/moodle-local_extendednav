@@ -35,8 +35,8 @@ use local_extendednav\menu\activity;
 class split_activity_navigation extends \core\task\adhoc_task {
     /** @var string[] Fields copied from a change of the old navigation. */
     private const FIELDS = ['nodekey', 'contextid', 'title', 'tooltip', 'url', 'icon', 'visibility', 'roles', 'blockaccess',
-        'langs', 'parentkey', 'display', 'popupwidth', 'popupheight', 'placement', 'hideadmins', 'availability', 'sortorder',
-        'timecreated', 'timemodified'];
+        'langs', 'parentkey', 'display', 'popupwidth', 'popupheight', 'placement', 'hideadmins', 'availability', 'inherits',
+        'sortorder', 'timecreated', 'timemodified'];
 
     /**
      * Gives the changes to each kind of activity and removes the old navigation.
@@ -61,6 +61,8 @@ class split_activity_navigation extends \core\task\adhoc_task {
             }
             $DB->delete_records('local_extendednav', ['menu' => activity::LEGACY]);
             $transaction->allow_commit();
+            // The changes given are whole copies of the nodes.
+            settle_exceptions::start();
         }
         foreach (['nativenodes_', 'enabled_'] as $prefix) {
             unset_config($prefix . activity::LEGACY, 'local_extendednav');

@@ -19,9 +19,9 @@ Analysis: [README](../../../analysis/use-cases/blockUrl/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `hooks::before_http_headers` | hook | `classes/hooks.php:61` |
-| `access_guard::check` | service | `classes/local/navigation/access_guard.php:51` |
-| `access_guard::evaluate` | service | `classes/local/navigation/access_guard.php:79` |
+| `hooks::before_http_headers` | hook | `classes/hooks.php` |
+| `access_guard::check` | service | `classes/local/navigation/access_guard.php` |
+| `access_guard::evaluate` | service | `classes/local/navigation/access_guard.php` |
 
 ## Sequence
 
@@ -31,7 +31,7 @@ Analysis: [README](../../../analysis/use-cases/blockUrl/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `access_guard::evaluate(current, userid)` | the site path and the user | null when allowed, the path to go to, or an empty string | none |
+| `access_guard::evaluate(current, userid, context, addresses)` | the site path, the user, the context of the page, whose exceptions apply, and the addresses that the nodes of Moodle have in it | null when allowed, the path to go to, or an empty string | none |
 
 ## Data touched
 

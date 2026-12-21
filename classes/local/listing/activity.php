@@ -16,6 +16,8 @@
 
 namespace local_extendednav\local\listing;
 
+use local_extendednav\local\node\log;
+
 /**
  * One page of the activity log of a navigation: who created, changed or deleted each node, and when.
  *
@@ -27,9 +29,6 @@ namespace local_extendednav\local\listing;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class activity {
-    /** @var string[] Actions the events of the nodes record. */
-    public const ACTIONS = ['created', 'updated', 'deleted'];
-
     /** @var int Most rows in one page. */
     public const MAX_PAGE_SIZE = 100;
 
@@ -50,7 +49,7 @@ final class activity {
      * @param string $direction asc or desc, by time.
      * @param int $page Page, from 0.
      * @param int $perpage Rows in a page, 0 for all of them.
-     * @return array Total, counts of each action, whether the standard log records, and the rows.
+     * @return array Total, counts of each action and the rows.
      */
     public static function get(
         string $menu,
@@ -65,33 +64,32 @@ final class activity {
         global $DB;
 
         [$where, $params] = self::where($menu, $search, $datefrom, $dateto);
-        $from = '{logstore_standard_log} log LEFT JOIN {user} u ON u.id = log.userid';
+        $from = '{' . log::TABLE . '} log LEFT JOIN {user} u ON u.id = log.userid';
 
         // The rows of each action, whatever action is chosen, for the menu of the actions.
-        $counts = array_fill_keys(self::ACTIONS, 0);
-        $grouped = $DB->get_records_sql(
+        $counts = array_fill_keys(log::ACTIONS, 0);
+        $grouped = $DB->get_records_sql_menu(
             "SELECT log.action, COUNT(1) AS total FROM $from WHERE $where GROUP BY log.action",
             $params
         );
-        foreach ($grouped as $row) {
-            if (isset($counts[$row->action])) {
-                $counts[$row->action] = (int)$row->total;
-            }
+        foreach ($grouped as $action => $rows) {
+            $counts[$action] = (int)$rows;
         }
 
-        $actions = array_values(array_intersect(self::ACTIONS, explode(',', $status)));
+        $actions = array_values(array_intersect(log::ACTIONS, explode(',', $status)));
+        $total = array_sum($actions ? array_intersect_key($counts, array_flip($actions)) : $counts);
         if ($actions) {
             [$insql, $inparams] = $DB->get_in_or_equal($actions, SQL_PARAMS_NAMED, 'act');
             $where .= " AND log.action $insql";
             $params += $inparams;
         }
-        $total = (int)$DB->count_records_sql("SELECT COUNT(1) FROM $from WHERE $where", $params);
 
         $perpage = $perpage === 0 ? max($total, 1) : min(max($perpage, 1), self::MAX_PAGE_SIZE);
         $order = $direction === 'asc' ? 'ASC' : 'DESC';
         $userfields = \core_user\fields::for_name()->get_sql('u', false, '', '', false)->selects;
         $records = $DB->get_records_sql(
-            "SELECT log.id, log.action, log.objectid, log.userid, log.timecreated, log.ip, log.other, $userfields
+            "SELECT log.id, log.action, log.nodekey, log.nodeid, log.userid, log.timecreated, log.ip, log.changes,
+                    $userfields
                FROM $from
               WHERE $where
            ORDER BY log.timecreated $order, log.id $order",
@@ -101,7 +99,7 @@ final class activity {
         );
 
         // The nodes that still exist open their form.
-        $ids = array_filter(array_map(static fn(\stdClass $record): int => (int)$record->objectid, $records));
+        $ids = array_filter(array_map(static fn(\stdClass $record): int => (int)$record->nodeid, $records));
         $existing = $ids ? $DB->get_records_list('local_extendednav', 'id', array_unique($ids), '', 'id, menu, contextid') : [];
 
         $rows = [];
@@ -111,7 +109,6 @@ final class activity {
         return [
             'total' => $total,
             'counts' => $counts,
-            'haslog' => self::standard_log_enabled(),
             'rows' => $rows,
         ];
     }
@@ -128,21 +125,15 @@ final class activity {
     private static function where(string $menu, string $search, string $datefrom, string $dateto): array {
         global $DB;
 
-        // The navigation is stored in the JSON of the field other, as "menu":"primary".
-        $where = "log.component = :component AND " . $DB->sql_like('log.other', ':menu');
-        $params = [
-            'component' => 'local_extendednav',
-            'menu' => '%' . $DB->sql_like_escape(substr(json_encode(['menu' => $menu]), 1, -1)) . '%',
-        ];
+        $where = 'log.menu = :menu';
+        $params = ['menu' => $menu];
 
         $search = \core_text::substr(trim($search), 0, self::MAX_SEARCH);
         if ($search !== '') {
             $fullname = $DB->sql_fullname('u.firstname', 'u.lastname');
-            $where .= ' AND (' . $DB->sql_like('log.other', ':searchkey', false, false)
+            $where .= ' AND (' . $DB->sql_like('log.nodekey', ':searchkey', false, false)
                 . ' OR ' . $DB->sql_like($fullname, ':searchname', false, false) . ')';
-            // The node key is the value of "nodekey" in the JSON of the field other.
-            $params['searchkey'] = '%"nodekey":"%' . $DB->sql_like_escape($search) . '%';
-            $params['searchname'] = '%' . $DB->sql_like_escape($search) . '%';
+            $params['searchkey'] = $params['searchname'] = '%' . $DB->sql_like_escape($search) . '%';
         }
 
         $first = self::day_start($datefrom);
@@ -184,40 +175,28 @@ final class activity {
      * @return array
      */
     private static function export_row(\stdClass $record, array $existing): array {
-        $other = \logstore_standard\log\store::decode_other($record->other);
-        $other = is_array($other) ? $other : [];
-        $action = in_array($record->action, self::ACTIONS, true) ? $record->action : '';
-        $node = $existing[(int)$record->objectid] ?? null;
+        $action = $record->action;
+        $node = $existing[(int)$record->nodeid] ?? null;
         $editurl = '';
         if ($node && $action !== 'deleted') {
             $editurl = (new \moodle_url('/local/extendednav/edit.php', ['id' => $node->id, 'menu' => $node->menu]))->out(false);
         }
         $hasuser = (int)$record->userid > 0 && $record->firstname !== null;
         // What the change did, field by field; the events of the versions before 2.0 did not keep it.
-        $changes = \local_extendednav\local\node\changes::describe(is_array($other['changes'] ?? null) ? $other['changes'] : []);
+        $changes = \local_extendednav\local\node\changes::describe((array)json_decode((string)$record->changes, true));
         return [
             'id' => (int)$record->id,
             'time' => userdate((int)$record->timecreated, get_string('strftimedatetimeshort', 'core_langconfig')),
             'user' => $hasuser ? fullname($record) : '',
             'userurl' => $hasuser ? (new \moodle_url('/user/profile.php', ['id' => $record->userid]))->out(false) : '',
             'action' => $action,
-            'actionlabel' => $action !== '' ? get_string('action_' . $action, 'local_extendednav') : s($record->action),
+            'actionlabel' => get_string('action_' . $action, 'local_extendednav'),
             'tone' => self::TONES[$action] ?? 'secondary',
-            'nodekey' => clean_param((string)($other['nodekey'] ?? ''), PARAM_ALPHANUMEXT),
+            'nodekey' => clean_param($record->nodekey, PARAM_ALPHANUMEXT),
             'editurl' => $editurl,
             'ip' => (string)($record->ip ?? ''),
             'changes' => $changes,
             'changedfields' => implode(', ', array_column($changes, 'field')),
         ];
-    }
-
-    /**
-     * Whether the standard log records the events, so the log can have rows.
-     *
-     * @return bool
-     */
-    public static function standard_log_enabled(): bool {
-        $stores = explode(',', (string)get_config('tool_log', 'enabled_stores'));
-        return in_array('logstore_standard', $stores, true);
     }
 }

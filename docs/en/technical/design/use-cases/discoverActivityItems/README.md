@@ -18,7 +18,7 @@ sourceOfTruth: code
 | Analysis class | Design class | Notes |
 | --- | --- | --- |
 | DiscoverTask | `local_extendednav\task\discover_nodes` | Scheduled task, once a day at 03:00 (random minute). |
-| FindItemsButton | `local_extendednav_discover_nodes` (web service), `amd/src/manage.js` | 30 activities, 8 seconds at most. |
+| FindItemsButton | `local_extendednav_discover_nodes` (web service), `amd/src/manage/index.js` | 30 activities, 8 seconds at most. |
 | Discovery | `local_extendednav\local\navigation\discovery` | `kind()`, `all()`, `nodes_of()`. |
 | ActivityNavigation | `local_extendednav\menu\activity` | Key `mod_<module>`; items in the setting `nativenodes_mod_<module>`. |
 | Node | table `local_extendednav` | A row created by `base::sync_native_nodes`. |

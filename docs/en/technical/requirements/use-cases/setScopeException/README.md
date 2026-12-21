@@ -41,7 +41,7 @@ A category, a course or an activity sometimes needs another order, other names o
 
 ## Postconditions
 
-- Success: the category or the course has its own rows, and its pages show them.
+- Success: the category or the course has rows for what it changes, and its pages show them.
 - Failure: the scope keeps following the site.
 
 ## Main flow
@@ -50,8 +50,9 @@ A category, a course or an activity sometimes needs another order, other names o
 | --- | --- | --- |
 | 1 | Opens **Applies to** and searches for a category, a course or an activity. | Lists the scopes that have changes and the ones the search finds. |
 | 2 | Chooses the scope. | Lists what its pages show: the nodes of the site and the ones it inherits, marked as exception or inherited. |
-| 3 | Hides, moves or edits a node. | Makes a row of the scope as a copy of the node it replaces, if it has none, and changes it. |
-| 4 | Goes back to the site for a node. | Deletes the row of the scope, and the node is the one of the site again. |
+| 3 | Hides, moves or edits a node. | Keeps in a row of the scope only what changes: the node when it is hidden or edited, the places of the nodes when one is moved. A node left as the one inherited keeps no row. |
+| 4 | Goes back to the site for a node. | Takes away what the scope changes in the node, which is the one of the site again, in its place. |
+| 5 | Goes back to the inherited order. | Takes away the places the scope sets, and keeps what it changes in each node. |
 
 ## Alternative flows
 
@@ -67,9 +68,11 @@ A category, a course or an activity sometimes needs another order, other names o
 | ID | Rule |
 | --- | --- |
 | RN-012 | The nearest scope to a page wins for each node: the course, then the categories around it, then the site. |
-| RN-013 | When a scope changes the order of any node, it sets the order of its whole navigation. |
+| RN-013 | When a scope moves any node, it sets the order of its whole navigation and nothing else: the nodes it does not change keep following what is around it. |
 | RN-014 | Deleting a node of the site deletes its exceptions. |
 | RN-036 | In a category, a course or an activity each kind of change has its own capability; a user holds only the ones to arrange their own page. |
+| RN-039 | A node of a scope equal to the one it inherits is not an exception and keeps no row. |
+| RN-040 | Deleting a category, a course or an activity deletes its exceptions and the ones of everything inside it; resetting a course keeps them. |
 
 ## Specification
 

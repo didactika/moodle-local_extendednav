@@ -4,7 +4,7 @@ skinparam linetype polyline
 skinparam responseMessageBelowArrow true
 
 actor "Administrator" as p0
-participant "manage.js" as p1
+participant "manage/index.js" as p1
 participant "get_nodes / change_nodes" as p2
 participant "nodes / manager" as p3
 database "local_extendednav" as p4
