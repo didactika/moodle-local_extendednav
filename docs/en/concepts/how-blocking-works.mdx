@@ -23,11 +23,14 @@ When all of them are blocked for the user, they see a page that explains that th
 - An item of Moodle in the navigation of a course, an activity or a category blocks its page in each of them: with **Participants** blocked for the whole site, the list of participants is blocked in every course, except the ones with an exception for that item.
 - A URL with query parameters only blocks the pages that have those parameters: `/course/view.php?id=5` blocks course 5, not course 6.
 - External URLs are never blocked.
-- Site administrators are never blocked, even when the item is hidden from administrators too. The pages of the administration, of login and of this plugin are never blocked either.
+- Site administrators are never blocked, even when the item is hidden from administrators too. The pages of the administration, of login and of this plugin are never blocked either, nor are the logs of an activity: Moodle opens them with the address of the logs of its course. Their items do not offer **Block URL access**.
+- Blocking applies to the pages that open in the browser with the header of the site: it shapes the navigation and does not replace permissions. The Moodle app, web services and file downloads are not blocked.
 
 ## Blocking in a category, a course or an activity
 
-An [exception](page:guides/exceptions) blocks pages too, with two limits:
+An [exception](page:guides/exceptions) keeps its own copy of each item it changes, which replaces the one of the site inside its category, course or activity. An item hidden there without **Block URL access** opens its page there, even when the site blocks it. Changing only its name keeps the blocking: the form starts from what the item has in the site.
+
+An exception blocks pages too, with two limits:
 
 - It blocks only the pages inside its own category, course or activity. A teacher who blocks **Participants** in a course blocks it in that course, and cannot block the Dashboard or a page of another course.
 - A node added in a course does not open a page that the site blocks. To open that page in the course, change there the item that blocks it.
