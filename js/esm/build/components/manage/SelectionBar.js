@@ -1,0 +1,7 @@
+import{ACTIONS as l}from"../../lib/nodes";import{useText as m}from"../../text";import i from"../common/Icon";import{jsx as t,jsxs as c}from"react/jsx-runtime";/**
+ * The bar that floats over the page while some nodes are selected, with the actions that at least one of them allows.
+ *
+ * @module     local_extendednav/components/manage/SelectionBar
+ * @copyright  2026 Didactika.org
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */const p=["show","hide","delete"];function b({rows:o,labels:r,onAction:s,onClear:d}){const n=m();return t("div",{className:"card","data-region":"floatbar",role:"region","aria-label":n("selection"),hidden:o.length===0,children:c("div",{className:"d-flex flex-wrap align-items-center gap-3 px-3 py-2",children:[t("span",{className:"fw-bold",role:"status","data-region":"selectedcount",children:o.length>0&&n("selected_count",o.length)}),t("div",{className:"d-flex flex-wrap gap-2 ms-auto",children:p.filter(e=>o.some(a=>a[l[e].allowed])).map(e=>c("button",{type:"button",className:`btn btn-outline-${l[e].tone} btn-sm`,"data-action":`bulk${e}`,onClick:a=>s(e,a.currentTarget),children:[t(i,{name:l[e].icon})," ",r[e]]},e))}),t("button",{type:"button",className:"btn btn-link btn-icon btn-sm","data-action":"clearselection",title:n("moodle:clear"),"aria-label":n("moodle:clear"),onClick:d,children:t(i,{name:"e/cancel"})})]})})}export{b as default};

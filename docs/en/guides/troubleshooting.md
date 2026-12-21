@@ -17,4 +17,5 @@ order: 70
 | A tab of the site administration does not show | Moodle shows a tab only once it holds a page. Open it in the list and add its pages; a tab that holds pages only shows them in a section of its own. Drag the tab up if it is in **More** |
 | A submenu does not appear in the primary navigation | It needs at least one link visible to the user inside it |
 | A user does not find **Arrange my preferences** | The user lacks `local/extendednav:personalise`, or the Preferences navigation is turned off |
-| The activity log is not cleaned | The clean-up is off, or it keeps no time; the task runs once a day and, on a large log, goes on in the next runs |
+| The activity log is not cleaned | The clean-up is off, or it keeps no time; the task runs once a day |
+| The activity log says that earlier changes are still being copied | A task copies them after an upgrade, a part in each run of cron; if it does not end, check that cron runs |

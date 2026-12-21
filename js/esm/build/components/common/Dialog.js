@@ -1,0 +1,7 @@
+import{useEffect as m,useRef as p,useState as v}from"react";import{createPortal as u}from"react-dom";import f from"@moodle/lms/core/pending";import{loadModule as y}from"../../moodle";import{Fragment as R,jsxs as h}from"react/jsx-runtime";/**
+ * A dialog of Moodle with what React draws inside it. Moodle opens and closes it, keeps the focus in it and gives it back.
+ *
+ * @module     local_extendednav/components/common/Dialog
+ * @copyright  2026 Didactika.org
+ * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */const E="modal:hidden",P=t=>{const n=document.createElement("span");return n.textContent=t,n.innerHTML},l=(t,n)=>t.getRoot()[0].querySelector(`[data-region="${n}"]`);function w({title:t,children:n,footer:d,trigger:i,onClose:c}){const[e,g]=v(null),s=p(c);s.current=c;const a=d!==void 0;return m(()=>{let o=null,r=!1;const M=new f("local_extendednav/dialog:create");return(async()=>{if(o=await(await y("core/modal")).create({title:P(t),body:"",...a?{footer:""}:{},returnElement:i}),r){o.destroy();return}o.getRoot().on(E,()=>{r||s.current()}),g(o)})().finally(()=>M.resolve()),()=>{r=!0,o?.destroy()}},[t,a,i]),m(()=>{if(!e)return;const o=new f("local_extendednav/dialog:open");(async()=>{await e.show(),l(e,"footer").querySelector('[data-action="cancel"]')?.focus()})().finally(()=>o.resolve())},[e]),e&&h(R,{children:[u(n,l(e,"body")),a&&u(d,l(e,"footer"))]})}export{w as default};

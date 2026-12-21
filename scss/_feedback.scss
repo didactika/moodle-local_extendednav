@@ -60,7 +60,7 @@
             min-width: 0;
             height: 1.5rem;
             padding: 0;
-            border-radius: 50%;
+            border-radius: var(--dd-radius-sm);
             background-color: transparent;
             color: var(--dd-muted);
             font-size: 0.75rem;
@@ -164,11 +164,16 @@
         height: 1.75rem;
         padding: 0;
         border: 0;
-        border-radius: 50%;
+        border-radius: var(--dd-radius-sm);
         background-color: transparent;
         color: var(--dd-primary-ink);
         transform: translateY(-50%);
         transition: background-color var(--dd-ease);
+
+        // Bootstrap underlines a link button under the pointer, and this one holds only an icon.
+        &.btn-link {
+            text-decoration: none;
+        }
 
         & .icon {
             width: 0.875rem;
@@ -187,7 +192,7 @@
         }
     }
 
-    // A button that holds only an icon is a circle as wide as it is tall.
+    // A button that holds only an icon is a rounded square as wide as it is tall: the circle is for people.
     & .btn-icon {
         display: inline-flex;
         align-items: center;
@@ -196,74 +201,137 @@
         width: var(--dd-h);
         height: var(--dd-h);
         padding: 0;
-        border-radius: 50%;
+        border-radius: var(--dd-radius);
+        font-size: 1rem;
 
         &.btn-sm {
             width: var(--dd-h-sm);
             height: var(--dd-h-sm);
+            border-radius: var(--dd-radius-sm);
         }
 
+        // The icon takes the size of its button: 1rem, as every icon of Moodle, and less in the arrows of a pager. One wider than
+        // that, such as the eye, goes out of its box by both sides and stays in the middle.
         & .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1em;
+            height: 1em;
             margin: 0;
+            font-size: inherit;
+            line-height: 1;
+
+            &::before {
+                flex: none;
+            }
         }
     }
 
-    // The quick actions of a row: each in the colour of what it does, on a soft tint of it, so they are told apart at a
-    // glance. They keep their place in every row; the ones a row does not allow are there, faded, and do nothing.
+    // A plain icon button, such as the one that clears the filters or the handle of a row, is grey and only takes a tint under
+    // the pointer.
     & .btn-link.btn-icon {
-        --dd-c: var(--dd-muted);
         background-color: transparent;
-        color: var(--dd-c);
+        color: var(--dd-muted);
         text-decoration: none;
-        transition: background-color var(--dd-ease), color var(--dd-ease), opacity var(--dd-ease), transform var(--dd-ease);
+        transition: background-color var(--dd-ease), color var(--dd-ease);
 
-        &.text-primary {
-            --dd-c: var(--dd-primary);
-        }
-
-        // An action in the colour of the text, such as hiding a node: the ink, never the muted grey of a disabled button.
-        &.text-body {
-            --dd-c: var(--dd-ink);
-        }
-
-        &.text-info {
-            --dd-c: var(--dd-info);
-        }
-
-        &.text-success {
-            --dd-c: var(--dd-success);
-        }
-
-        &.text-warning {
-            --dd-c: color-mix(in srgb, var(--dd-warning) 70%, var(--dd-ink));
-        }
-
-        &.text-danger {
-            --dd-c: var(--dd-danger);
-        }
-
-        &:not(.disabled, :disabled) {
-            background-color: color-mix(in srgb, var(--dd-c) 9%, var(--dd-surface));
-        }
-
-        &:not(.disabled, :disabled):hover,
-        &:not(.disabled, :disabled):focus-visible {
+        &:not(:disabled):is(:hover, :focus-visible) {
             outline: 0;
-            background-color: color-mix(in srgb, var(--dd-c) 18%, var(--dd-surface));
-            color: color-mix(in srgb, var(--dd-c) 80%, var(--dd-ink));
-            transform: translateY(-1px);
+            background-color: var(--dd-surface-3);
+            color: var(--dd-ink);
         }
 
         &:focus-visible {
             box-shadow: 0 0 0 3px var(--dd-ring);
         }
+    }
 
-        &.disabled,
+    // A tonal button is a soft tint of the colour of its role with its icon in a dark shade of it, as the quick actions of a row.
+    // Every row has the same ones in the same place; the ones a row does not allow are grey, so they are told apart from the
+    // ones beside them, and do nothing.
+    & .btn.btn-tonal {
+        border-color: transparent;
+        background-color: var(--dd-c-soft);
+        box-shadow: none;
+        color: var(--dd-c-ink);
+        transition: background-color var(--dd-ease), color var(--dd-ease), box-shadow var(--dd-ease);
+
+        &:not(:disabled):is(:hover, :focus, :active) {
+            border-color: transparent;
+            background-color: var(--dd-c-soft-2);
+            color: var(--dd-c-ink);
+        }
+
+        &:focus-visible {
+            outline: 0;
+            box-shadow: 0 0 0 3px var(--dd-ring);
+        }
+
         &:disabled {
+            background-color: var(--dd-surface-3);
             color: var(--dd-muted);
-            opacity: 0.35;
-            cursor: not-allowed;
-            pointer-events: auto;
+        }
+    }
+
+    // What cannot act says so under the pointer, which Bootstrap lets pass through a disabled button.
+    & .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+        pointer-events: auto;
+    }
+
+    // Nor does it take the tint of the pointer.
+    & .btn:is([class*="btn-outline-"], .btn-link):disabled {
+        background-color: transparent;
+    }
+
+    // What can be done with the whole of a navigation: the words in the colour of the text, inside a light line, so the colour of
+    // each icon and the filled button at the end are what stands out.
+    & [data-region="head"] [data-region="actions"] .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: var(--dd-h);
+        padding: 0.3125rem 1rem;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        white-space: nowrap;
+
+        & .icon {
+            width: auto;
+            min-width: 1em;
+            margin: 0;
+            font-size: 1em;
+        }
+
+        &.dropdown-toggle::after {
+            margin: 0;
+        }
+
+        &.btn-outline-secondary {
+            border-color: color-mix(in srgb, var(--dd-ink) 20%, var(--dd-surface));
+            background-color: transparent;
+            color: var(--dd-ink);
+
+            &:not(:disabled):is(:hover, :focus, :active, [aria-expanded="true"]) {
+                border-color: var(--dd-line);
+                background-color: var(--dd-c-soft);
+                color: var(--dd-ink);
+            }
+        }
+    }
+
+    // The arrows of a pager: a quiet line with a small icon in the colour of the text.
+    & [data-region="foot"] .btn.btn-icon {
+        font-size: 0.8125rem;
+        border-color: color-mix(in srgb, var(--dd-ink) 55%, var(--dd-surface));
+        background-color: transparent;
+        color: var(--dd-c-ink);
+
+        &:not(:disabled):is(:hover, :focus, :active) {
+            background-color: var(--dd-c-soft);
         }
     }
 
@@ -487,6 +555,12 @@
     padding-top: 0.125rem;
     padding-bottom: 0.125rem;
     font-size: 0.875rem;
+}
+
+// With the drawer of the blocks open, Moodle moves its floating buttons beside it, over the end of the pager: in the pages with a
+// list, they go to the free room between the card and the blocks.
+#page.show-drawer-right:has(.len [data-region="foot"]) :is(.btn-footer-popover, .btn-footer-communication) {
+    margin-right: -1.75rem;
 }
 
 // The badges of Bootstrap, soft: the status of a row, in the colour of its meaning and in words, on a tint of it; a badge with a

@@ -20,6 +20,8 @@ use core_external\external_api;
 use local_extendednav\local\listing\activity;
 use local_extendednav\local\node\manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\external\get_activity::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\listing\activity::class)]
 /**
  * Tests for the activity log of a navigation.
  *
@@ -32,15 +34,14 @@ use local_extendednav\local\node\manager;
  */
 final class get_activity_test extends \advanced_testcase {
     /**
-     * Records the changes of two nodes of the primary navigation and one of the user menu in the standard log.
+     * Records the changes of two nodes of the primary navigation and one of the user menu.
      *
      * @return \stdClass The node of the primary navigation that is changed and then deleted.
      */
     private function prepare(): \stdClass {
         $this->resetAfterTest();
-        $this->preventResetByRollback();
-        set_config('enabled_stores', 'logstore_standard', 'tool_log');
-        set_config('buffersize', 0, 'logstore_standard');
+        // The plugin keeps its own log: the one of Moodle may be off.
+        set_config('enabled_stores', '', 'tool_log');
         get_log_manager(true);
         $this->setAdminUser();
 
@@ -95,6 +96,7 @@ final class get_activity_test extends \advanced_testcase {
 
         $page = get_activity::execute('primary', '', '', '', '', 'desc', 1, 2);
         $this->assertCount(1, $page['rows']);
+        $this->assertCount(3, get_activity::execute('primary', '', '', '', '', 'desc', 0, 0)['rows'], 'Every row at once.');
     }
 
     /**

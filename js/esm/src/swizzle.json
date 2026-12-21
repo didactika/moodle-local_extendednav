@@ -1,0 +1,102 @@
+{
+  "ActivityLog": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/activity/ChangesDialog": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/activity/DateMenu": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/CheckMenu": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/ConfirmDialog": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/Dialog": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/EmptyState": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/ErrorState": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/Icon": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/ListCard": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/Menu": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/Origins": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/Pager": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/Screen": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/SearchBox": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/common/Toolbar": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/manage/Head": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/manage/LevelPath": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/manage/NodeRows": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/manage/RestrictionsDialog": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "components/manage/SelectionBar": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "Exceptions": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "Kinds": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "ManageNodes": {
+    "eject": "risky",
+    "wrap": "risky"
+  },
+  "Status": {
+    "eject": "risky",
+    "wrap": "risky"
+  }
+}

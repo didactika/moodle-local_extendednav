@@ -16,6 +16,8 @@
 
 namespace local_extendednav\local\node;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\node\availability::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\node\access::class)]
 /**
  * Tests for the conditions of a node, written with Moodle's Restrict access.
  *

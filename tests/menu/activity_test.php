@@ -21,6 +21,11 @@ use local_extendednav\local\navigation\discovery;
 use local_extendednav\local\node\repository;
 use local_extendednav\menu_manager;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\menu\activity::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\menu\secondary::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\navigation\discovery::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\local\navigation\context_scope::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_extendednav\task\split_activity_navigation::class)]
 /**
  * Tests for the navigation of each kind of activity: its key, the items found in the activities, the pages that change it
  * and the change from the single navigation of the activities of the versions before 2.0.

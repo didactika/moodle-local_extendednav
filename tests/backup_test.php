@@ -16,6 +16,9 @@
 
 namespace local_extendednav;
 
+use local_extendednav\local\listing\nodes;
+use local_extendednav\local\node\manager;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
@@ -38,9 +41,10 @@ final class backup_test extends \advanced_testcase {
      * Backs a course up and restores it as a new one.
      *
      * @param \stdClass $course The course.
+     * @param bool $asbefore Whether the backup is as the versions up to 2.1.0 made them, which did not say what a node inherits.
      * @return int The context of the new course.
      */
-    private function backup_and_restore(\stdClass $course): int {
+    private function backup_and_restore(\stdClass $course, bool $asbefore = false): int {
         global $USER;
 
         $bc = new \backup_controller(
@@ -54,6 +58,12 @@ final class backup_test extends \advanced_testcase {
         $folder = $bc->get_backupid();
         $bc->execute_plan();
         $bc->destroy();
+        if ($asbefore) {
+            $file = make_backup_temp_directory($folder) . '/course/course.xml';
+            $xml = preg_replace('~\s*<inherits>.*</inherits>~', '', file_get_contents($file), -1, $count);
+            $this->assertGreaterThan(0, $count);
+            file_put_contents($file, $xml);
+        }
 
         $newid = \restore_dbops::create_new_course('Restored', 'restored' . random_string(4), $course->category);
         $rc = new \restore_controller(
@@ -95,5 +105,58 @@ final class backup_test extends \advanced_testcase {
         set_config('restore_navigation', 0, 'local_extendednav');
         $restored = $this->backup_and_restore($course);
         $this->assertFalse($DB->record_exists('local_extendednav', ['contextid' => $restored]), 'The restore leaves them out.');
+    }
+
+    /**
+     * The order of a course travels with its backup, and the nodes it only moves keep following the site.
+     */
+    public function test_the_order_travels_with_the_backup(): void {
+        global $CFG;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $CFG->keeptempdirectoriesonbackup = true;
+        $seen = [];
+        foreach (['one', 'two', 'three'] as $key) {
+            $seen[$key] = (object)['text' => ucfirst($key), 'action' => '/' . $key . '/'];
+        }
+        menu_manager::get_menu('course')->record_seen($seen);
+        $course = $this->getDataGenerator()->create_course();
+        $contextid = (int)\context_course::instance($course->id)->id;
+        manager::move('course', $contextid, 'three', -1);
+        manager::set_visibility('course', $contextid, ['two'], 0);
+
+        $restored = $this->backup_and_restore($course);
+
+        $nodes = nodes::get_scope_nodes('course', $restored);
+        $this->assertSame(['one', 'three', 'two'], array_keys($nodes));
+        $this->assertSame(0, (int)$nodes['two']->visibility);
+        $this->assertSame(0, (int)$nodes['one']->contextid, 'A node only moved is the one of the site.');
+    }
+
+    /**
+     * A backup of an earlier version holds a copy of every node of a course that moved one: the copies equal to the nodes of the
+     * site only keep their place.
+     */
+    public function test_a_backup_of_before_brings_no_copies(): void {
+        global $CFG, $DB;
+
+        $this->resetAfterTest();
+        $this->setAdminUser();
+        $CFG->keeptempdirectoriesonbackup = true;
+        menu_manager::get_menu('course')->record_seen([
+            'one' => (object)['text' => 'One', 'action' => '/one/'],
+            'two' => (object)['text' => 'Two', 'action' => '/two/'],
+        ]);
+        $course = $this->getDataGenerator()->create_course();
+        $contextid = (int)\context_course::instance($course->id)->id;
+        manager::move('course', $contextid, 'two', -1);
+
+        $restored = $this->backup_and_restore($course, true);
+
+        $nodes = nodes::get_scope_nodes('course', $restored);
+        $this->assertSame(['two', 'one'], array_keys($nodes));
+        $this->assertSame(0, (int)$nodes['one']->contextid);
+        $this->assertSame(2, $DB->count_records('local_extendednav', ['contextid' => $restored, 'inherits' => 1]));
     }
 }

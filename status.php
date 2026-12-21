@@ -24,6 +24,7 @@
  */
 
 use local_extendednav\menu_manager;
+use local_extendednav\output\screen;
 
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
@@ -31,6 +32,6 @@ require_once($CFG->libdir . '/adminlib.php');
 admin_externalpage_setup('local_extendednav_status');
 
 echo $OUTPUT->header();
-echo $OUTPUT->render_from_template('local_extendednav/status/page', menu_manager::get_status_context());
-$PAGE->requires->js_call_amd('local_extendednav/status', 'init', ['[data-region="status"]']);
+echo $OUTPUT->heading(get_string('status_page', 'local_extendednav'));
+echo (new screen('Status', menu_manager::get_status_context(), ['region' => 'status']))->render();
 echo $OUTPUT->footer();
