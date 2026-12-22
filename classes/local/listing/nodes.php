@@ -368,7 +368,8 @@ class nodes {
         if (!empty($langs)) {
             $restrict('flag_langs', get_string('visibility_langs_line', 'local_extendednav', implode(', ', $langs)));
         }
-        if (!empty($node->blockaccess) && $visibility !== access::VISIBILITY_ALL) {
+        $blocked = \local_extendednav\local\navigation\access_guard::blocks_page($node);
+        if ($blocked) {
             $restrict('badge_blocked', get_string('badge_blocked_detail', 'local_extendednav'));
         }
         if (!empty($node->hideadmins) && $visibility !== access::VISIBILITY_ALL) {
@@ -420,7 +421,7 @@ class nodes {
             'langs' => implode(', ', $langs),
             'parentkey' => (string)($node->parentkey ?? ''),
             'child' => !empty($node->parentkey),
-            'blocked' => !empty($node->blockaccess) && $visibility !== access::VISIBILITY_ALL,
+            'blocked' => $blocked,
             // Only a node with an address of the site can block it: a submenu, a section or an external link has none.
             'blockable' => !empty(\local_extendednav\local\navigation\access_guard::get_node_paths($node)),
             // A node of Moodle that Moodle does not add right now, for example because it is turned off.
@@ -482,7 +483,7 @@ class nodes {
         if (!empty(access::split_list($node->langs ?? ''))) {
             $kinds[] = 'langs';
         }
-        if (!empty($node->blockaccess) && $visibility !== access::VISIBILITY_ALL) {
+        if (\local_extendednav\local\navigation\access_guard::blocks_page($node)) {
             $kinds[] = 'blocked';
         }
         if (!empty($node->hideadmins) && $visibility !== access::VISIBILITY_ALL) {

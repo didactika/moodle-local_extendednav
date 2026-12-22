@@ -279,6 +279,44 @@ final class access_guard_test extends \advanced_testcase {
     }
 
     /**
+     * The pages that are never blocked and the logs of an activity cannot be blocked: a node of them is saved without blocking,
+     * and one saved before blocks nothing.
+     */
+    public function test_pages_that_cannot_be_blocked(): void {
+        global $DB;
+
+        $this->assertFalse(access_guard::can_block('/admin/roles/permissions.php?contextid=5'));
+        $this->assertFalse(access_guard::can_block('/local/extendednav/manage.php'));
+        $this->assertFalse(access_guard::can_block('/report/log/index.php?chooselog=1&id=2&modid=7'));
+        $this->assertFalse(access_guard::can_block('/report/log/?id=2&modid=7'));
+        $this->assertTrue(access_guard::can_block('/report/log/index.php?id=2'), 'The logs of a course.');
+        $this->assertTrue(access_guard::can_block('/user/index.php?id=2'));
+
+        $logs = ['nodekey' => 'logs', 'title' => 'Logs', 'url' => '/report/log/index.php?id=2&modid=7', 'visibility' => 0,
+            'blockaccess' => 1];
+        $this->assertSame(0, manager::prepare($logs, 'primary')->blockaccess);
+        $permissions = ['url' => '/admin/roles/permissions.php?contextid=5'] + $logs;
+        $this->assertSame(0, manager::prepare($permissions, 'primary')->blockaccess);
+
+        // Saved before these pages were known.
+        foreach ([$logs, ['nodekey' => 'perms'] + $permissions] as $data) {
+            $id = $this->navgenerator->create_node($data)->id;
+            $DB->set_field('local_extendednav', 'blockaccess', 1, ['id' => $id]);
+        }
+        repository::purge();
+        $node = $DB->get_record('local_extendednav', ['id' => $id]);
+        $this->assertSame([], access_guard::get_node_paths($node));
+        $this->assertFalse(access_guard::blocks_page($node));
+        $this->assertSame([], repository::count_blocking(), 'Neither counts as blocking.');
+        $user = (int)$this->teacher->id;
+        $this->assertNull(access_guard::evaluate('/report/log/index.php?id=2&modid=7', $user));
+
+        $this->navgenerator->create_node(['nodekey' => 'courselogs', 'url' => '/report/log/index.php?id=2'] + $logs);
+        $this->assertSame(['primary' => 1], repository::count_blocking());
+        $this->assertSame('/my/', access_guard::evaluate('/report/log/index.php?id=2', $user));
+    }
+
+    /**
      * A custom home page configured as a URL is also a fallback.
      */
     public function test_custom_default_home_page_is_a_fallback(): void {

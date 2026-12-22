@@ -50,7 +50,7 @@ $string['badge_unavailable_help'] = 'O Moodle não está a adicionar este item n
 $string['blockaccess'] = 'Bloquear o acesso por URL';
 $string['blockaccess_help'] = 'Quando assinalado, os utilizadores que não podem ver este item também são afastados do seu URL: se o abrirem diretamente, são enviados para o Painel do utilizador, depois para a Página inicial do site, depois para Minhas disciplinas e depois para a página inicial predefinida, consoante a que lhes for permitida. Se nenhuma destas páginas for permitida, veem uma página que explica que a página não está disponível.
 
-Só podem ser bloqueados URL deste site. Os idiomas nunca afetam o bloqueio e os administradores do site nunca são bloqueados.
+Só podem ser bloqueados URL deste site. As páginas da administração, de autenticação e deste plugin nunca são bloqueadas, tal como os registos de uma atividade, que o Moodle abre com o endereço dos registos da sua disciplina: para elas esta opção não é oferecida. Os idiomas nunca afetam o bloqueio e os administradores do site nunca são bloqueados.
 
 O bloqueio só se aplica às páginas que mostram o cabeçalho do site, pelo que molda a navegação; não substitui as permissões.';
 $string['blocked'] = 'URL bloqueado';
@@ -247,7 +247,7 @@ $string['hide_node_named'] = 'Ocultar {$a}';
 $string['hide_nodes_admins'] = 'Ocultar também aos administradores';
 $string['hide_nodes_admins_help'] = 'Caso contrário, os administradores do site continuam a ver estes nós, assinalados para indicar que as restantes pessoas não os veem.';
 $string['hide_nodes_block'] = 'Bloquear também o URL';
-$string['hide_nodes_block_help'] = 'Quem não vir estes elementos também não poderá abrir os seus URL, mesmo escrevendo-os. Um URL de outro site nunca é bloqueado.';
+$string['hide_nodes_block_help'] = 'Quem não vir estes elementos também não poderá abrir os seus URL, mesmo escrevendo-os. Um URL de outro site, as páginas da administração, de autenticação e deste plugin e os registos de uma atividade nunca são bloqueados.';
 $string['hide_nodes_text'] = 'Os nós ficam ocultos para todas as pessoas que os viam. Pode voltar a mostrá-los a qualquer momento.';
 $string['hide_nodes_title'] = 'Ocultar {$a}?';
 $string['hide_selected'] = 'Ocultar';
