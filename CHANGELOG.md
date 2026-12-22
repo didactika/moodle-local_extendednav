@@ -13,6 +13,10 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 
 ## [Unreleased]
 
+### Fixed
+
+- Block URL access is no longer offered for the pages that are never blocked, and an item saved with it there no longer shows the badge URL blocked nor asks before its navigation is turned off: the pages of the administration, of login and of this plugin, and the logs of an activity, which Moodle opens with the address of the logs of its course.
+
 ## [2.2.0-m503] - 2026-12-17
 
 ### Added
