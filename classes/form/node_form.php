@@ -280,9 +280,11 @@ class node_form extends \moodleform {
         }
 
         // The pages of the administration are never blocked: Moodle checks their capabilities. Only a node with an address of the
-        // site can block it: a submenu or a section has none, and neither has an item of the preferences whose address is not
-        // typed here and that Moodle draws without one.
-        $fixedurl = $isprefs && ($isnative || self::is_section($menu, $current));
+        // site that can be blocked offers it: a submenu or a section has none, and neither has an item of the preferences whose
+        // address is not typed here and that Moodle draws without one. The script checks an address as it is typed; one that
+        // cannot be changed here is checked now.
+        $fixedurl = $isprefs && ($isnative || self::is_section($menu, $current))
+            || in_array('url', $this->_customdata['locked'] ?? [], true);
         $blockable = !$fixedurl
             || ($current !== null && !empty(access_guard::get_node_paths((object)((array)$current + ['menu' => $menukey]))));
         if (!$istree && $blockable) {
@@ -415,6 +417,7 @@ class node_form extends \moodleform {
             'requiredHtml' => $required,
             'wwwroot' => (new \moodle_url('/'))->out(false),
             'currentKey' => $currentkey,
+            'unblockable' => access_guard::get_unblockable(),
         ];
         // The fields of the changes the user may not make in this category, course, activity or page of their own are not shown:
         // they keep their value, and a field that does nothing for the user only gets in the way.

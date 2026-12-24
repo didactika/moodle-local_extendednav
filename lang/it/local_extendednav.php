@@ -50,7 +50,7 @@ $string['badge_unavailable_help'] = 'Moodle non aggiunge questo elemento in ques
 $string['blockaccess'] = 'Blocca l’accesso tramite URL';
 $string['blockaccess_help'] = 'Quando è selezionato, gli utenti che non possono vedere questo elemento vengono tenuti lontani anche dal suo URL: se lo aprono direttamente, vengono indirizzati alla Dashboard, poi alla Home del sito, poi a I miei corsi, poi alla pagina iniziale predefinita, a seconda di quella che è loro consentita. Se nessuna di queste pagine è consentita, vedono una pagina che spiega che la pagina non è disponibile.
 
-Si possono bloccare solo gli URL di questo sito. Le lingue non influiscono mai sul blocco e gli amministratori del sito non vengono mai bloccati.
+Si possono bloccare solo gli URL di questo sito. Le pagine dell’amministrazione, del login e di questo plugin non vengono mai bloccate, né i log di un’attività, che Moodle apre con l’indirizzo dei log del suo corso: per loro questa opzione non è proposta. Le lingue non influiscono mai sul blocco e gli amministratori del sito non vengono mai bloccati.
 
 Il blocco si applica solo alle pagine che mostrano l’intestazione del sito, quindi dà forma alla navigazione; non sostituisce i permessi.';
 $string['blocked'] = 'URL bloccato';
@@ -246,7 +246,7 @@ $string['hide_node_named'] = 'Nascondi {$a}';
 $string['hide_nodes_admins'] = 'Nascondi anche agli amministratori';
 $string['hide_nodes_admins_help'] = 'Altrimenti gli amministratori del sito continuano a vedere questi nodi, segnalati perché tu sappia che le altre persone non li vedono.';
 $string['hide_nodes_block'] = 'Blocca anche l’URL';
-$string['hide_nodes_block_help'] = 'Chi non vede questi elementi non potrà nemmeno aprirne gli URL, anche digitandoli. Un URL di un altro sito non viene mai bloccato.';
+$string['hide_nodes_block_help'] = 'Chi non vede questi elementi non potrà nemmeno aprirne gli URL, anche digitandoli. Un URL di un altro sito, le pagine dell’amministrazione, del login e di questo plugin e i log di un’attività non vengono mai bloccati.';
 $string['hide_nodes_text'] = 'I nodi vengono nascosti a tutte le persone che li vedevano. Puoi mostrarli di nuovo in qualsiasi momento.';
 $string['hide_nodes_title'] = 'Nascondere {$a}?';
 $string['hide_selected'] = 'Nascondi';

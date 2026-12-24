@@ -50,7 +50,7 @@ $string['badge_unavailable_help'] = 'Moodle is not adding this item right now: i
 $string['blockaccess'] = 'Block URL access';
 $string['blockaccess_help'] = 'When checked, users who cannot see this item are also kept away from its URL: if they open it directly, they are sent to the Dashboard, then the Site home, then My courses, then the default home page, whichever they are allowed. If none of these pages is allowed, they see a page explaining that the page is not available.
 
-Only URLs of this site can be blocked. Languages never affect blocking, and site administrators are never blocked.
+Only URLs of this site can be blocked. The pages of the administration, of login and of this plugin are never blocked, nor are the logs of an activity, which Moodle opens with the address of the logs of its course: this option is not offered for them. Languages never affect blocking, and site administrators are never blocked.
 
 Blocking only applies to pages that show the site header, so it shapes navigation; it does not replace permissions.';
 $string['blocked'] = 'URL blocked';
@@ -246,7 +246,7 @@ $string['hide_node_named'] = 'Hide {$a}';
 $string['hide_nodes_admins'] = 'Hide from administrators too';
 $string['hide_nodes_admins_help'] = 'Otherwise site administrators keep seeing these nodes, marked so you know other people do not.';
 $string['hide_nodes_block'] = 'Block the URL too';
-$string['hide_nodes_block_help'] = 'Whoever does not see these items cannot open their URLs either, even by typing them. A URL of another site is never blocked.';
+$string['hide_nodes_block_help'] = 'Whoever does not see these items cannot open their URLs either, even by typing them. A URL of another site, the pages of the administration, of login and of this plugin, and the logs of an activity are never blocked.';
 $string['hide_nodes_text'] = 'The nodes are hidden from everyone they were shown to. You can show them again at any time.';
 $string['hide_nodes_title'] = 'Hide {$a}?';
 $string['hide_selected'] = 'Hide';

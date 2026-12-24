@@ -19,7 +19,8 @@
  * - For a core node key: shows the core notice, uses the core title and URL as placeholders
  *   and makes title and URL optional.
  * - Warns when the key is already used by another node.
- * - Hides "Block URL access" for external URLs, which cannot be blocked.
+ * - Hides "Block URL access" for the URLs that cannot be blocked: external ones, the pages that are never blocked, and the
+ *   logs of an activity, which Moodle opens with the address of the logs of its course.
  * - Explains that languages have no effect while the node is not visible.
  *
  * @module     local_extendednav/form/node_form
@@ -99,6 +100,34 @@ const isExternal = (value, wwwroot) => {
 };
 
 /**
+ * Whether a page of this site can be blocked, as the server decides it: not the pages under the prefixes that are never
+ * blocked, nor a page whose address has a parameter that the page leaves out of the one it declares.
+ *
+ * @param {String} value URL as typed, of this site.
+ * @param {String} wwwroot Site root URL, with a trailing slash.
+ * @param {Object} unblockable What makes a page impossible to block.
+ * @param {String[]} unblockable.prefixes Paths whose pages are never blocked.
+ * @param {Object} unblockable.params Parameters that a page leaves out of its address, by path.
+ * @returns {Boolean}
+ */
+const canBlock = (value, wwwroot, {prefixes = [], params = {}} = {}) => {
+    let parsed;
+    try {
+        // An address that starts with a slash is a path of the site, wherever the site is installed.
+        parsed = new URL(value.trim().startsWith('/') ? '.' + value.trim() : value.trim(), wwwroot);
+    } catch (error) {
+        return true;
+    }
+    const rootpath = new URL(wwwroot).pathname;
+    let path = '/' + parsed.pathname.slice(rootpath.length);
+    path = path.replace(/\/index\.php$/, '/');
+    if (prefixes.some((prefix) => path.startsWith(prefix))) {
+        return false;
+    }
+    return !(params[path] || []).some((name) => parsed.searchParams.has(name));
+};
+
+/**
  * Hides each section of the form with no field to show, such as Where it goes for a tab or a section, which have no parent:
  * a heading over nothing says nothing. The section comes back as soon as one of its fields does.
  *
@@ -123,12 +152,13 @@ const hideEmptySections = (form) => {
 /**
  * Sets up the form. The form writes in the element nodeformdata, as JSON: the titles and links of the nodes of Moodle by key
  * (placeholders), the keys of the other nodes of the navigation (customKeys), the icon of a required field (requiredHtml), the
- * root of the site (wwwroot) and the key of the node edited, when it cannot be changed (currentKey).
+ * root of the site (wwwroot), the key of the node edited, when it cannot be changed (currentKey), and what makes a page of the
+ * site impossible to block (unblockable).
  */
 export const init = () => {
     // The form writes what the script needs in an element of its own: the keys of a navigation can be hundreds.
     const data = document.querySelector('script[data-region="nodeformdata"]');
-    const {placeholders, customKeys, requiredHtml, wwwroot, currentKey} = JSON.parse(data?.textContent || '{}');
+    const {placeholders, customKeys, requiredHtml, wwwroot, currentKey, unblockable} = JSON.parse(data?.textContent || '{}');
     const form = data ? data.closest('form') : null;
     const title = form ? form.querySelector('input[name="title"]') : null;
     const url = form ? form.querySelector('input[name="url"]:not([type="hidden"])') : null;
@@ -165,14 +195,16 @@ export const init = () => {
         }
     };
 
-    // Only an address of the site can be blocked: none for a node with no address (a submenu, or a link not written yet), and
-    // none for an external link. A node of Moodle with its address left empty keeps the one of Moodle.
+    // Only an address of the site that can be blocked offers it: none for a node with no address (a submenu, or a link not
+    // written yet), none for an external link, and none for a page that is never blocked. A node of Moodle with its address
+    // left empty keeps the one of Moodle.
     const updateBlockAccess = () => {
         if (blockaccessItem && url) {
             const key = (nodekey ? nodekey.value : currentKey).trim();
             const core = Object.prototype.hasOwnProperty.call(placeholders, key) ? placeholders[key] : null;
             const address = url.value.trim() || (core ? core.url : '');
-            blockaccessItem.classList.toggle(HIDDEN_CLASS, address === '' || isExternal(address, wwwroot));
+            blockaccessItem.classList.toggle(HIDDEN_CLASS, address === '' || isExternal(address, wwwroot)
+                || !canBlock(address, wwwroot, unblockable));
         }
     };
 

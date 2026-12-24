@@ -41,6 +41,12 @@ class access_guard {
     /** @var string[] Path prefixes that are never blocked. */
     private const IMMUNE_PREFIXES = ['/admin/', '/login/', '/local/extendednav/'];
 
+    /**
+     * @var string[][] Parameters that a page of Moodle leaves out of the address it declares, by path: a rule that has one of
+     * them never matches the page. The logs of an activity declare the address of the logs of their course.
+     */
+    private const UNSEEN_PARAMS = ['/report/log/' => ['modid']];
+
     /** @var string The fallbacks are blocked for every user. */
     public const FALLBACKS_BLOCKED = 'blocked';
 
@@ -219,20 +225,71 @@ class access_guard {
     /**
      * Returns the site paths a node controls: its own URL or its core URL.
      *
-     * External URLs are never returned, so they never block a page of the site.
+     * External URLs and the pages that cannot be blocked are never returned, so they never block a page of the site.
      *
      * @param \stdClass $node Node record.
      * @return string[] Site paths.
      */
     public static function get_node_paths(\stdClass $node): array {
+        $path = self::get_node_address($node);
+        return $path === null || !self::can_block($path) ? [] : [$path];
+    }
+
+    /**
+     * Whether a node blocks its page: it is marked to, it is hidden from someone, and its page can be blocked. A node of Moodle
+     * whose address is not known yet takes the one of the page where it is drawn, so it blocks.
+     *
+     * @param \stdClass $node Node record.
+     * @return bool
+     */
+    public static function blocks_page(\stdClass $node): bool {
+        if (empty($node->blockaccess) || (int)$node->visibility === access::VISIBILITY_ALL) {
+            return false;
+        }
+        $address = self::get_node_address($node);
+        return $address === null || self::can_block($address);
+    }
+
+    /**
+     * Returns the site path of a node, its own URL or its core URL, whether it can be blocked or not.
+     *
+     * @param \stdClass $node Node record.
+     * @return string|null Null for an external URL, or when the node has none.
+     */
+    public static function get_node_address(\stdClass $node): ?string {
         $url = trim((string)($node->url ?? ''));
         if ($url === '') {
             $menu = menu_manager::get_menu($node->menu);
             $native = $menu ? $menu->get_native_node($node->nodekey) : null;
             $url = $native ? (string)$native->action : '';
         }
-        $path = url_helper::to_site_path($url);
-        return $path === null ? [] : [$path];
+        return url_helper::to_site_path($url);
+    }
+
+    /**
+     * Whether a page of the site can be blocked: the immune pages cannot, nor a page whose address has a parameter that the page
+     * leaves out of the one it declares.
+     *
+     * @param string $sitepath Site path.
+     * @return bool
+     */
+    public static function can_block(string $sitepath): bool {
+        if (self::is_immune($sitepath)) {
+            return false;
+        }
+        parse_str(explode('?', $sitepath, 2)[1] ?? '', $params);
+        $unseen = self::UNSEEN_PARAMS[url_helper::get_path($sitepath)] ?? [];
+        return empty(array_intersect_key($params, array_flip($unseen)));
+    }
+
+    /**
+     * Returns what makes a page of the site impossible to block, for the forms that check a URL as it is typed.
+     *
+     * @return array With keys 'prefixes', the paths whose pages are never blocked, and 'params', the parameters that a page
+     *               leaves out of its address, by path.
+     */
+    public static function get_unblockable(): array {
+        return ['prefixes' => self::IMMUNE_PREFIXES, 'params' => self::UNSEEN_PARAMS];
     }
 
     /**
