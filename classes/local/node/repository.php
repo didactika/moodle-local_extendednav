@@ -16,6 +16,8 @@
 
 namespace local_extendednav\local\node;
 
+use local_extendednav\local\navigation\access_guard;
+
 /**
  * Cached read access to the navigation nodes.
  *
@@ -155,23 +157,14 @@ class repository {
      * @return string[][] Navigation keys, by context id.
      */
     public static function get_blocking_contexts(): array {
-        global $DB;
-
         $cache = \cache::make('local_extendednav', 'nodes');
         $contexts = $cache->get('blocking');
         if ($contexts === false) {
             $contexts = [];
-            $rows = $DB->get_recordset_select(
-                'local_extendednav',
-                'contextid <> 0 AND blockaccess = 1 AND visibility <> :everyone',
-                ['everyone' => access::VISIBILITY_ALL],
-                '',
-                'DISTINCT contextid, menu'
-            );
-            foreach ($rows as $row) {
-                $contexts[(int)$row->contextid][] = $row->menu;
+            foreach (self::get_blocking_rows('contextid <> 0') as $row) {
+                $contexts[(int)$row->contextid][$row->menu] = $row->menu;
             }
-            $rows->close();
+            $contexts = array_map('array_values', $contexts);
             $cache->set('blocking', $contexts);
         }
         return $contexts;
@@ -183,16 +176,31 @@ class repository {
      * @return int[] By navigation key, without the navigations that block nothing.
      */
     public static function count_blocking(): array {
+        $counts = [];
+        foreach (self::get_blocking_rows() as $row) {
+            $counts[$row->menu] = ($counts[$row->menu] ?? 0) + 1;
+        }
+        ksort($counts);
+        return $counts;
+    }
+
+    /**
+     * Returns the nodes that block a page, for the whole site and in its exceptions, see {@see access_guard::blocks_page()}.
+     *
+     * @param string $where Extra SQL condition, without parameters.
+     * @return \stdClass[]
+     */
+    private static function get_blocking_rows(string $where = ''): array {
         global $DB;
 
-        return array_map('intval', $DB->get_records_sql_menu(
-            'SELECT menu, COUNT(id)
-               FROM {local_extendednav}
-              WHERE blockaccess = 1 AND visibility <> :everyone
-           GROUP BY menu
-           ORDER BY menu',
-            ['everyone' => access::VISIBILITY_ALL]
-        ));
+        $rows = $DB->get_records_select(
+            'local_extendednav',
+            'blockaccess = 1 AND visibility <> :everyone' . ($where !== '' ? " AND {$where}" : ''),
+            ['everyone' => access::VISIBILITY_ALL],
+            'id',
+            'id, menu, nodekey, url, contextid, visibility, blockaccess'
+        );
+        return array_filter($rows, [access_guard::class, 'blocks_page']);
     }
 
     /**

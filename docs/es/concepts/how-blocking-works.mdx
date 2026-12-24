@@ -23,11 +23,14 @@ Cuando todas están bloqueadas para el usuario, ve una página que explica que l
 - Un elemento de Moodle en la navegación de un curso, una actividad o una categoría bloquea su página en cada uno de ellos: con **Participantes** bloqueado para todo el sitio, la lista de participantes se bloquea en todos los cursos, salvo en los que tienen una excepción para ese elemento.
 - Una URL con parámetros solo bloquea las páginas que tienen esos parámetros: `/course/view.php?id=5` bloquea el curso 5, no el 6.
 - Las URL externas nunca se bloquean.
-- Los administradores del sitio nunca se bloquean, aunque el elemento esté oculto también a los administradores. Tampoco se bloquean nunca las páginas de la administración, de inicio de sesión y de este plugin.
+- Los administradores del sitio nunca se bloquean, aunque el elemento esté oculto también a los administradores. Tampoco se bloquean nunca las páginas de la administración, de inicio de sesión y de este plugin, ni los registros de una actividad: Moodle los abre con la dirección de los registros de su curso. Sus elementos no ofrecen **Bloquear el acceso por URL**.
+- El bloqueo se aplica a las páginas que se abren en el navegador con la cabecera del sitio: da forma a la navegación y no sustituye a los permisos. La app de Moodle, los servicios web y las descargas de archivos no se bloquean.
 
 ## Bloquear en una categoría, un curso o una actividad
 
-Una [excepción](page:guides/exceptions) también bloquea páginas, con dos límites:
+Una [excepción](page:guides/exceptions) guarda su propia copia de cada elemento que cambia, y esa copia sustituye a la del sitio dentro de su categoría, su curso o su actividad. Un elemento oculto allí sin **Bloquear el acceso por URL** abre su página allí, aunque el sitio la bloquee. Cambiar solo su nombre mantiene el bloqueo: el formulario parte de lo que el elemento tiene en el sitio.
+
+Una excepción también bloquea páginas, con dos límites:
 
 - Solo bloquea las páginas que están dentro de su categoría, su curso o su actividad. Un profesor que bloquea **Participantes** en un curso lo bloquea en ese curso, y no puede bloquear el Área personal ni una página de otro curso.
 - Un nodo añadido en un curso no abre una página que bloquea el sitio. Para abrir esa página en el curso, cambie allí el elemento que la bloquea.

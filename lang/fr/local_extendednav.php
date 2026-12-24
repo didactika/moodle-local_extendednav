@@ -50,7 +50,7 @@ $string['badge_unavailable_help'] = 'Moodle n’ajoute pas cet élément pour le
 $string['blockaccess'] = 'Bloquer l’accès par URL';
 $string['blockaccess_help'] = 'Lorsque cette option est cochée, les utilisateurs qui ne peuvent pas voir cet élément sont aussi tenus à l’écart de son URL : s’ils l’ouvrent directement, ils sont redirigés vers le Tableau de bord, puis l’Accueil du site, puis Mes cours, puis la page d’accueil par défaut, selon ce qui leur est permis. Si aucune de ces pages n’est autorisée, ils voient une page expliquant que la page n’est pas disponible.
 
-Seules les URL de ce site peuvent être bloquées. Les langues n’affectent jamais le blocage et les administrateurs du site ne sont jamais bloqués.
+Seules les URL de ce site peuvent être bloquées. Les pages de l’administration, de connexion et de ce plugin ne sont jamais bloquées, pas plus que les historiques d’une activité, que Moodle ouvre avec l’adresse des historiques de son cours : cette option n’est pas proposée pour elles. Les langues n’affectent jamais le blocage et les administrateurs du site ne sont jamais bloqués.
 
 Le blocage ne s’applique qu’aux pages qui affichent l’en-tête du site ; il façonne donc la navigation, mais ne remplace pas les permissions.';
 $string['blocked'] = 'URL bloquée';
@@ -247,7 +247,7 @@ $string['hide_node_named'] = 'Masquer {$a}';
 $string['hide_nodes_admins'] = 'Masquer aussi aux administrateurs';
 $string['hide_nodes_admins_help'] = 'Sinon, les administrateurs du site continuent de voir ces nœuds, signalés pour indiquer que les autres personnes ne les voient pas.';
 $string['hide_nodes_block'] = 'Bloquer aussi l’URL';
-$string['hide_nodes_block_help'] = 'Qui ne voit pas ces éléments ne pourra pas non plus ouvrir leurs URL, même en les saisissant. Une URL d’un autre site n’est jamais bloquée.';
+$string['hide_nodes_block_help'] = 'Qui ne voit pas ces éléments ne pourra pas non plus ouvrir leurs URL, même en les saisissant. Une URL d’un autre site, les pages de l’administration, de connexion et de ce plugin, et les historiques d’une activité ne sont jamais bloqués.';
 $string['hide_nodes_text'] = 'Les nœuds sont masqués pour toutes les personnes qui les voyaient. Vous pouvez les afficher de nouveau à tout moment.';
 $string['hide_nodes_title'] = 'Masquer {$a} ?';
 $string['hide_selected'] = 'Masquer';
