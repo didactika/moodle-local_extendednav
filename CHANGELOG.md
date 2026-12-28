@@ -13,6 +13,12 @@ Keep an "## [Unreleased]" section above the latest release and rename it when th
 
 ## [Unreleased]
 
+## [2.2.2-m405] - 2026-12-28
+
+### Fixed
+
+- The text of a warning reads on its yellow tint: its contrast reaches the 4.5:1 that WCAG 2 AA asks for.
+
 ## [2.2.1-m405] - 2026-12-22
 
 ### Fixed
