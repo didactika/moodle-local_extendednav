@@ -347,6 +347,15 @@
     --dd-c-ink: color-mix(in srgb, var(--dd-c) 18%, var(--dd-ink));
 }
 
+.len [class*=-warning],
+.path-local-extendednav .modal [class*=-warning],
+.path-admin-local-extendednav .modal [class*=-warning],
+#page-admin-setting-local_extendednav_settings .modal [class*=-warning],
+#page-local-extendednav-manage .modal [class*=-warning],
+#page-admin-setting-local_extendednav_settings #region-main [class*=-warning] {
+    --dd-c-ink: color-mix(in srgb, var(--dd-c) 40%, var(--dd-ink));
+}
+
 .len {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
