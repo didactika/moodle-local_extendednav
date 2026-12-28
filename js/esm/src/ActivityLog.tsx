@@ -51,6 +51,8 @@ export interface ActivityLogProps {
     origins: Origin[];
     /** Whether the entries from before the plugin kept its own log are still being copied. */
     copying: boolean;
+    /** The time zone the days of the filter are read in. */
+    timezone: string;
 }
 
 /**
@@ -93,7 +95,7 @@ function Row({row, onChanges}: {row: ActivityRow; onChanges: (button: HTMLElemen
  * @param props The navigation and the others beside it.
  * @returns The page.
  */
-function Page({menu, name, origins, copying}: ActivityLogProps) {
+function Page({menu, name, origins, copying, timezone}: ActivityLogProps) {
     const text = useText();
     const list = useList(DEFAULTS, ({sort: _, ...state}) => getActivity({
         ...state,
@@ -175,6 +177,7 @@ function Page({menu, name, origins, copying}: ActivityLogProps) {
                                     active: dated,
                                     menu: <DateMenu
                                         period={{datefrom: state.datefrom, dateto: state.dateto}}
+                                        timezone={timezone}
                                         onChange={(period) => void list.update(period)}
                                     />,
                                 },

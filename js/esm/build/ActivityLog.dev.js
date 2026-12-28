@@ -36,27 +36,27 @@ function Row({ row, onChanges }) {
   const text = useText();
   const badge = /* @__PURE__ */ jsxDEV("span", { className: `badge rounded-pill text-bg-${row.tone}`, children: row.actionlabel }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-    lineNumber: 64,
+    lineNumber: 66,
     columnNumber: 19
   }, this);
   return /* @__PURE__ */ jsxDEV("tr", { children: [
     /* @__PURE__ */ jsxDEV("td", { className: "text-nowrap", children: row.time }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 66,
+      lineNumber: 68,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("th", { scope: "row", children: /* @__PURE__ */ jsxDEV("span", { className: "d-flex flex-column overflow-hidden", children: [
       row.editurl ? /* @__PURE__ */ jsxDEV("a", { className: "text-truncate", href: row.editurl, children: /* @__PURE__ */ jsxDEV("code", { children: row.nodekey }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 70,
+        lineNumber: 72,
         columnNumber: 71
       }, this) }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 70,
+        lineNumber: 72,
         columnNumber: 23
       }, this) : /* @__PURE__ */ jsxDEV("code", { className: "text-truncate", title: row.nodekey, children: row.nodekey }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 71,
+        lineNumber: 73,
         columnNumber: 23
       }, this),
       row.changedfields && /* @__PURE__ */ jsxDEV(
@@ -73,7 +73,7 @@ function Row({ row, onChanges }) {
         false,
         {
           fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-          lineNumber: 72,
+          lineNumber: 74,
           columnNumber: 39
         },
         this
@@ -82,50 +82,50 @@ function Row({ row, onChanges }) {
         badge,
         /* @__PURE__ */ jsxDEV("span", { className: "text-truncate", children: row.user }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-          lineNumber: 80,
+          lineNumber: 82,
           columnNumber: 28
         }, this)
       ] }, void 0, true, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 79,
+        lineNumber: 81,
         columnNumber: 17
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 68,
+      lineNumber: 70,
       columnNumber: 13
     }, this) }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 67,
+      lineNumber: 69,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("td", { className: "d-none d-md-table-cell", children: badge }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 84,
+      lineNumber: 86,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("td", { className: "d-none d-md-table-cell text-nowrap", children: row.userurl ? /* @__PURE__ */ jsxDEV("a", { href: row.userurl, children: row.user }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 85,
+      lineNumber: 87,
       columnNumber: 75
     }, this) : "-" }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 85,
+      lineNumber: 87,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("td", { className: "d-none d-lg-table-cell text-nowrap", children: row.ip || "-" }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 86,
+      lineNumber: 88,
       columnNumber: 9
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-    lineNumber: 65,
+    lineNumber: 67,
     columnNumber: 12
   }, this);
 }
 __name(Row, "Row");
-function Page({ menu, name, origins, copying }) {
+function Page({ menu, name, origins, copying, timezone }) {
   const text = useText();
   const list = useList(DEFAULTS, ({ sort: _, ...state2 }) => getActivity({
     ...state2,
@@ -142,29 +142,29 @@ function Page({ menu, name, origins, copying }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "len", "data-region": "activity", children: [
     /* @__PURE__ */ jsxDEV(OriginBar, { origins }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 112,
+      lineNumber: 114,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-3", "data-region": "head", children: [
       /* @__PURE__ */ jsxDEV("h2", { className: "h4 fw-bold mb-0", children: name }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 114,
+        lineNumber: 116,
         columnNumber: 13
       }, this),
       copying && /* @__PURE__ */ jsxDEV("div", { className: "alert alert-info mb-0", role: "status", children: text("activity_copying") }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 115,
+        lineNumber: 117,
         columnNumber: 25
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 113,
+      lineNumber: 115,
       columnNumber: 9
     }, this),
     /* @__PURE__ */ jsxDEV("div", { "data-region": "layout", children: [
       /* @__PURE__ */ jsxDEV(Origins, { origins }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 118,
+        lineNumber: 120,
         columnNumber: 13
       }, this),
       /* @__PURE__ */ jsxDEV("div", { className: "d-grid gap-3", "data-region": "origin", children: /* @__PURE__ */ jsxDEV("section", { "data-region": "list", "aria-label": text("activity_log"), children: /* @__PURE__ */ jsxDEV(
@@ -196,7 +196,7 @@ function Page({ menu, name, origins, copying }) {
             false,
             {
               fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-              lineNumber: 138,
+              lineNumber: 140,
               columnNumber: 57
             },
             this
@@ -212,7 +212,7 @@ function Page({ menu, name, origins, copying }) {
             false,
             {
               fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-              lineNumber: 143,
+              lineNumber: 145,
               columnNumber: 32
             },
             this
@@ -249,7 +249,7 @@ function Page({ menu, name, origins, copying }) {
                     false,
                     {
                       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-                      lineNumber: 161,
+                      lineNumber: 163,
                       columnNumber: 43
                     },
                     this
@@ -262,13 +262,14 @@ function Page({ menu, name, origins, copying }) {
                     DateMenu,
                     {
                       period: { datefrom: state.datefrom, dateto: state.dateto },
+                      timezone,
                       onChange: (period) => void list.update(period)
                     },
                     void 0,
                     false,
                     {
                       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-                      lineNumber: 176,
+                      lineNumber: 178,
                       columnNumber: 43
                     },
                     this
@@ -280,7 +281,7 @@ function Page({ menu, name, origins, copying }) {
             false,
             {
               fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-              lineNumber: 150,
+              lineNumber: 152,
               columnNumber: 34
             },
             this
@@ -290,32 +291,32 @@ function Page({ menu, name, origins, copying }) {
         false,
         {
           fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-          lineNumber: 121,
+          lineNumber: 123,
           columnNumber: 21
         },
         this
       ) }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 120,
+        lineNumber: 122,
         columnNumber: 17
       }, this) }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-        lineNumber: 119,
+        lineNumber: 121,
         columnNumber: 13
       }, this)
     ] }, void 0, true, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 117,
+      lineNumber: 119,
       columnNumber: 9
     }, this),
     opened && /* @__PURE__ */ jsxDEV(ChangesDialog, { ...opened, onClose: () => setOpened(null) }, void 0, false, {
       fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-      lineNumber: 187,
+      lineNumber: 190,
       columnNumber: 20
     }, this)
   ] }, void 0, true, {
     fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-    lineNumber: 111,
+    lineNumber: 113,
     columnNumber: 12
   }, this);
 }
@@ -323,11 +324,11 @@ __name(Page, "Page");
 function ActivityLog({ strings, ...props }) {
   return /* @__PURE__ */ jsxDEV(Screen, { strings, children: /* @__PURE__ */ jsxDEV(Page, { ...props }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-    lineNumber: 198,
+    lineNumber: 201,
     columnNumber: 38
   }, this) }, void 0, false, {
     fileName: "public/local/extendednav/js/esm/src/ActivityLog.tsx",
-    lineNumber: 198,
+    lineNumber: 201,
     columnNumber: 12
   }, this);
 }

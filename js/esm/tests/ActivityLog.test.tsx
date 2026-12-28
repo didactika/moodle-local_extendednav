@@ -23,7 +23,7 @@
 
 import {fireEvent, render, screen, waitFor, within} from '@testing-library/react';
 import ActivityLog from '../src/ActivityLog';
-import {presetPeriod} from '../src/lib/dates';
+import {presetPeriod, today} from '../src/lib/dates';
 import {answer, calls, prepare, resize, strings} from './helpers';
 
 const entry = {
@@ -31,7 +31,8 @@ const entry = {
     ip: '', changedfields: 'Title', changes: [{field: 'Title', before: 'Home', after: 'Start'}],
 };
 
-const draw = () => render(<ActivityLog strings={strings} menu="primary" name="Primary navigation" origins={[]} copying={false} />);
+const draw = () => render(<ActivityLog strings={strings} menu="primary" name="Primary navigation" origins={[]} copying={false}
+    timezone="Australia/Perth" />);
 
 describe('ActivityLog', () => {
     beforeEach(() => {
@@ -58,7 +59,7 @@ describe('ActivityLog', () => {
         fireEvent.click(screen.getByRole('button', {name: strings.activity_filter_date}));
         fireEvent.click(screen.getByText(strings.filter_date_week, {selector: '[data-preset]'}));
 
-        await waitFor(() => expect(calls()[1][1]).toMatchObject(presetPeriod('week')));
+        await waitFor(() => expect(calls()[1][1]).toMatchObject(presetPeriod('week', today('Australia/Perth'))));
         const menu = document.querySelector('[data-menu="date"] [data-region="menu-label"]');
         expect(menu).toHaveTextContent(strings.filter_date_week);
 
