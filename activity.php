@@ -66,7 +66,7 @@ echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('activity_report', 'local_extendednav'));
 echo $OUTPUT->render_from_template('local_extendednav/activity/page', [
     'id' => 'len-activity',
-    'config' => json_encode(['menu' => $menukey]),
+    'config' => json_encode(['menu' => $menukey, 'timezone' => core_date::get_user_timezone()]),
     'name' => $menu->get_name(),
     'origins' => $groups['origins'],
     'originoptions' => $groups['originoptions'],
