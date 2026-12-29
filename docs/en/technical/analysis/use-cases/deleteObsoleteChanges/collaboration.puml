@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "System" as actor1
+
+package "Exceptions" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "MoodleEvents" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "NodeController" as NodeController
+    control "RestrictionController" as RestrictionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Scope" as Scope
+    entity "Node" as Node
+    entity "Restriction" as Restriction
+  }
+}
+
+actor1 -down-> view : 1: what was deleted
+view -down-> ScopeController : 2: deleteOrphans()
+ScopeController -down-> Scope : 3: deleteChanges()
+view -down-> NodeController : 4: removeRole(role)
+NodeController -down-> Node : 5: findByRole(role)
+NodeController -right-> RestrictionController : 6: removeRole(node, role)
+RestrictionController -down-> Restriction : 7: updateRoles()
+
+@enduml

@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Integration" as actor1
+
+package "Integration" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "NavigationApi" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "NavigationController" as NavigationController
+    control "NodeController" as NodeController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Scope" as Scope
+    entity "Navigation" as Navigation
+    entity "Node" as Node
+    entity "Restriction" as Restriction
+  }
+}
+
+actor1 -down-> view : 1: node and fields
+view -down-> ScopeController : 2: mayChange(kind) : boolean
+ScopeController -down-> Scope : 3: lockedFields()
+view -down-> NavigationController : 4: listNavigations()
+NavigationController -down-> Navigation : 5: readState()
+view -down-> NodeController : 6: saveNode(fields)
+NodeController -down-> Node : 7: validateNode()
+NodeController -down-> Restriction : 8: validateNode()
+
+@enduml

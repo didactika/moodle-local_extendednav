@@ -1,0 +1,37 @@
+---
+title: Turn the navigations on or off
+summary: Go back to the navigation that Moodle draws, for one navigation or for the whole plugin, without losing the changes.
+order: 35
+---
+
+This page is for whoever manages the navigation of the site: site administrators and the people who hold `local/extendednav:manage`.
+
+<Steps>
+1. Go to **Site administration > Appearance > Extended navigation > Navigation status**.
+2. Press the switch of a navigation. If any of its nodes blocks a page, confirm that the page can be opened again.
+</Steps>
+
+<Screenshot src="asset:navigation-status.webp" width={1440} height={900} alt="The page Navigation status, with the switch of the whole plugin on top and one switch for each navigation, in groups" caption="Every navigation and its switch, in one page." url="/local/extendednav/status.php" />
+
+The change is saved at once, and Moodle draws its own navigation from the next page. The nodes and their order are kept. The button **On** or **Off** next to the name of a navigation, on the management page, does the same.
+
+| Navigation | When it is off |
+|---|---|
+| Primary navigation | Moodle shows its primary navigation |
+| User menu | Moodle shows its user menu |
+| Preferences | Moodle shows its Preferences page, and each user still arranges their own |
+| Site home, course, activity, category | Moodle shows its own navigation on those pages |
+| Site administration | Moodle shows its own tree of categories and pages |
+
+## Turn the whole plugin off
+
+<Steps>
+1. On the same page, press the switch on top, **Extended navigation**.
+2. Confirm.
+</Steps>
+
+- Off, Moodle draws every navigation as it does without the plugin, **and the URLs that the nodes block can be opened again**. Because of that, turning it off asks first.
+- The switches of the navigations stay where they were, grey and locked, and the management page says that the plugin is off. When the plugin is turned on again, each navigation goes back to its own state.
+- Nodes, exceptions and preferences are kept.
+
+The page needs `local/extendednav:manage`, as the management page does. While an upgrade of the plugin is pending, the plugin changes nothing and the page says so: the files are newer than the database until the upgrade ends.

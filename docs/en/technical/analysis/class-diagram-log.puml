@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Log" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary CleanActivityLogView
+    boundary OpenActivityLogView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ActivityRecordController
+    control NodeController
+    control NavigationController
+  }
+}
+
+CleanActivityLogView --> ActivityRecordController
+OpenActivityLogView --> ActivityRecordController
+ActivityRecordController --> NodeController
+OpenActivityLogView --> NavigationController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

@@ -1,12 +1,10 @@
 @startsalt
-{
-  {* Primary navigation | User menu }
-  ==
+{+
+  <b>Navegación principal
   {#
-    Order | Title | Node key
-    (::) | Training | training
-    (::) | Guides | guides
-    (::) | -> Guide for students | guide_students
+    . | Título | Visibilidad
+    <&move> | Mis cursos | Visible para todos
+    <&move> | Formación | Restringido
   }
 }
 @endsalt

@@ -1,0 +1,16 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as M
+participant "provider" as prov
+participant "writer" as w
+M -> prov : get_contexts_for_userid()
+prov --> M : contextos, o ninguno (A1)
+M -> prov : export_user_data(contexts)
+prov -> w : preferencias, en el contexto del usuario
+prov -> w : cambios, en el contexto del sitio
+
+@enduml

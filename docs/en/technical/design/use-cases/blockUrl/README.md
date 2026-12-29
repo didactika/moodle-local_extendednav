@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: blockUrl
-title: Block the pages of hidden items
+title: Open a page whose item is hidden
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Block the pages of hidden items — design realization
+# UC-005 Open a page whose item is hidden — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,10 @@ Analysis: [README](../../../analysis/use-cases/blockUrl/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `hooks::before_http_headers` | hook | `classes/hooks.php` |
-| `access_guard::check` | service | `classes/local/navigation/access_guard.php` |
-| `access_guard::evaluate` | service | `classes/local/navigation/access_guard.php` |
+| `hooks::before_http_headers` | method | `classes/hooks.php:62` |
+| `access_guard::check` | method | `classes/local/navigation/access_guard.php:61` |
+| `access_guard::evaluate` | method | `classes/local/navigation/access_guard.php:94` |
+| `restricted.php` | page | `restricted.php:32` |
 
 ## Sequence
 
@@ -31,7 +32,7 @@ Analysis: [README](../../../analysis/use-cases/blockUrl/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `access_guard::evaluate(current, userid, context, addresses)` | the site path, the user, the context of the page, whose exceptions apply, and the addresses that the nodes of Moodle have in it | null when allowed, the path to go to, or an empty string | none |
+| `access_guard::evaluate` | address, user, context | nothing, an address or an empty text | none |
 
 ## Data touched
 

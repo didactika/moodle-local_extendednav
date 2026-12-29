@@ -1,7 +1,5 @@
 @startsalt
-{
-  {* Training | Guides | Help | Home | Dashboard | My courses | Site administration }
-  ==
-  Primary navigation with the added items
+{+
+  {/ <b>Inicio | Área personal | Formación | Guías <&chevron-bottom> }
 }
 @endsalt

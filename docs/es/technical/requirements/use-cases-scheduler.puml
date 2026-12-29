@@ -1,0 +1,25 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Planificador" as A_Scheduler
+
+rectangle "local_extendednav" {
+  package "Navegación" {
+    usecase "Buscar los elementos de un tipo de actividad" as UC_discoverActivityItems
+  }
+  package "Registro" {
+    usecase "Depurar el registro de actividad" as UC_cleanActivityLog
+  }
+}
+
+A_Scheduler --> UC_discoverActivityItems
+A_Scheduler --> UC_cleanActivityLog
+
+legend
+  No dibujados: 24 casos de uso de otros actores
+end legend
+
+@enduml

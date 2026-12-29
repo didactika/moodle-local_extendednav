@@ -1,11 +1,28 @@
 @startuml
-title UC-011 Respaldar y restaurar — colaboración
-boundary BackupDefaults
-control BackupPlugin
-control RestorePlugin
-entity Node
-BackupDefaults --> BackupPlugin : 1: incluir o no
-BackupPlugin --> Node : 2: leer los nodos del contexto
-BackupDefaults --> RestorePlugin : 3: restaurar o no
-RestorePlugin --> Node : 4: guardar los nodos del contexto restaurado
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Excepciones" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "MoodleBackup" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Ámbito" as Scope
+    entity "Nodo" as Node
+  }
+}
+
+actor1 -down-> view : 1: curso o actividad
+view -down-> ScopeController : 2: collectChanges(context)
+ScopeController -down-> Scope : 3: isIncluded() : boolean
+ScopeController -down-> Node : 4: readChanges(context)
+
 @enduml

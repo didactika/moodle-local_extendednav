@@ -1,0 +1,12 @@
+@startsalt
+{+
+  {
+    ^Primary^ | "Search nodes  " | ^Visibility^ | ^Restriction^
+  }
+  {#
+    <b>Title | Visibility | URL
+    Guides <&folder> | Visible to everyone | .
+    Staff room | Restricted | /mod/forum/view.php?id=4
+  }
+}
+@endsalt

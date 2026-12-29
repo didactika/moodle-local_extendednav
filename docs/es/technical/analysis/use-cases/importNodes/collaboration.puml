@@ -1,24 +1,34 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Import page" as screen <<boundary>>
-class "Export page" as export <<boundary>>
-class "YAML" as yaml <<control>>
-class "Node importer" as importer <<control>>
-class "Node validator" as validator <<control>>
-class "Node" as node <<entity>>
+actor "Administrador / Docente" as actor1
 
-user --> export : 1: exports
-export --> importer : 2: export_nodes
-importer --> yaml : 3: dump
-user --> screen : 4: uploads a file
-screen --> yaml : 5: parse
-screen --> importer : 6: import(items)
-importer --> validator : 7: the whole file first
-importer --> node : 8: create, update or skip
+package "Intercambio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ImportNodesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NavigationFileController" as NavigationFileController
+    control "ScopeController" as ScopeController
+    control "NodeController" as NodeController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Archivo de navegación" as NavigationFile
+    entity "Ámbito" as Scope
+    entity "Nodo" as Node
+  }
+}
+
+actor1 -down-> view : 1: archivo y acción ante conflictos
+view -down-> NavigationFileController : 2: importFile(file, overwrite, targets)
+NavigationFileController -down-> NavigationFile : 3: readNodes()
+NavigationFileController -right-> ScopeController : 4: findScope(name)
+ScopeController -down-> Scope : 5: resolveName()
+NavigationFileController -right-> NodeController : 6: saveNodes(nodes)
+NodeController -down-> Node : 7: validateNodes()
 
 @enduml

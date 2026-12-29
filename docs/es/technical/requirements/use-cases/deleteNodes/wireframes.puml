@@ -1,0 +1,7 @@
+@startsalt
+{+
+  <b>Eliminar nodos
+  ¿Quieres eliminar Formación?
+  {[Cancelar] | [Eliminar]}
+}
+@endsalt

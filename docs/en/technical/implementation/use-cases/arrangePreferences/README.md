@@ -1,37 +1,36 @@
 ---
 id: UC-009
 name: arrangePreferences
-title: Arrange the Preferences page
+title: Arrange my Preferences page
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-009 Arrange the Preferences page — implementation
+# UC-009 Arrange my Preferences page — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
-| [Use cases](../../../requirements/use-case-overview.svg) | [Requirements](../../../requirements/use-cases/arrangePreferences/README.md) | [Analysis](../../../analysis/use-cases/arrangePreferences/README.md) | [Design](../../../design/use-cases/arrangePreferences/README.md) | **Implementation** | **Tests** |
+| [Use cases](../../../requirements/use-case-overview.svg) | [Requirements](../../../requirements/use-cases/arrangePreferences/README.md) | [Analysis](../../../analysis/use-cases/arrangePreferences/README.md) | [Design](../../../design/use-cases/arrangePreferences/README.md) | **Implementation** | [Tests](../../../implementation/use-cases/arrangePreferences/README.md#tests) |
+
+Design: [README](../../../design/use-cases/arrangePreferences/README.md)
 
 ## Code
 
-| File | Role |
-| --- | --- |
-| `classes/local/navigation/preferences_injector.php` | Records and applies the sections and options. |
-| `classes/menu/preferences.php` | The navigation of the preferences, with its natives. |
-| `classes/local/navigation/context_scope.php` | The scope of a user. |
-| `classes/privacy/provider.php` | Export and deletion of what a user arranged. |
-| `db/access.php` | The capability `local/extendednav:personalise`. |
-| `tours/personal.json`, `tours/preferences.json` | The guided tours of the page of a user. |
+| Element | Kind | Location | Verified |
+| --- | --- | --- | --- |
+| `local_extendednav_extend_navigation_user_settings` | function | `lib.php:80` | yes |
+| `preferences_injector::apply` | method | `classes/local/navigation/preferences_injector.php:114` | yes |
+| `context_scope::PERSONAL` | constant | `classes/local/navigation/context_scope.php:48` | yes |
+| `access::is_protected` | method | `classes/local/node/access.php:101` | yes |
 
 ## Tests
 
-| Test | What it checks |
-| --- | --- |
-| `tests/menu/preferences_test.php::test_the_sections_are_folders` | The sections and options are recorded and listed as folders. |
-| `tests/menu/preferences_test.php::test_the_site_arranges_the_page` | The site hides, renames, creates sections and moves options. |
-| `tests/menu/preferences_test.php::test_a_user_arranges_their_own_page` | A user hides, orders and moves their options, an administrator too, and Miscellaneous is ordered. |
-| `tests/menu/preferences_test.php::test_the_scope_of_a_user` | What a user, another user and an administrator may do. |
-| `tests/menu/preferences_test.php::test_personalising_takes_the_capability` | Without the capability the page follows the site. |
-| `tests/menu/preferences_test.php::test_the_privacy_of_a_user` | The changes are listed, exported and deleted, also when the user is deleted. |
-| `tests/behat/preferences.feature` | A user hides an option and shows it again; another user keeps the page of the site. |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| A user hides an option of a section and shows it again | main flow | `tests/behat/preferences.feature:15` | passing |
+| A user without the capability keeps the page of the site | A1 | `tests/behat/preferences.feature:41` | passing |
+| a_user_saves_their_own_preferences | A3 | `tests/external/manage_navigation_test.php:83` | passing |
+| a_user_arranges_their_own_page | main flow, RN-023 | `tests/menu/preferences_test.php:187` | passing |
+| the_tours_are_added_once | RF-022 | `tests/tours_test.php:33` | passing |
+| No automated test | A2, A4 |  | not run |

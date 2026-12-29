@@ -1,17 +1,17 @@
 ---
 id: UC-011
 name: backUpChanges
-title: Respaldar y restaurar los cambios de un curso
+title: Copiar los cambios de un curso
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-011 Respaldar y restaurar los cambios de un curso — realización de análisis
+# UC-011 Copiar los cambios de un curso — realización del análisis
 
-| Vista general | Requisitos | Análisis | Diseño | Implementación | Pruebas |
+| Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/backUpChanges/README.md) | **Análisis** | [Diseño](../../../design/use-cases/backUpChanges/README.md) | [Implementación](../../../implementation/use-cases/backUpChanges/README.md) | [Pruebas](../../../implementation/use-cases/backUpChanges/README.md#tests) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/backUpChanges/README.md) | **Análisis** | [Diseño](../../../design/use-cases/backUpChanges/README.md) | [Implementación](../../../implementation/use-cases/backUpChanges/README.md) | [Pruebas](../../../implementation/use-cases/backUpChanges/README.md#pruebas) |
 
 Requisitos: [README](../../../requirements/use-cases/backUpChanges/README.md)
 
@@ -19,15 +19,18 @@ Requisitos: [README](../../../requirements/use-cases/backUpChanges/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| BackupDefaults | boundary | Los valores predeterminados de las copias y de las restauraciones. |
-| BackupPlugin | control | Añade a la copia los nodos del contexto. |
-| RestorePlugin | control | Lee los nodos y los entrega al contexto restaurado. |
-| Node | entity | Un cambio del curso o de una actividad. |
+| MoodleBackup | frontera | Donde Moodle o el cron lo inicia. |
+| ScopeController | control | Decide qué se puede cambiar en un ámbito y qué hereda. |
+| Ámbito | entidad | El lugar donde se aplica un cambio: todo el sitio, una categoría, un curso, una actividad o un usuario. Gana el más cercano a la página. |
+| Nodo | entidad | Un elemento de una navegación, añadido por el plugin o un elemento de Moodle que el plugin cambia. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `isIncluded` es falso. |
+| A2 | `readChanges` no devuelve nada. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-Los cambios se leen y se escriben por contexto, así que la copia de una actividad contiene solo los cambios de esa actividad.

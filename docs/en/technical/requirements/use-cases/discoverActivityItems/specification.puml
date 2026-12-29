@@ -1,20 +1,28 @@
 @startuml
-title UC-008 Find the items of the navigation of each kind of activity
-start
-:The task starts at night, or an administrator selects Find items;
-repeat :Take a kind of activity that is turned on;
-  if (The site has activities of the kind?) then (yes)
-    repeat :Take one of the most recent activities;
-      :Build its secondary navigation as its page would;
-      if (Built?) then (yes)
-        :Key each item (its key, or the path of its address);
-      else (no)
-        :Give no items;
-      endif
-    repeat while (More activities and time left?) is (yes)
-    :Record the items new to the navigation of the kind;
-  else (no)
-  endif
-repeat while (More kinds?) is (yes)
-stop
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "discoverActivityItems" as discoverActivityItems {
+  state "Choosing the kinds in use" as Kinds
+  state "Building the navigation of an activity" as Looking
+  state "Recording the new items" as Recording
+  state "Activities and items counted" as Told
+  state time <<choice>>
+  state built <<choice>>
+  [*] -down[bold]-> Looking : selects Find items
+  [*] -down[dashed]-> Kinds : scheduled task A1
+  Kinds -down-> Looking
+  Looking -down[bold]-> built
+  built -left[dashed]-> time : [cannot be built] A2
+  built -down[bold]-> time
+  time -right[dashed]-> Recording : [no time left] A3
+  time -down[bold]-> Recording : [last activity]
+  Recording -down[bold]-> Told
+  Told -down[bold]-> [*]
+}
+
 @enduml

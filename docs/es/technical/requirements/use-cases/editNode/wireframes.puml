@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Editar nodo
+  {
+    <b>Título | "Sala de docentes" | .
+    URL | "/mod/forum/view.php?id=4" | .
+    Visibilidad | ^Restringido^ | .
+    Roles | ^Docente, Gestor^ | .
+    Idiomas | ^Todos^ | .
+    Bloquear acceso a la URL | [X] | .
+  }
+  {[Guardar cambios] | [Cancelar]}
+}
+@endsalt

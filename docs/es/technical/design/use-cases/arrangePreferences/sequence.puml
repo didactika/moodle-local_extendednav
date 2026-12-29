@@ -1,18 +1,20 @@
 @startuml
-title UC-009 Organizar la página de preferencias — secuencia
-actor Usuario as user
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Usuario" as A
+participant "Preferencias" as pref
+participant "preferences_injector" as inj
 participant "context.php" as page
-participant "context_scope" as scope
-participant "manager" as manager
-participant "preferences_injector" as injector
-user -> page : abrir la lista
-page -> scope : from_id(contexto del usuario), require_view()
-user -> page : ocultar una opción
-page -> scope : require_scope(changevisibility)
-page -> manager : set_visibility(menú preferences, contexto)
-manager --> page : excepción guardada
-user -> injector : abrir Preferencias
-injector -> injector : read() las secciones de Moodle
-injector -> injector : apply() el sitio y el usuario
-injector --> user : la página organizada
+participant "manager" as mgr
+A -> pref : abre
+pref -> inj : apply(settings, user)
+inj --> A : secciones; A1 sin entrada, A4 vacías omitidas
+A -> page : su contexto
+page -> mgr : set_visibility(), save_scoped()
+mgr --> page : A2 entrada conservada, A3 enlace rechazado
+page --> A : lista propia
+
 @enduml

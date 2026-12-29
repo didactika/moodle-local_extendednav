@@ -1,0 +1,42 @@
+---
+title: Settings
+summary: The switches of the navigations, the settings of the activity log and of the backups, and the scheduled tasks.
+order: 10
+---
+
+The plugin has no settings page of its own. Its settings are in these places:
+
+| Where | Setting | What it does |
+|---|---|---|
+| **Site administration > Appearance > Extended navigation > Navigation status** | **Extended navigation** (on by default) | Turns the whole plugin on or off |
+| Same page | One switch for each navigation (on by default) | Applies the changes of that navigation, or leaves it as Moodle draws it |
+| **Site administration > Reports > Extended navigation > Activity log settings** | **Clean up the activity log** (off by default) | A scheduled task deletes every day the entries of the activity log older than the time below. The task is turned on and off with this setting |
+| Same page | **Keep the entries for** | How long an entry is kept, in days, weeks or any other unit, with no upper limit |
+| **Site administration > Courses > Backups > General backup defaults** | **Include the navigation changes** (on by default) | Whether the backup of a course or an activity holds the changes of its navigation |
+| **Site administration > Courses > Backups > General restore defaults** | **Restore the navigation changes** (on by default) | Whether restoring a course or an activity brings those changes back |
+
+<Screenshot src="asset:log-settings.webp" width={1440} height={900} alt="The settings of the activity log, with the switch to clean it up and the time to keep the entries" caption="How long the activity log keeps its entries." url="/admin/settings.php?section=local_extendednav_logsettings" />
+
+<Screenshot src="asset:backup-defaults.webp" width={1440} height={900} alt="The general backup defaults, with the option Include the navigation changes" caption="Whether the changes of a course go in its backups." url="/admin/settings.php?section=backupgeneralsettings" />
+
+What each switch does is in [Turn the navigations on or off](page:guides/administrators/turn-navigations-off).
+
+## Scheduled tasks
+
+| Task | When | What it does |
+|---|---|---|
+| **Find the items of the navigation of each kind of activity**<br />`discover_nodes` | Once a day, at night | Builds, as an administrator, the navigation of the most recent activities of each kind and lists the items Moodle and its plugins add to them, so they can be changed before anyone opens such an activity. It sends nothing to the browser and changes nothing on the activities |
+| **Clean up the activity log of the navigation**<br />`clean_activity_log` | Once a day, only while the clean-up is on | Deletes the old entries of the activity log |
+| **Copy the activity log of the navigation from the log of Moodle**<br />`copy_activity_log` | Once, after upgrading from a version without its own log | Copies the earlier changes a day at a time, from the newest to the oldest, in as many runs of cron as it needs. It only reads the log of Moodle |
+| **Remove the exceptions of the navigation that change nothing**<br />`settle_exceptions` | Once, after upgrading from a version that copied the whole navigation into each exception | Removes from categories, courses and activities the copies that are equal to the navigation around them |
+| **Import a menu setting of Moodle into the navigation**<br />`sync_custom_menu` | On demand | Imports again the custom menu items or the user menu items after an administrator changes that setting of Moodle |
+
+Their schedule is set in **Site administration > Server > Tasks > Scheduled tasks**.
+
+## Guided tours
+
+The plugin adds guided tours: the **Navigation** page of a course or an activity, the Preferences page of a user, the page where a user arranges their preferences and the form of a node. They are added when the plugin is installed or upgraded, are shown once, and skip the steps whose element a person does not have. They are managed like any other tour in **Site administration > Appearance > User tours**.
+
+## Backup
+
+The nodes of the site and the exceptions of the categories are configuration of the site: use the YAML export to copy them. The exceptions of a course and of its activities are part of the backup of the course, and of the backup of each activity.

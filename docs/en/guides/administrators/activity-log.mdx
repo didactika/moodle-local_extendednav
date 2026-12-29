@@ -1,0 +1,43 @@
+---
+title: Read the activity log
+summary: See who created, changed or deleted each node of a navigation, when, and what each change did.
+order: 60
+---
+
+This page is for whoever manages the navigation of the site: site administrators and the people who hold `local/extendednav:manage`.
+
+<Steps>
+1. Go to **Site administration > Reports > Extended navigation > Activity log**.
+2. Choose the navigation in the column to the left.
+3. Search by node or person, or filter by **Action** or **Date**.
+4. Select the fields of a change to see their values before and after.
+</Steps>
+
+<Screenshot src="asset:activity.webp" width={1440} height={900} alt="The activity log of the primary navigation, with the time, the node, the action, the person and the IP address of each change" caption="The activity log: one row per change, the newest first." url="/local/extendednav/activity.php" />
+
+The list shows the newest changes first: when, which node, what was done, who did it and from which IP address. Select the column **Time** to put the oldest first.
+
+<Screenshot src="asset:activity-changes.webp" width={1440} height={900} alt="The dialog Changes of a node, with the title, the visibility and the roles before and after" caption="What a change did, field by field." url="/local/extendednav/activity.php" />
+
+| Filter | What it does |
+|---|---|
+| Search | Finds a node by its key, or a person by their name |
+| **Action** | Shows only the changes of the actions chosen, with the number of each |
+| **Date** | Today, the last 7 days, this month, the last 30 days, or two days of your own |
+
+The log comes in pages. Under it, **Rows per page** sets how many changes each page has, and the arrows go to the first, the previous, the next and the last page. The button at the end of the row of filters clears them. On a narrow screen the menus are grouped in one menu, **Filters**. Nothing reloads the page.
+
+The plugin keeps these entries in a table of its own, so the page opens at once however long the log of Moodle is, and works even while the standard log is disabled. Each change is still an event of Moodle too, and the logs of the site record it as any other.
+
+> [!NOTE]
+> When the plugin is upgraded from a version without this table, a task copies the earlier changes from the standard log of Moodle, the newest first, each time cron runs until it ends. Meanwhile the page says that some may be missing. Nothing is deleted from the log of Moodle, and the changes that it no longer keeps cannot be recovered.
+
+## Keep the log short
+
+<Steps>
+1. Go to **Site administration > Reports > Extended navigation > Activity log settings**.
+2. Turn on **Clean up the activity log** and set **Keep the entries for**.
+3. Save.
+</Steps>
+
+A scheduled task deletes every day the entries of the plugin older than that time, and none of the log of Moodle, which follows its own retention. The task turns itself on and off with the setting. See [Settings](page:reference/settings).

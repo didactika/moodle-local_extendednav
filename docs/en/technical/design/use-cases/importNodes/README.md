@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: importNodes
-title: Import and export items
+title: Import navigations from a file
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Import and export items — design realization
+# UC-003 Import navigations from a file — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,11 @@ Analysis: [README](../../../analysis/use-cases/importNodes/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `importer::import` | service | `classes/local/io/importer.php` |
-| `exporter::export_nodes` | service | `classes/local/io/exporter.php` |
-| `yaml::parse` | service | `classes/yaml.php` |
+| `import.php` | page | `import.php:36` |
+| `yaml::parse` | method | `classes/yaml.php:61` |
+| `importer::import` | method | `classes/local/io/importer.php:67` |
+| `manager::save_many` | method | `classes/local/node/manager.php:152` |
+| `manage_navigation::import_navigations` | web service | `classes/external/manage_navigation.php:289` |
 
 ## Sequence
 
@@ -31,12 +33,11 @@ Analysis: [README](../../../analysis/use-cases/importNodes/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `importer::import(items)` | the items read from the file | the errors, the warnings and the counts | invalid items |
+| `import.php` | `menu`, `contextid`, `yamlfile`, `conflict_action` | redirect with the totals | `err_invalid_yaml_format`, `err_invalid_yaml_structure`, `err_import_duplicate`, `err_import_order` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_extendednav` | insert, update |
-| `logstore_standard_log` | insert |
-| `local_extendednav_log` | insert |
+| `local_extendednav` | create and update |
+| `config_plugins` | update the switch of each navigation |

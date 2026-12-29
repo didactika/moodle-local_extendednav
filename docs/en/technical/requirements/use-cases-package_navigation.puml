@@ -1,0 +1,43 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Scheduler" as A_Scheduler
+actor "Teacher" as A_Teacher
+
+rectangle "local_extendednav" {
+  package "Navigation" {
+    usecase "Add an item" as UC_createNode
+    usecase "Order the items" as UC_reorderNodes
+    usecase "Find the items of a kind of activity" as UC_discoverActivityItems
+    usecase "See the items of a navigation" as UC_openNodes
+    usecase "Change an item" as UC_editNode
+    usecase "Delete items" as UC_deleteNodes
+    usecase "Show or hide items" as UC_changeVisibility
+    usecase "Turn a navigation or the plugin on or off" as UC_switchNavigation
+  }
+}
+
+A_Administrator --> UC_createNode
+A_Teacher --> UC_createNode
+A_Administrator --> UC_reorderNodes
+A_Teacher --> UC_reorderNodes
+A_Administrator --> UC_discoverActivityItems
+A_Scheduler --> UC_discoverActivityItems
+A_Administrator --> UC_openNodes
+A_Teacher --> UC_openNodes
+A_Administrator --> UC_editNode
+A_Teacher --> UC_editNode
+A_Administrator --> UC_deleteNodes
+A_Administrator --> UC_changeVisibility
+A_Teacher --> UC_changeVisibility
+A_Administrator --> UC_switchNavigation
+
+legend
+  Not drawn: 18 use cases of other packages
+end legend
+
+@enduml

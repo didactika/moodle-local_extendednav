@@ -1,18 +1,23 @@
 @startuml
-title UC-011 Respaldar y restaurar los cambios de un curso
-start
-:Se hace la copia de seguridad de un curso;
-if (¿Incluir los cambios de la navegación?) then (sí)
-  :Los cambios del curso y de cada actividad van en la copia;
-else (no)
-endif
-:Se restaura la copia;
-if (¿Restaurar los cambios de la navegación?) then (sí)
-  :Leer las claves que el contexto ya establece;
-  :Conservar los cambios que el contexto no establece;
-  :Hacer que las condiciones apunten a lo restaurado;
-  :Guardar todos los cambios de una vez;
-else (no)
-endif
-stop
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "backUpChanges" as backUpChanges {
+  state "Copia de un curso o de una actividad" as Asked
+  state "Nodos en la copia" as Written
+  state "Copia sin navegación" as Without
+  state wanted <<choice>>
+  [*] -down[bold]-> Asked : empieza la copia
+  Asked -down[bold]-> wanted
+  wanted -left[dashed]-> Without : [excluidos por el sitio] A1
+  wanted -down[bold]-> Written : [incluidos]
+  Written -right[dashed]-> Without : [sin cambios] A2
+  Written -down[bold]-> [*]
+  Without -down-> [*]
+}
+
 @enduml

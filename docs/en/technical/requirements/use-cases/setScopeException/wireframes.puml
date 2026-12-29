@@ -1,11 +1,13 @@
 @startsalt
-{
-  {* Course navigation, for a course }
-  ==
+{+
+  <b>Navigation of History course
   {
-    Navigations | Applies to: ^Digital pedagogy 101^
-    "Search nodes" | ^Visibility^
-    Grades | Exception | Not visible | [ Go back ]
+    Navigation | ^Course^
+  }
+  {#
+    <b>Title | Visibility | .
+    Participants | Not visible | Exception
+    Grades | Visible to everyone | Inherited
   }
 }
 @endsalt

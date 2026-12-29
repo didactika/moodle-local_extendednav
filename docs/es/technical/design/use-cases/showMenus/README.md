@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: showMenus
-title: Mostrar los menús de un usuario
+title: Ver los menús del sitio
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Mostrar los menús de un usuario — realización del diseño
+# UC-004 Ver los menús del sitio — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,11 @@ Análisis: [README](../../../analysis/use-cases/showMenus/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `hooks::extend_primary_navigation` | gancho | `classes/hooks.php` |
-| `hooks::before_top_of_body` | gancho | `classes/hooks.php` |
-| `access::is_shown` | servicio | `classes/local/node/access.php` |
+| `hooks::extend_primary_navigation` | método | `classes/hooks.php:77` |
+| `primary::inject_nodes` | método | `classes/menu/primary.php:288` |
+| `usermenu::build_config_value` | método | `classes/menu/usermenu.php:148` |
+| `access::is_shown` | método | `classes/local/node/access.php:237` |
+| `availability::allows` | método | `classes/local/node/availability.php:62` |
 
 ## Secuencia
 
@@ -31,11 +33,10 @@ Análisis: [README](../../../analysis/use-cases/showMenus/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `inject_nodes(nodes, primaryview)` | los nodos del menú y la vista de la navegación | la navegación con los nodos añadidos | ninguno |
+| `primary_extend` | vista principal | nodos añadidos, renombrados o quitados | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_extendednav` | lectura |
-| `config` | lectura (elementos de menú personalizados) |
+| `local_extendednav` | leer, mediante la caché `nodes` |

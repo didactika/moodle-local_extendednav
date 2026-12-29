@@ -1,10 +1,19 @@
 @startuml
-title UC-010 Clean up the activity log — sequence
-participant "settings" as settings
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "settings.php" as set
+participant "cron" as cron
 participant "clean_activity_log" as task
-database "local_extendednav_log" as log
-settings -> task : sync()
-task -> task : enable or disable the scheduled task
-...once a day...
-task -> log : delete where timecreated is before the time kept
+A -> set : switch and time
+set -> task : sync()
+task --> set : on, or off (A1)
+cron -> task : execute()
+task -> task : keeps_from()
+task -> task : clean(before)
+task --> cron : entries deleted, or none (A2)
+
 @enduml

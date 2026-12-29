@@ -1,20 +1,20 @@
 @startuml
-title UC-008 Find the items — sequence
-participant "discover_nodes" as task
-participant "discovery" as discovery
-participant "moodle_page" as page
-participant "views\\secondary" as view
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator or cron" as A
+participant "discover_nodes" as ws
+participant "discovery" as disc
 participant "activity" as menu
-task -> discovery : all()
-loop each kind of activity
-  discovery -> discovery : kind(modname)
-  loop most recent activities, while time is left
-    discovery -> page : set_cm(cm), set_url(view.php)
-    discovery -> view : initialise()
-    view --> discovery : nodes
-    discovery -> discovery : children_of() and describe()
-  end
-  discovery -> menu : record_seen(items)
-  menu -> menu : sync_native_nodes()
+A -> ws : menu
+A -> disc : A1 all() for every kind
+ws -> disc : kind(modname)
+loop each activity; A3 until the time ends
+  disc -> disc : nodes_of(cmid); A2 skipped
 end
+disc -> menu : record_seen(items)
+disc --> A : activities, found
+
 @enduml

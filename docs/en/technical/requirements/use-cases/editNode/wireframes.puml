@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Edit node
+  {
+    <b>Title | "Staff room" | .
+    URL | "/mod/forum/view.php?id=4" | .
+    Visibility | ^Restricted^ | .
+    Roles | ^Teacher, Manager^ | .
+    Languages | ^All^ | .
+    Block URL access | [X] | .
+  }
+  {[Save changes] | [Cancel]}
+}
+@endsalt

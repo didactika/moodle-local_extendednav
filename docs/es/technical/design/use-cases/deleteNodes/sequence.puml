@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador" as A
+participant "lista" as list
+participant "change_nodes" as ws
+participant "manager" as mgr
+participant "observer" as log
+A -> list : papelera
+list --> A : pregunta; A2 cancelar
+list -> ws : delete(menu, 0, nodekeys)
+ws -> mgr : delete(records)
+mgr -> mgr : can_delete(); A1 omitido
+mgr -> mgr : A3 parentkey vacío, reorder()
+mgr -> log : node_deleted
+ws --> list : count
+list --> A : lista redibujada
+
+@enduml

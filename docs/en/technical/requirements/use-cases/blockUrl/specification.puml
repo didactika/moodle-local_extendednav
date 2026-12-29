@@ -2,22 +2,31 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "blockUrl" as blockUrl {
-  state " " as Opening
-  state " " as Deciding
-  state " " as Redirected
-
-  [*] --> Opening : A user opens a page
-  Opening --> [*] : The page is immune or no item blocks it
-  Opening --> Deciding : An item the user cannot see blocks the page
-  Deciding --> Redirected : System sends the user to the first fallback page allowed
-  Deciding --> Redirected : Every fallback is blocked, System shows the explanation page
-  Redirected --> [*] : The user lands on an allowed page
-
-  note on link
-    System: evaluates the rules of the user
-  end note
+  state "Address compared with the blocked nodes" as Reading
+  state "Page opened" as Opened
+  state "Trying the landing pages in order" as Landing
+  state "Landing page shown" as Moved
+  state "Explanation shown" as Explained
+  state never <<choice>>
+  state other <<choice>>
+  state any <<choice>>
+  [*] -down[bold]-> never : opens the url
+  never -right[dashed]-> Opened : [never blocked] A1
+  never -down[bold]-> Reading : [can be blocked]
+  Reading -down[bold]-> other
+  other -right[dashed]-> Opened : [another node opens it] A2
+  other -down[bold]-> Landing : [blocked]
+  Landing -down[bold]-> any
+  any -left[dashed]-> Explained : error: [none allowed] A3
+  any -down[bold]-> Moved : [first allowed]
+  Moved -down[bold]-> [*]
+  Opened -down-> [*]
+  Explained -down-> [*]
 }
 
 @enduml

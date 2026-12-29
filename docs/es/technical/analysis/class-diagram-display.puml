@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Presentación" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary ShowMenusView
+    boundary BlockUrlView
+    boundary ShowPageNavigationView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control NavigationController
+    control RestrictionController
+    control ScopeController
+  }
+}
+
+ShowMenusView --> NavigationController
+NavigationController --> RestrictionController
+BlockUrlView --> RestrictionController
+RestrictionController --> NavigationController
+ShowPageNavigationView --> NavigationController
+NavigationController --> ScopeController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

@@ -1,0 +1,23 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Sistema" as A_System
+
+rectangle "local_extendednav" {
+  package "Privacidad" {
+    usecase "Exportar los datos de una persona" as UC_exportUserData
+    usecase "Eliminar los datos de personas" as UC_deleteUserData
+  }
+}
+
+A_System --> UC_exportUserData
+A_System --> UC_deleteUserData
+
+legend
+  No dibujados: 24 casos de uso de otros paquetes
+end legend
+
+@enduml

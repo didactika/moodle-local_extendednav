@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as M
+participant "provider" as prov
+participant "observer" as obs
+database "tablas del plugin" as db
+M -> prov : delete_data_for_user()
+prov -> db : eliminar las preferencias
+prov -> db : sin persona ni dirección
+M -> prov : A1 delete_data_for_all_users_in_context()
+prov -> db : todas las entradas
+M -> obs : A2 user_deleted
+obs -> db : eliminar las preferencias
+
+@enduml

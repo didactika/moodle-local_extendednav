@@ -1,0 +1,29 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "System" as A_System
+actor "Teacher" as A_Teacher
+
+rectangle "local_extendednav" {
+  package "Exchange" {
+    usecase "Import navigations from a file" as UC_importNodes
+    usecase "Export navigations to a file" as UC_exportNodes
+    usecase "Follow the menu settings of Moodle" as UC_importMenuSettings
+  }
+}
+
+A_Administrator --> UC_importNodes
+A_Teacher --> UC_importNodes
+A_Administrator --> UC_exportNodes
+A_Teacher --> UC_exportNodes
+A_System --> UC_importMenuSettings
+
+legend
+  Not drawn: 23 use cases of other packages
+end legend
+
+@enduml

@@ -1,17 +1,33 @@
 @startuml
-title UC-009 Arrange the Preferences page
-start
-:The user selects Arrange my preferences;
-:The Navigation page opens in the context of the user, with the sections as folders;
-repeat :The user opens a section;
-  if (What does the user do?) then (hide or show)
-    :The change is saved as an exception of the user;
-  elseif (order or move) then
-    :The order or the section is saved;
-  else (rename)
-    :The title is saved;
-  endif
-repeat while (Anything else?) is (yes)
-:Preferences shows the arrangement of the user;
-stop
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "arrangePreferences" as arrangePreferences {
+  state "No permission" as Denied
+  state "Preferences page" as Page
+  state "Own list of sections" as Sections
+  state "Change kept for the user" as Kept
+  state "Section no longer shown" as Shorter
+  state may <<choice>>
+  state what <<choice>>
+  state left <<choice>>
+  [*] -down[bold]-> Page
+  Page -down[bold]-> may : selects Arrange my preferences
+  may -left[dashed]-> Denied : error: [not allowed] A1
+  Denied -down-> [*]
+  may -down[bold]-> Sections : [allowed]
+  Sections -down[bold]-> what : hides, renames or moves an option
+  what -left[dashed]-> Sections : [the way in] A2
+  what -right[dashed]-> Sections : error: [its url] A3
+  what -down[bold]-> left : [any other]
+  left -down[bold]-> Kept : [section with options]
+  left -down[dashed]-> Shorter : [last option hidden] A4
+  Kept -down[bold]-> [*]
+  Shorter -down-> [*]
+}
+
 @enduml

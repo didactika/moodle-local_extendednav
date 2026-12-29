@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "editNode" as editNode {
+  state "Formulario con todos los campos" as All
+  state "Formulario sin los campos bloqueados" as Some
+  state "Situado en su nueva carpeta" as Moved
+  state "Nodo cambiado" as Saved
+  state "Cambiado, con un aviso" as Warned
+  state who <<choice>>
+  state valid <<choice>>
+  state parent <<choice>>
+  state landing <<choice>>
+  [*] -down[bold]-> who : selecciona el lápiz
+  who -left[dashed]-> Some : [solo algunos tipos] A1
+  who -down[bold]-> All : [todos los tipos]
+  Some -right-> All
+  All -right[dotted]-> [*] : cancelar A5
+  All -down[bold]-> valid : guarda título, URL, roles, disponibilidad, idiomas
+  valid -left[dashed]-> All : error: [campo no válido] A2
+  valid -down[bold]-> parent : [válido]
+  parent -left[dashed]-> Moved : [carpeta nueva] A3
+  parent -down[bold]-> landing : [misma carpeta]
+  Moved -down-> landing
+  landing -down[dashed]-> Warned : [bloqueada para algunos] A4
+  landing -down[bold]-> Saved : [libre]
+  Saved -down[bold]-> [*]
+  Warned -down-> [*]
+}
+
+@enduml

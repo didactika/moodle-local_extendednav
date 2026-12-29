@@ -1,0 +1,62 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class hooks {
+  {static} before_http_headers()
+  {static} extend_primary_navigation()
+}
+class menu_manager {
+  {static} get_menus()
+  {static} is_on()
+}
+class injector {
+  {static} apply()
+}
+class access_guard {
+  {static} evaluate()
+  {static} check_fallbacks()
+}
+class access {
+  {static} is_shown()
+}
+class availability {
+  {static} allows()
+  {static} period()
+}
+abstract class base {
+  get_native_nodes()
+  sync_from_config()
+  can_delete()
+}
+class primary
+class usermenu
+class preferences
+class secondary
+class admintree
+class activity
+
+hooks -down-> menu_manager
+hooks -down-> injector
+hooks -down-> access_guard
+access_guard -down-> access
+injector -down-> access
+access -right-> availability
+menu_manager -down-> base
+base <|-down- primary
+base <|-down- usermenu
+base <|-down- preferences
+base <|-down- secondary
+base <|-down- admintree
+secondary <|-down- activity
+
+legend
+  Not drawn: discovery and preferences_injector, used by injector
+end legend
+
+@enduml

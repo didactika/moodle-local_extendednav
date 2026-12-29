@@ -1,0 +1,31 @@
+---
+title: Permissions
+summary: The capabilities of the plugin, the roles that have them and what each one allows.
+order: 20
+---
+
+| Capability | Default roles | Allows the user to |
+|---|---|---|
+| `local/extendednav:manage` | None | Manage the items, import, export and see the activity log, in the system context |
+| `local/extendednav:viewcontext` | Editing teacher, manager | View the navigation of a category, a course or an activity |
+| `local/extendednav:managecontext` | Editing teacher, manager | Manage the navigation of a category, a course or an activity; each kind of change also needs its own capability |
+| `local/extendednav:changevisibility` | Editing teacher, manager | Show and hide the nodes of a category, a course or an activity |
+| `local/extendednav:changeorder` | Editing teacher, manager | Order the nodes, choose their parent and where they go |
+| `local/extendednav:changetitles` | Editing teacher, manager | Rename the nodes and change their tooltips |
+| `local/extendednav:changeicons` | Editing teacher, manager | Change the icons of the nodes and how they open |
+| `local/extendednav:changelinks` | Editing teacher, manager | Change the URLs of the nodes |
+| `local/extendednav:changeconditions` | Editing teacher, manager | Restrict the nodes: roles, languages, access restrictions, administrators and blocking |
+| `local/extendednav:addnodes` | Editing teacher, manager | Add nodes of their own |
+| `local/extendednav:deletenodes` | Editing teacher, manager | Delete the nodes added, or take the navigation back to what the site sets |
+| `local/extendednav:personalise` | Authenticated user | Arrange and hide the options of one’s own Preferences page |
+
+The users who hold `local/extendednav:manage` find the management page in the same place as the administrators.
+
+> [!WARNING]
+> Whoever holds `local/extendednav:manage` decides the menu of every user and which pages are blocked. Give it only to people you would trust with the navigation of the site.
+
+## In a category, a course or an activity
+
+Whoever manages the navigation of the site can change the navigation of every category, course and activity, without being enrolled in the course. In a category, a course or an activity, what a person may do depends on the capabilities they hold there; editing teachers and managers hold them all by default.
+
+A change that the person may not make is not offered: its field is not in the form, and its button in the row is disabled. Give a capability to other roles, such as non-editing teachers, in a course or a category with the permissions of Moodle. See [Permissions](page:reference/permissions).

@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "activity.php" as page
+participant "get_activity" as ws
+participant "activity" as list
+A -> page : menu
+page --> A : A2 notice while copying
+page -> ws : menu, search, actions, dates, page
+ws -> list : get()
+list --> ws : rows, total
+ws --> page : rows, or none (A3)
+A -> page : A1 fields of a change
+page --> A : before and after
+
+@enduml

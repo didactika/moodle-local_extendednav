@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Navigation" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "DeleteNodesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NodeController" as NodeController
+    control "NavigationController" as NavigationController
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Navigation" as Navigation
+    entity "Folder" as Folder
+    entity "Scope" as Scope
+    entity "Node" as Node
+    entity "ActivityRecord" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: nodes to delete
+view -down-> NodeController : 2: deleteNodes(keys)
+NodeController -right-> NavigationController : 3: mayDelete(key) : boolean
+NavigationController -down-> Navigation : 4: isFromMoodle(key) : boolean
+NodeController -down-> Folder : 5: freeChildren(keys)
+NodeController -down-> Scope : 6: deleteExceptions(keys)
+NodeController -down-> Node : 7: removeNodes(keys)
+NodeController -right-> ActivityRecordController : 8: recordChange(deleted)
+ActivityRecordController -down-> ActivityRecord : 9: addEntry()
+
+@enduml

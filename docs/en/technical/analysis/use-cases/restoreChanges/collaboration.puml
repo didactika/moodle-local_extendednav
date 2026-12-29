@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "System" as actor1
+
+package "Exceptions" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "MoodleRestore" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "RestrictionController" as RestrictionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Scope" as Scope
+    entity "Condition" as Condition
+    entity "Node" as Node
+  }
+}
+
+actor1 -down-> view : 1: backup
+view -down-> ScopeController : 2: restoreChanges(context, nodes)
+ScopeController -down-> Scope : 3: isIncluded() : boolean
+ScopeController -right-> RestrictionController : 4: matchConditions(node)
+RestrictionController -down-> Condition : 5: mapReferences()
+ScopeController -down-> Node : 6: hasChange(key) : boolean
+ScopeController -down-> Node : 7: settleChanges()
+
+@enduml

@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: blockUrl
-title: Bloquear las páginas de los elementos ocultos
+title: Abrir una página cuyo elemento está oculto
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Bloquear las páginas de los elementos ocultos — implementación
+# UC-005 Abrir una página cuyo elemento está oculto — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,14 +19,17 @@ Diseño: [README](../../../design/use-cases/blockUrl/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `access_guard` | servicio | `classes/local/navigation/access_guard.php` | sí |
-| `url_helper` | servicio | `classes/local/support/url_helper.php` | sí |
-| Página restringida | página | `restricted.php` | sí |
+| `hooks::before_http_headers` | método | `classes/hooks.php:62` | sí |
+| `access_guard::check` | método | `classes/local/navigation/access_guard.php:61` | sí |
+| `access_guard::evaluate` | método | `classes/local/navigation/access_guard.php:94` | sí |
+| `restricted.php` | página | `restricted.php:32` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Bloqueo y páginas de reserva | flujo principal, RN-004, RN-005 | `tests/local/navigation/access_guard_test.php` |
-| Coincidencia de URL | RN-004 | `tests/local/support/url_helper_test.php` |
-| Recorrido Behat del bloqueo | flujo principal | `tests/behat/block_access.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Users who cannot see a blocking item are sent to the Dashboard | flujo principal | `tests/behat/block_access.feature:20` | pasa |
+| immune_pages | A1, RN-005 | `tests/local/navigation/access_guard_test.php:159` | pasa |
+| allowed_node_opens_blocked_url | A2 | `tests/local/navigation/access_guard_test.php:94` | pasa |
+| Users see an error when every fallback page is blocked for them | A3 | `tests/behat/block_access.feature:49` | pasa |
+| exception_blocks_inside_its_context | RN-004 | `tests/local/navigation/access_guard_test.php:201` | pasa |

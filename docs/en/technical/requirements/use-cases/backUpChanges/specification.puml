@@ -1,18 +1,23 @@
 @startuml
-title UC-011 Back up and restore the changes of a course
-start
-:A course is backed up;
-if (Include the navigation changes?) then (yes)
-  :The changes of the course and of each activity go in the backup;
-else (no)
-endif
-:The backup is restored;
-if (Restore the navigation changes?) then (yes)
-  :Read the keys the context already sets;
-  :Keep the changes the context does not set;
-  :Point the conditions to what was restored;
-  :Save all the changes at once;
-else (no)
-endif
-stop
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "backUpChanges" as backUpChanges {
+  state "Backup of a course or an activity" as Asked
+  state "Nodes in the backup" as Written
+  state "Backup without navigation" as Without
+  state wanted <<choice>>
+  [*] -down[bold]-> Asked : backup starts
+  Asked -down[bold]-> wanted
+  wanted -left[dashed]-> Without : [left out by the site] A1
+  wanted -down[bold]-> Written : [included]
+  Written -right[dashed]-> Without : [nothing changed] A2
+  Written -down[bold]-> [*]
+  Without -down-> [*]
+}
+
 @enduml

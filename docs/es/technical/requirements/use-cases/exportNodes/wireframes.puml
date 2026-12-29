@@ -1,0 +1,11 @@
+@startsalt
+{+
+  <b>Elegir qué exportar
+  {
+    Navegaciones | ^Principal, Curso^
+    Cursos | ^Curso de historia^
+    Categorías | ^Buscar^
+  }
+  {[Exportar] | [Cancelar]}
+}
+@endsalt

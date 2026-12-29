@@ -2,21 +2,29 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "showMenus" as showMenus {
-  state " " as Request
-  state " " as Building
-  state " " as Shown
-
-  [*] --> Request : A logged-in user opens a page
-  Request --> Building : System finds the plugin on
-  Request --> [*] : The plugin is off or the user is a guest
-  Building --> Shown : System adds the items the user may see, in their language
-  Shown --> [*] : The user sees the primary navigation and the user menu
-
-  note on link
-    System: filters each item by role and language
-  end note
+  state "Page asked for" as Asked
+  state "Menus of Moodle" as Moodle
+  state "Deciding node by node" as Sorting
+  state "Menus drawn" as Drawn
+  state on <<choice>>
+  state admin <<choice>>
+  state allowed <<choice>>
+  [*] -down[bold]-> Asked : opens a page
+  Asked -down[bold]-> on
+  on -down[dashed]-> Moodle : [turned off] A1
+  on -down[bold]-> Sorting : [on]
+  Sorting -down[bold]-> admin : next node
+  admin -left[dashed]-> Sorting : [administrator, shown] A2
+  admin -down[bold]-> allowed : [anyone else]
+  allowed -right[dashed]-> Sorting : [hidden with its children] A3
+  allowed -down[bold]-> Drawn : [no node left]
+  Drawn -down[bold]-> [*]
+  Moodle -down-> [*]
 }
 
 @enduml

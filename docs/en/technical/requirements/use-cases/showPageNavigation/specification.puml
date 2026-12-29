@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "showPageNavigation" as showPageNavigation {
+  state "Page with its navigation" as Opened
+  state "New items recorded" as Recorded
+  state "Administration tree shaped" as Tree
+  state "Nearest change of each node" as Gathered
+  state "Navigation shown" as Shown
+  state "Navigation of Moodle" as Untouched
+  state on <<choice>>
+  state which <<choice>>
+  [*] -down[bold]-> Opened : opens a page
+  Opened -down[bold]-> on
+  on -down[dashed]-> Untouched : [turned off] A1
+  on -down[bold]-> which : [on]
+  which -left[dashed]-> Tree : [administration] A2
+  which -down[bold]-> Recorded : [course, activity, category, home]
+  Recorded -down[bold]-> Gathered
+  Tree -down[dashed]-> [*] : [folder with no page] A3
+  Tree -right-> Shown
+  Gathered -down[bold]-> Shown
+  Shown -down[bold]-> [*]
+  Untouched -down-> [*]
+}
+
+@enduml

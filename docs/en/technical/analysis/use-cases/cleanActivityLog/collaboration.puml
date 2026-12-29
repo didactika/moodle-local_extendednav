@@ -1,8 +1,28 @@
 @startuml
-title UC-010 Clean up the activity log — collaboration
-boundary LogSettings
-control CleanTask
-entity ActivityLog
-LogSettings --> CleanTask : 1: turn on or off
-CleanTask --> ActivityLog : 2: delete by time
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator / Scheduler" as actor1
+
+package "Log" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "CleanActivityLogView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "ActivityRecord" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: time to keep, or the hour of the task
+view -down-> ActivityRecordController : 2: isWanted() : boolean
+view -down-> ActivityRecordController : 3: cleanLog(before)
+ActivityRecordController -down-> ActivityRecord : 4: countOlder(before)
+ActivityRecordController -down-> ActivityRecord : 5: deleteOlder(before)
+
 @enduml

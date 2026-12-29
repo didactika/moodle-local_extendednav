@@ -1,0 +1,20 @@
+---
+title: Privacidad
+summary: Qué guarda el plugin sobre una persona, durante cuánto tiempo, y cómo se exporta y se elimina.
+order: 30
+---
+
+El plugin guarda dos cosas sobre una persona:
+
+| Dato | Tabla | Hasta cuándo |
+|---|---|---|
+| Cómo organizó la persona su propia página de preferencias | `local_extendednav` | Hasta que la persona vuelve a lo que fija el sitio, o se elimina la cuenta |
+| En el registro de actividad, quién hizo cada cambio y desde qué dirección IP | `local_extendednav_log` | El tiempo que diga **Conservar las entradas durante**, si la depuración está activada; si no, sin límite |
+
+El plugin no envía nada a otros sitios.
+
+## Solicitudes de datos
+
+- **Exportar**: la solicitud de datos de Moodle incluye ambas cosas.
+- **Eliminar**: la organización de la página de preferencias se elimina, y las entradas del registro se quedan sin la persona ni la dirección, para no perder el historial del sitio.
+- **Eliminar la cuenta**: la organización de la página de preferencias se elimina con ella.

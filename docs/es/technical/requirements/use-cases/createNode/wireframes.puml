@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Añadir nodo
+  {
+    Tipo | (X) Enlace | () Submenú
+    Clave | "training   " | .
+    <b>Título | "Formación   " | .
+    URL | "/course/index.php" | .
+    Visibilidad | ^Visible para todos^ | .
+  }
+  {[Guardar cambios] | [Cancelar]}
+}
+@endsalt

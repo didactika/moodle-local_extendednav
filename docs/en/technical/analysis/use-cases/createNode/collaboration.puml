@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator / Teacher" as actor1
+
+package "Navigation" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "CreateNodeView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "NodeController" as NodeController
+    control "NavigationController" as NavigationController
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Navigation" as Navigation
+    entity "Node" as Node
+    entity "ActivityRecord" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: new node
+view -down-> ScopeController : 2: mayChange(addnodes) : boolean
+view -down-> NodeController : 3: createNode(fields)
+NodeController -right-> NavigationController : 4: findNavigation(key)
+NavigationController -down-> Navigation : 5: readItems()
+NodeController -down-> Node : 6: addNode(node)
+NodeController -right-> ActivityRecordController : 7: recordChange(created)
+ActivityRecordController -down-> ActivityRecord : 8: addEntry()
+
+@enduml

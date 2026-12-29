@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "System" as actor1
+
+package "Privacy" as pkg {
+  rectangle "Incoming" <<externalLayer>> {
+    boundary "MoodlePrivacy" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Scope" as Scope
+    entity "ActivityRecord" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: person
+view -down-> ScopeController : 2: findContexts(user)
+ScopeController -down-> Scope : 3: exportPreferences(user)
+view -down-> ActivityRecordController : 4: exportChanges(user)
+ActivityRecordController -down-> ActivityRecord : 5: readByUser(user)
+
+@enduml

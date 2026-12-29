@@ -1,0 +1,40 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator / Teacher" as actor1
+
+package "Navigation" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "EditNodeView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "NodeController" as NodeController
+    control "RestrictionController" as RestrictionController
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Restriction" as Restriction
+    entity "Condition" as Condition
+    entity "Node" as Node
+    entity "Folder" as Folder
+    entity "ActivityRecord" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: changed fields
+view -down-> ScopeController : 2: lockedFields(scope)
+view -down-> NodeController : 3: updateNode(node)
+NodeController -right-> RestrictionController : 4: checkLandingPages(node)
+RestrictionController -down-> Restriction : 5: validateRules()
+RestrictionController -down-> Condition : 6: validateTree()
+NodeController -down-> Node : 7: validateNode()
+NodeController -down-> Folder : 8: placeInFolder(node)
+NodeController -right-> ActivityRecordController : 9: recordChange(updated)
+ActivityRecordController -down-> ActivityRecord : 10: addEntry(before, after)
+
+@enduml

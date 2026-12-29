@@ -1,0 +1,29 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Docente / Usuario" as actor1
+
+package "Excepciones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ResetExceptionView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Nodo" as Node
+    entity "Ámbito" as Scope
+  }
+}
+
+actor1 -down-> view : 1: nodo u orden
+view -down-> ScopeController : 2: dropChange(node)
+view -down-> ScopeController : 3: dropOrder()
+ScopeController -down-> Node : 4: isInherited() : boolean
+ScopeController -down-> Scope : 5: removeException(node)
+
+@enduml

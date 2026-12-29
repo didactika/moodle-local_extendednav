@@ -1,0 +1,20 @@
+---
+title: Privacy
+summary: What the plugin keeps about a person, for how long, and how it is exported and deleted.
+order: 30
+---
+
+The plugin keeps two things about a person:
+
+| Data | Table | Until when |
+|---|---|---|
+| How the person arranged their own Preferences page | `local_extendednav` | Until the person goes back to what the site sets, or the account is deleted |
+| In the activity log, who made each change and from which IP address | `local_extendednav_log` | As long as **Keep the entries for** says, if the clean-up is on; otherwise, with no limit |
+
+The plugin sends nothing to other sites.
+
+## Data requests
+
+- **Export**: the data request of Moodle includes both.
+- **Delete**: the arrangement of the Preferences page is deleted, and the entries of the log stay without the person and the address, so the history of the site is not lost.
+- **Delete the account**: the arrangement of the Preferences page is deleted with it.

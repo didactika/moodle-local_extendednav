@@ -1,0 +1,41 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Teacher" as A_Teacher
+
+rectangle "local_extendednav" {
+  package "Navigation" {
+    usecase "Add an item" as UC_createNode
+    usecase "Order the items" as UC_reorderNodes
+    usecase "See the items of a navigation" as UC_openNodes
+    usecase "Change an item" as UC_editNode
+    usecase "Show or hide items" as UC_changeVisibility
+  }
+  package "Exchange" {
+    usecase "Import navigations from a file" as UC_importNodes
+    usecase "Export navigations to a file" as UC_exportNodes
+  }
+  package "Exceptions" {
+    usecase "Change the navigation of a category, a course or an activity" as UC_setScopeException
+    usecase "Return an item to what the site sets" as UC_resetException
+  }
+}
+
+A_Teacher --> UC_createNode
+A_Teacher --> UC_reorderNodes
+A_Teacher --> UC_importNodes
+A_Teacher --> UC_setScopeException
+A_Teacher --> UC_openNodes
+A_Teacher --> UC_editNode
+A_Teacher --> UC_changeVisibility
+A_Teacher --> UC_exportNodes
+A_Teacher --> UC_resetException
+
+legend
+  Not drawn: 17 use cases of other actors
+end legend
+
+@enduml

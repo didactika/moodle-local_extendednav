@@ -1,15 +1,27 @@
 @startuml
 !theme plain
+skinparam linetype polyline
 hide empty members
 hide circle
-skinparam linetype polyline
+skinparam nodesep 45
+skinparam ranksep 60
 top to bottom direction
 
-class Menu
-class Node
-class Visibility
+class "Node" as Node
+class "Navigation" as Navigation
+class "Restriction" as Restriction
+class "Scope" as Scope
+class "Folder" as Folder
+class "Condition" as Condition
+class "ActivityRecord" as ActivityRecord
+class "NavigationFile" as NavigationFile
 
-Menu "1" -down- "0..*" Node
-Visibility "1" -down- "0..*" Node
+Node "0..*" -down- "1" Navigation : belongs to
+Node "1" *-down- "1" Restriction : is limited by
+Node "0..*" -down- "1" Scope : applies to
+Navigation "1" -down- "0..*" Folder : is grouped in
+Restriction "1" *-down- "0..*" Condition : is met with
+Scope "0..*" -down- "0..*" NavigationFile : travels in
+ActivityRecord "0..*" .up.> "1" Navigation : records a node of
 
 @enduml

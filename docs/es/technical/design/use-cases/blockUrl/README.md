@@ -1,13 +1,13 @@
 ---
 id: UC-005
 name: blockUrl
-title: Bloquear las páginas de los elementos ocultos
+title: Abrir una página cuyo elemento está oculto
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-005 Bloquear las páginas de los elementos ocultos — realización del diseño
+# UC-005 Abrir una página cuyo elemento está oculto — realización del diseño
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,9 +19,10 @@ Análisis: [README](../../../analysis/use-cases/blockUrl/README.md)
 
 | Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| `hooks::before_http_headers` | gancho | `classes/hooks.php` |
-| `access_guard::check` | servicio | `classes/local/navigation/access_guard.php` |
-| `access_guard::evaluate` | servicio | `classes/local/navigation/access_guard.php` |
+| `hooks::before_http_headers` | método | `classes/hooks.php:62` |
+| `access_guard::check` | método | `classes/local/navigation/access_guard.php:61` |
+| `access_guard::evaluate` | método | `classes/local/navigation/access_guard.php:94` |
+| `restricted.php` | página | `restricted.php:32` |
 
 ## Secuencia
 
@@ -31,10 +32,10 @@ Análisis: [README](../../../analysis/use-cases/blockUrl/README.md)
 
 | Operación | Entrada | Salida | Errores |
 | --- | --- | --- | --- |
-| `access_guard::evaluate(current, userid, context, addresses)` | la ruta del sitio, el usuario, el contexto de la página, cuyas excepciones se aplican, y las direcciones que tienen en ella los nodos de Moodle | null si está permitida, la ruta a la que ir, o una cadena vacía | ninguno |
+| `access_guard::evaluate` | dirección, usuario, contexto | nada, una dirección o un texto vacío | ninguno |
 
 ## Datos que toca
 
 | Tabla o entidad | Operación |
 | --- | --- |
-| `local_extendednav` | lectura |
+| `local_extendednav` | leer |

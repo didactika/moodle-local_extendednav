@@ -1,48 +1,64 @@
 @startuml
 !theme plain
+skinparam linetype polyline
 hide empty members
 hide circle
-skinparam linetype polyline
-skinparam nodesep 60
-skinparam ranksep 70
+skinparam nodesep 70
+skinparam ranksep 60
 top to bottom direction
 
-package "Level 1 - Core" <<level1>> {
-  class Node {
+package "Nivel 1 - Núcleo\n " <<level1>> {
+  class "Nodo" as Node {
     nodekey
     title
     url
-    visibility
-    blockaccess
+    icon
+    sortorder
   }
 }
-
-package "Level 2 - Structural" <<level2>> {
-  class Menu
-  class Visibility
+package "Nivel 2 - Estructurales\n " <<level2>> {
+  class "Navegación" as Navigation {
+    menu
+    enabled
+  }
+  class "Restricción" as Restriction {
+    visibility
+    roles
+    langs
+    blockaccess
+    hideadmins
+  }
+  class "Ámbito" as Scope {
+    contextid
+    inherits
+  }
+}
+package "Nivel 3 - Detalle\n " <<level3>> {
+  class "Carpeta" as Folder {
+    parentkey
+  }
+  class "Condición" as Condition {
+    availability
+  }
+}
+package "Nivel 4 - Apoyo\n " <<level4>> {
+  class "Entrada del registro" as ActivityRecord {
+    action
+    userid
+    changes
+    timecreated
+  }
+  class "Archivo de navegación" as NavigationFile
 }
 
-package "Level 3 - Detail" <<level3>> {
-  class Role
-  class Language
-  class Submenu
-  class Folder
-  class Scope
-}
-
-package "Level 4 - Support" <<level4>> {
-  class ActivityRecord
-  class ImportFile
-}
-
-Menu "1" -down- "0..*" Node : lists
-Visibility "1" -down- "0..*" Node : sets who sees
-Node "0..*" o-down- "0..*" Role : is shown to
-Node "0..*" o-down- "0..*" Language : is limited to
-Node "1" o-down- "0..*" Submenu : opens
-Node "1" -down- "0..*" ActivityRecord : leaves
-Node "0..*" -down- "0..1" Scope : applies to
-Folder "1" o-down- "0..*" Node : groups
-ImportFile ..> Node : creates
+Node "0..*" -down- "1" Navigation : pertenece a
+Node "1" *-down- "1" Restriction : se limita con
+Node "0..*" -down- "1" Scope : se aplica a
+Navigation "1" -down- "0..*" Folder : se agrupa en
+Restriction "1" *-down- "0..*" Condition : se cumple con
+Scope "0..*" -down- "0..*" NavigationFile : viaja en
+ActivityRecord "0..*" .up.> "1" Navigation : registra un nodo de
+Folder -[hidden]right- Condition
+ActivityRecord -[hidden]right- NavigationFile
 
 @enduml

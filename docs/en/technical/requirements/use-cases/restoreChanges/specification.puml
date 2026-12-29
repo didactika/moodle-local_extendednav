@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "restoreChanges" as restoreChanges {
+  state "Reading the nodes of the backup" as Reading
+  state "Restored without navigation" as Without
+  state "Matching groups, dates and activities" as Matching
+  state "Dropping the equal copies" as Settling
+  state "Exceptions restored" as Restored
+  state wanted <<choice>>
+  state own <<choice>>
+  state old <<choice>>
+  [*] -down[bold]-> wanted : restore starts
+  wanted -left[dashed]-> Without : [left out by the site] A1
+  wanted -down[bold]-> Reading : [included]
+  Reading -down[bold]-> own
+  own -left[dashed]-> Reading : [already changed] A2
+  own -down[bold]-> Matching : [new]
+  Matching -down[bold]-> old
+  old -right[dashed]-> Settling : [older backup] A3
+  Settling -left-> Restored
+  old -down[bold]-> Restored : [current]
+  Restored -down[bold]-> [*]
+  Without -down-> [*]
+}
+
+@enduml

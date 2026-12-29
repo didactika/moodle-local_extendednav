@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "exportUserData" as exportUserData {
+  state "Solicitud de datos" as Asked
+  state "Nada que entregar" as Nothing
+  state "Preferencias escritas" as Preferences
+  state "Cambios del registro escritos" as Changes
+  state has <<choice>>
+  [*] -down[bold]-> Asked
+  Asked -down[bold]-> has
+  has -left[dashed]-> Nothing : [sin datos] A1
+  Nothing -down-> [*]
+  has -down[bold]-> Preferences : [hay datos]
+  Preferences -down[bold]-> Changes
+  Changes -down[bold]-> [*]
+}
+
+@enduml

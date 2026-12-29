@@ -1,34 +1,41 @@
 ---
 id: UC-008
 name: discoverActivityItems
-title: Buscar los elementos de la navegación de cada tipo de actividad
+title: Buscar los elementos de un tipo de actividad
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Buscar los elementos de la navegación de cada tipo de actividad — realización de diseño
+# UC-008 Buscar los elementos de un tipo de actividad — realización del diseño
 
-| Vista general | Requisitos | Análisis | Diseño | Implementación | Pruebas |
+| Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/discoverActivityItems/README.md) | [Análisis](../../../analysis/use-cases/discoverActivityItems/README.md) | **Diseño** | [Implementación](../../../implementation/use-cases/discoverActivityItems/README.md) | [Pruebas](../../../implementation/use-cases/discoverActivityItems/README.md#tests) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/discoverActivityItems/README.md) | [Análisis](../../../analysis/use-cases/discoverActivityItems/README.md) | **Diseño** | [Implementación](../../../implementation/use-cases/discoverActivityItems/README.md) | [Pruebas](../../../implementation/use-cases/discoverActivityItems/README.md#pruebas) |
 
-## Clases
+Análisis: [README](../../../analysis/use-cases/discoverActivityItems/README.md)
 
-| Clase de análisis | Clase de diseño | Notas |
+## Elementos
+
+| Elemento de diseño | Tipo | Código |
 | --- | --- | --- |
-| DiscoverTask | `local_extendednav\task\discover_nodes` | Tarea programada, una vez al día a las 03:00 (minuto aleatorio). |
-| FindItemsButton | `local_extendednav_discover_nodes` (servicio web), `amd/src/manage/index.js` | 30 actividades, 8 segundos como máximo. |
-| Discovery | `local_extendednav\local\navigation\discovery` | `kind()`, `all()`, `nodes_of()`. |
-| ActivityNavigation | `local_extendednav\menu\activity` | Clave `mod_<módulo>`; elementos en el ajuste `nativenodes_mod_<módulo>`. |
-| Node | tabla `local_extendednav` | Una fila creada por `base::sync_native_nodes`. |
-
-## Decisiones
-
-- Moodle y sus plugins leen la página en construcción desde la variable global `$PAGE`, de modo que la página de la actividad ocupa su lugar mientras se construye la navegación y lo devuelve después, también cuando la construcción falla.
-- La clave de un elemento que Moodle numera es la ruta de su URL (`secondary::key_of`), la misma que usan las páginas, de modo que el elemento encontrado y el elemento mostrado son uno.
-- Primero se revisan las actividades más recientes: un plugin que añade un elemento a algunas actividades suele configurarse en las nuevas.
+| `discover_nodes::execute` | servicio web | `classes/external/discover_nodes.php:58` |
+| `discovery::kind` | método | `classes/local/navigation/discovery.php:46` |
+| `discovery::all` | método | `classes/local/navigation/discovery.php:84` |
+| `task\discover_nodes` | tarea programada | `classes/task/discover_nodes.php:42` |
 
 ## Secuencia
 
 ![Secuencia](./sequence.svg)
+
+## Contratos
+
+| Operación | Entrada | Salida | Errores |
+| --- | --- | --- | --- |
+| `local_extendednav_discover_nodes` | `menu` | `activities`, `found` | `invalidparameter`, `nopermissions` |
+
+## Datos que toca
+
+| Tabla o entidad | Operación |
+| --- | --- |
+| `local_extendednav` | crear una fila por cada elemento nuevo |

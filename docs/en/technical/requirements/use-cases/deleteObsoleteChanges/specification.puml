@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteObsoleteChanges" as deleteObsoleteChanges {
+  state "Looking for rows of deleted scopes" as Orphans
+  state "Role taken off the restrictions" as Roles
+  state "No trace left" as Clean
+  state what <<choice>>
+  state up <<choice>>
+  [*] -down[bold]-> what : something is deleted
+  what -left[dashed]-> Roles : [role] A1
+  what -down[bold]-> up : [category, course, activity]
+  up -right[dashed]-> [*] : [upgrade pending] A2
+  up -down[bold]-> Orphans : [up to date]
+  Orphans -down[bold]-> Clean
+  Roles -down-> Clean
+  Clean -down[bold]-> [*]
+}
+
+@enduml

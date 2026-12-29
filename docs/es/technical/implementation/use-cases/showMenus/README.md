@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: showMenus
-title: Mostrar los menús de un usuario
+title: Ver los menús del sitio
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Mostrar los menús de un usuario — implementación
+# UC-004 Ver los menús del sitio — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,16 +19,18 @@ Diseño: [README](../../../design/use-cases/showMenus/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `hooks` | funciones de gancho | `classes/hooks.php` | sí |
-| `primary` | menú | `classes/menu/primary.php` | sí |
-| `usermenu` | menú | `classes/menu/usermenu.php` | sí |
-| Registro de ganchos | archivo | `db/hooks.php` | sí |
+| `hooks::extend_primary_navigation` | método | `classes/hooks.php:77` | sí |
+| `primary::inject_nodes` | método | `classes/menu/primary.php:288` | sí |
+| `usermenu::build_config_value` | método | `classes/menu/usermenu.php:148` | sí |
+| `access::is_shown` | método | `classes/local/node/access.php:237` | sí |
+| `availability::allows` | método | `classes/local/node/availability.php:62` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| La navegación principal | flujo principal | `tests/menu/primary_test.php` |
-| El menú de usuario | flujo principal | `tests/menu/usermenu_test.php` |
-| Quién ve un nodo | RN-001 | `tests/local/node/access_test.php` |
-| Recorridos Behat de los menús | flujo principal | `tests/behat/primary_navigation.feature`, `tests/behat/user_menu.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| Hidden and restricted items are only shown to the right users | flujo principal | `tests/behat/primary_navigation.feature:70` | pasa |
+| Nothing changes while the primary navigation is turned off | A1 | `tests/behat/primary_navigation.feature:100` | pasa |
+| an_administrator_sees_every_node | A2 | `tests/local/node/admin_access_test.php:42` | pasa |
+| submenus | A3 | `tests/menu/primary_test.php:137` | pasa |
+| dates_decide_who_sees_a_node | RN-016 | `tests/local/node/availability_test.php:58` | pasa |

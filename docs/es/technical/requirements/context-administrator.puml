@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Contexto - Administrador
+
+state "SITE_READY" as SITE_READY
+state "NAVIGATION_OPEN" as NAVIGATION_OPEN
+state "NODE_SAVED" as NODE_SAVED
+state "FILE_READY" as FILE_READY
+state "HISTORY_OPEN" as HISTORY_OPEN
+state "STATE_SWITCHED" as STATE_SWITCHED
+
+[*] -down-> SITE_READY
+SITE_READY -down-> NAVIGATION_OPEN : openNodes
+SITE_READY -left-> STATE_SWITCHED : switchNavigation
+SITE_READY -right-> HISTORY_OPEN : openActivityLog
+SITE_READY -right-> HISTORY_OPEN : openExceptions
+HISTORY_OPEN -down-> [*] : cleanActivityLog
+NAVIGATION_OPEN -down-> NODE_SAVED : createNode
+NAVIGATION_OPEN -down-> NODE_SAVED : editNode
+NAVIGATION_OPEN -down-> NODE_SAVED : deleteNodes
+NAVIGATION_OPEN -down-> NODE_SAVED : discoverActivityItems
+NODE_SAVED -up-> NAVIGATION_OPEN : changeVisibility
+NODE_SAVED -right-> NODE_SAVED : reorderNodes
+NAVIGATION_OPEN -right-> FILE_READY : exportNodes
+FILE_READY -left-> NAVIGATION_OPEN : importNodes
+NODE_SAVED -down-> [*]
+STATE_SWITCHED -down-> [*]
+
+@enduml

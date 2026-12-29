@@ -1,0 +1,43 @@
+---
+title: Consultar el registro de actividad
+summary: Mira quién creó, cambió o eliminó cada nodo de una navegación, cuándo y qué hizo cada cambio.
+order: 60
+---
+
+Esta página es para quien gestiona la navegación del sitio: los administradores y las personas que tienen `local/extendednav:manage`.
+
+<Steps>
+1. Ve a **Administración del sitio > Informes > Navegación ampliada > Registro de actividad**.
+2. Elige la navegación en la columna de la izquierda.
+3. Busca por nodo o por persona, o filtra por **Acción** o por **Fecha**.
+4. Selecciona los campos de un cambio para ver sus valores antes y después.
+</Steps>
+
+<Screenshot src="asset:activity.webp" width={1440} height={900} alt="El registro de actividad de la navegación principal, con la hora, el nodo, la acción, la persona y la dirección IP de cada cambio" caption="El registro de actividad: una fila por cambio, del más reciente al más antiguo." url="/local/extendednav/activity.php" />
+
+La lista muestra primero los cambios más recientes: cuándo, qué nodo, qué se hizo, quién lo hizo y desde qué dirección IP. Selecciona la columna **Fecha** para poner primero los más antiguos.
+
+<Screenshot src="asset:activity-changes.webp" width={1440} height={900} alt="El diálogo Cambios de un nodo, con el título, la visibilidad y los roles antes y después" caption="Lo que hizo un cambio, campo a campo." url="/local/extendednav/activity.php" />
+
+| Filtro | Qué hace |
+|---|---|
+| Búsqueda | Encuentra un nodo por su clave, o una persona por su nombre |
+| **Acción** | Muestra solo los cambios de las acciones elegidas, con el número de cada una |
+| **Fecha** | Hoy, los últimos 7 días, este mes, los últimos 30 días, o dos días a su elección |
+
+El registro va por páginas. Debajo, **Filas por página** fija cuántos cambios tiene cada una, y las flechas llevan a la primera página, a la anterior, a la siguiente y a la última. El botón del final de la fila de filtros los borra. En una pantalla estrecha, los menús se agrupan en un único menú, **Filtros**. Nada recarga la página.
+
+El plugin guarda estas entradas en una tabla propia, así que la página se abre al momento por largo que sea el registro de Moodle, y funciona aunque el registro estándar esté desactivado. Cada cambio sigue siendo también un evento de Moodle, y los registros del sitio lo recogen como cualquier otro.
+
+> [!NOTE]
+> Al actualizar el plugin desde una versión sin esta tabla, una tarea copia los cambios anteriores desde el registro estándar de Moodle, empezando por los más recientes, cada vez que se ejecuta el cron hasta que termina. Mientras tanto, la página avisa de que pueden faltar algunos. No se elimina nada del registro de Moodle, y los cambios que este ya no conserva no se pueden recuperar.
+
+## Mantener corto el registro
+
+<Steps>
+1. Ve a **Administración del sitio > Informes > Navegación ampliada > Ajustes del registro de actividad**.
+2. Activa **Depurar el registro de actividad** y fija **Conservar las entradas durante**.
+3. Guarda.
+</Steps>
+
+Una tarea programada elimina cada día las entradas del plugin más antiguas que ese tiempo, y ninguna del registro de Moodle, que sigue su propia retención. La tarea se activa y se desactiva con el ajuste. Consulta [Ajustes](page:reference/settings).

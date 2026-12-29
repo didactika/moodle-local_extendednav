@@ -19,14 +19,17 @@ Requirements: [README](../../../requirements/use-cases/cleanActivityLog/README.m
 
 | Class | Stereotype | Responsibility |
 | --- | --- | --- |
-| LogSettings | boundary | The page of the settings of the activity log. |
-| CleanTask | control | Turns itself on and off with the settings and deletes the old entries. |
-| ActivityLog | entity | The log of the plugin, where the entries are. |
+| CleanActivityLogView | boundary | The page that the actor uses. |
+| ActivityRecordController | control | Writes, reads and cleans the activity log. |
+| ActivityRecord | entity | An entry of the activity log, written when a node is created, changed or deleted. |
+
+## Alternative flows
+
+| ID | Classes and messages that handle it |
+| --- | --- |
+| A1 | `isWanted` is false. |
+| A2 | `countOlder` is zero. |
 
 ## Collaboration
 
 ![Collaboration](./collaboration.svg)
-
-## Notes
-
-The events that the log of Moodle keeps of the same changes follow the retention of that log.

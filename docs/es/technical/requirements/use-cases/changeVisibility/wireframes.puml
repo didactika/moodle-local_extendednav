@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Ocultar nodos
+  {
+    [ ] Ocultar también a los administradores
+    [X] Bloquear también la URL
+  }
+  {[Cancelar] | [Ocultar]}
+}
+@endsalt

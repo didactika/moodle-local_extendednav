@@ -1,0 +1,21 @@
+---
+title: Compatibilidad
+summary: Las versiones de Moodle, los temas y los idiomas con los que funciona el plugin.
+order: 40
+---
+
+| Moodle | Rama | Versiones |
+|---|---|---|
+| 4.5 a 5.2 | `MOODLE_405_STABLE` | `X.Y.Z-m405` |
+| 5.3 | `main` | `X.Y.Z-m503` |
+
+Las dos líneas tienen las mismas funciones. La versión de PHP es la que pide tu versión de Moodle.
+
+| Elemento | Qué funciona |
+|---|---|
+| Tema | Boost y los temas basados en él. Un tema que no dibuja los menús de Boost, como Classic, no muestra ningún cambio |
+| Idiomas de la interfaz | Inglés, español, francés, italiano y portugués |
+
+## La aplicación de Moodle
+
+El plugin cambia solo la navegación del sitio web. La aplicación de Moodle tiene sus propios menús y no muestra ninguno de los cambios, por lo que un elemento oculto o bloqueado en el sitio web puede seguir siendo accesible en la aplicación: para impedir la entrada a un curso o a una actividad, usa los permisos y las restricciones de acceso de Moodle. Las páginas del plugin se abren en un navegador. No hay una versión de ellas para la aplicación, porque son para administradores y profesores.

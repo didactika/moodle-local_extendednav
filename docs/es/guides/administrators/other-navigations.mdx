@@ -1,0 +1,79 @@
+---
+title: Cambiar las otras navegaciones
+summary: Ordena, renombra, oculta y amplía la navegación de la página principal del sitio, de un curso, de cada tipo de actividad y de una categoría.
+order: 30
+---
+
+Esta página es para quien gestiona la navegación del sitio: los administradores y las personas que tienen `local/extendednav:manage`. Además de la navegación principal y el menú de usuario, el plugin cambia las navegaciones que Moodle dibuja bajo la cabecera de una página: la de la **página principal del sitio**, la de un **curso**, la de cada **tipo de actividad** (foros, tareas, cuestionarios y los demás) y la de una **categoría**. La administración del sitio y la página de preferencias tienen su propia página: consulta [Dar forma a la administración del sitio](page:guides/administrators/site-administration) y [Organizar la página de preferencias del sitio](page:guides/administrators/arrange-preferences).
+
+## Cambiar una de ellas
+
+<Steps>
+1. Ve a **Administración del sitio > Apariencia > Navegación ampliada > Gestionar la navegación** y elige la navegación en la columna de la izquierda: **Página principal del sitio**, **Curso** o **Categoría**. Para una actividad, elige **Actividades** y después su tipo.
+2. Oculta, ordena o edita un nodo con los botones de su fila, o añade uno con **Añadir nodo**.
+3. Abre una página de ese tipo para ver el resultado.
+</Steps>
+
+<Screenshot src="asset:manage-course.webp" width={1440} height={900} alt="La página de gestión con la navegación del curso elegida y sus nodos en lista" caption="La página de gestión: las navegaciones a la izquierda y los nodos de la elegida a la derecha." url="/local/extendednav/manage.php?menu=course" />
+
+Un cambio se guarda al pulsar su botón. Se aplica a todas las páginas de esa navegación, salvo donde un curso o una actividad tenga el suyo.
+
+## Qué se puede hacer con un nodo
+
+| Acción | Cómo |
+|---|---|
+| Ocultarlo o mostrarlo | El botón de ojo de su fila, o **Ocultar** y **Mostrar** en la barra que aparece al seleccionar nodos. Al ocultar se pregunta si se ocultan también a los administradores y si se bloquean sus URL, para quien pueda restringirlos |
+| Ordenarlo | Arrástralo por su asa; los nodos seleccionados con él van también. Consulta [Ordenar los elementos](page:guides/administrators/order-items) |
+| Renombrarlo o cambiar su URL | Edítalo y rellena **Título** o **URL**. Un campo vacío conserva lo que da Moodle |
+| Restringirlo | Edítalo y elige los roles o los idiomas que lo ven |
+| Decidir dónde va | Edítalo y elige **Dónde va**: donde lo sitúa Moodle, siempre en el menú **Más**, o en la barra, fuera del menú |
+| Añadir un nodo propio | **Añadir nodo**. El título y la URL son obligatorios |
+
+Las navegaciones secundarias no tienen submenús ni dibujan iconos, así que sus nodos no tienen padre ni icono, y la lista no deja sitio para uno.
+
+## Los tipos de actividad
+
+**Actividades** abre la lista de los tipos de actividad, porque los tipos son muchos y cada uno tiene su propia navegación: un foro tiene **Suscripciones**, una tarea tiene **Entregas**, y un plugin puede añadir un elemento a un solo tipo. La lista muestra cada tipo con su icono, cuántas actividades del tipo tiene el sitio y en cuántos cursos, lo que el sitio cambia en su navegación (los elementos ocultos, restringidos, renombrados y añadidos), cuántas categorías, cursos y actividades la cambian por su cuenta y cuándo se cambió por última vez. Los tipos que usa el sitio van primero. La lista va por páginas: elige cuántos tipos tiene cada una en **Filas por página** y muévete con las flechas, que llevan a la primera página, a la anterior, a la siguiente y a la última. Busca por nombre, en todas las páginas a la vez; selecciona un tipo para abrir su navegación. Un cambio hecho en la navegación de los foros se aplica a todos los foros y a ningún otro tipo.
+
+<Screenshot src="asset:manage-kinds.webp" width={1440} height={900} alt="La lista de los tipos de actividad, con su uso y lo que el sitio cambia en cada uno" caption="Los tipos de actividad: elige uno para cambiar su navegación." url="/local/extendednav/manage.php?menu=activities" />
+
+<Screenshot src="asset:manage-activity.webp" width={1440} height={900} alt="La página de gestión con la navegación de los foros elegida en Actividades" caption="La navegación de un tipo de actividad." url="/local/extendednav/manage.php?menu=mod_forum" />
+
+## Ver lo que muestra Moodle
+
+Moodle no tiene una lista de los nodos de estas navegaciones: dependen de la página, de quién mira y de los plugins que añaden los suyos. El plugin registra cada nodo la primera vez que una página lo muestra, de modo que la lista se llena a medida que se usa el sitio. Un nodo de Moodle aparece en la lista con la URL y el título que le da Moodle, y se puede cambiar desde entonces.
+
+Cada tipo de actividad se revisa además una vez al día: la tarea programada **Buscar los elementos de la navegación de cada tipo de actividad** construye, como administrador, la navegación de las actividades más recientes de cada tipo y enumera todos los elementos que encuentra. Un elemento que un plugin añade solo a algunas actividades (un informe para las tareas que lo usan, por ejemplo) aparece en cuanto una actividad del sitio lo tiene. En la lista de un tipo de actividad, **Buscar elementos** hace lo mismo al instante para ese tipo e indica cuántas actividades revisó y cuántos elementos añadió.
+
+Mientras la lista de una navegación está vacía, selecciona **Buscar los nodos**: el plugin abre una página del sitio que muestra esa navegación (un curso, una actividad, una categoría o la página principal del sitio), sin salir de la página de gestión, y enumera lo que encuentra. **Abrir una página que la muestra** abre la misma página en una pestaña nueva.
+
+## La lista
+
+La lista muestra todos los nodos de la navegación, sin páginas, para poder ordenar toda la navegación. En la navegación principal, el menú de usuario, las preferencias y la administración del sitio los nodos son carpetas: un nodo que contiene otros tiene una pequeña carpeta tras su nombre, y su nombre lo abre. Dentro de una carpeta, la ruta sobre la lista indica dónde está y permite volver. Una búsqueda o un filtro mira en todos los niveles a la vez, de modo que las carpetas y los elementos se encuentran estén donde estén.
+
+Busca por título, clave o URL. Tres menús reducen la lista, y cada uno indica cuántos nodos tiene cada opción:
+
+- **Visibilidad**: los nodos visibles para todos, restringidos u ocultos.
+- **Origen**: los nodos de Moodle (o de otro plugin), marcados **Moodle**, y los nodos añadidos en esta página, marcados **Añadido**.
+- **Restricción**: los nodos con un tipo de restricción, los mismos que dicen las etiquetas: roles, idiomas, una URL bloqueada, oculto también a los administradores, condiciones, programado, finalizado, una ubicación propia o siempre visible. Se pueden elegir varios tipos; se enumera un nodo con cualquiera de ellos.
+
+La columna **Visibilidad** muestra la visibilidad de cada nodo y, junto a ella, una etiqueta por cada tipo de restricción: **Roles**, **Idiomas**, **URL bloqueada**, **También administradores**, **Solo administradores**. Sitúa el puntero sobre una etiqueta para leer su restricción en una frase. Selecciona una etiqueta para abrir **Quién lo ve**, que enumera todas las restricciones del nodo, una fila por etiqueta, con el botón **Editar nodo**. El botón al final de la fila de filtros borra la búsqueda y los filtros. Un texto cortado con puntos suspensivos muestra su texto completo al situar el puntero sobre él.
+
+<Screenshot src="asset:restrictions-dialog.webp" width={1440} height={900} alt="El diálogo Quién lo ve, con una fila por cada etiqueta de la visibilidad de un nodo" caption="Selecciona una etiqueta para leer todas las restricciones del nodo." url="/local/extendednav/manage.php?menu=primary" />
+
+Todas las filas tienen los mismos botones, en el mismo lugar: primero mostrar u ocultar, después editar y después eliminar. Una acción que no se puede hacer en un nodo, como eliminar un nodo de Moodle, sigue en su lugar, desactivada y en gris. Sitúa el puntero sobre cualquier otro botón para leer lo que hace.
+
+La barra de la selección ofrece solo lo que permiten los nodos seleccionados: **Mostrar** cuando alguno no es visible para todos, **Ocultar** cuando alguno es visible y **Eliminar** cuando alguno fue añadido. La pregunta antes de **Ocultar** tiene dos interruptores, **Ocultar también a los administradores** y **Bloquear también la URL**; la pregunta enumera los nodos que deja como están. **Bloquear también la URL** solo se ofrece cuando alguno de los nodos tiene una dirección del sitio: un submenú, una sección o un enlace externo no tienen ninguna que bloquear. Del mismo modo, el formulario de un nodo solo ofrece **Bloquear el acceso por URL** mientras el nodo es un enlace del sitio.
+
+<Screenshot src="asset:hide-dialog.webp" width={1440} height={900} alt="La pregunta antes de ocultar un nodo, con los interruptores para ocultarlo a los administradores y bloquear su URL" caption="Ocultar un nodo puede bloquear también su URL, en un solo paso." url="/local/extendednav/manage.php?menu=course" />
+
+<Screenshot src="asset:manage-selection.webp" width={1440} height={900} alt="Dos nodos seleccionados, con la barra de acciones sobre la lista" caption="Selecciona nodos para mostrarlos, ocultarlos o eliminarlos juntos." url="/local/extendednav/manage.php?menu=course" />
+
+> [!NOTE]
+> Nada recarga la página: un cambio se guarda al pulsar su botón y la lista se dibuja de nuevo al instante.
+
+## Un recorrido guiado
+
+La primera vez que abres la página **Navegación** de un curso o una actividad, un recorrido guiado explica la lista, el orden, el botón de ojo, las etiquetas y cómo añadir un nodo. Se muestra una sola vez. Un administrador lo gestiona en **Administración del sitio > Apariencia > Recorridos de usuario**.
+
+Para que una de estas navegaciones vuelva a dibujarse como lo hace Moodle, consulta [Activar o desactivar las navegaciones](page:guides/administrators/turn-navigations-off).

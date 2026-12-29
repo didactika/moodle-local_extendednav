@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteNodes" as deleteNodes {
+  state "Asking to confirm" as Asking
+  state "Node of Moodle kept" as Kept
+  state "Children at the top level" as Freed
+  state "Nodes and exceptions deleted" as Gone
+  state may <<choice>>
+  state holds <<choice>>
+  [*] -down[bold]-> may : selects the bin
+  may -left[dashed]-> Kept : error: [Moodle adds it] A1
+  may -down[bold]-> Asking : [can be deleted]
+  Asking -right[dotted]-> [*] : cancel A2
+  Asking -down[bold]-> holds : confirms
+  holds -left[dashed]-> Freed : [holds nodes] A3
+  Freed -right-> Gone
+  holds -down[bold]-> Gone : [holds none]
+  Gone -down[bold]-> [*]
+  Kept -down-> [*]
+}
+
+@enduml

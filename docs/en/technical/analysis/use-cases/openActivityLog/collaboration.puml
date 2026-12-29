@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Log" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "OpenActivityLogView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityRecordController" as ActivityRecordController
+    control "NodeController" as NodeController
+    control "NavigationController" as NavigationController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "ActivityRecord" as ActivityRecord
+    entity "Node" as Node
+    entity "Navigation" as Navigation
+  }
+}
+
+actor1 -down-> view : 1: navigation and filters
+view -down-> ActivityRecordController : 2: listChanges(navigation, filters)
+ActivityRecordController -down-> ActivityRecord : 3: isCopyPending() : boolean
+ActivityRecordController -down-> ActivityRecord : 4: describeChange()
+ActivityRecordController -right-> NodeController : 5: findNodes(keys)
+NodeController -down-> Node : 6: readTitles()
+view -down-> NavigationController : 7: listNavigations()
+NavigationController -down-> Navigation : 8: readNames()
+
+@enduml

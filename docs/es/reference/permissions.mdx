@@ -1,0 +1,31 @@
+---
+title: Permisos
+summary: Las capacidades del plugin, los roles que las tienen y qué permite cada una.
+order: 20
+---
+
+| Capacidad | Roles por defecto | Permite al usuario |
+|---|---|---|
+| `local/extendednav:manage` | Ninguno | Gestionar los elementos, importar, exportar y ver el registro de actividad, en el contexto del sistema |
+| `local/extendednav:viewcontext` | Profesor con permiso de edición, gestor | Ver la navegación de una categoría, un curso o una actividad |
+| `local/extendednav:managecontext` | Profesor con permiso de edición, gestor | Gestionar la navegación de una categoría, un curso o una actividad; cada tipo de cambio necesita además su propia capacidad |
+| `local/extendednav:changevisibility` | Profesor con permiso de edición, gestor | Mostrar y ocultar los nodos de una categoría, un curso o una actividad |
+| `local/extendednav:changeorder` | Profesor con permiso de edición, gestor | Ordenar los nodos, elegir su padre y dónde van |
+| `local/extendednav:changetitles` | Profesor con permiso de edición, gestor | Renombrar los nodos y cambiar sus textos de ayuda |
+| `local/extendednav:changeicons` | Profesor con permiso de edición, gestor | Cambiar los iconos de los nodos y cómo se abren |
+| `local/extendednav:changelinks` | Profesor con permiso de edición, gestor | Cambiar las URL de los nodos |
+| `local/extendednav:changeconditions` | Profesor con permiso de edición, gestor | Restringir los nodos: roles, idiomas, restricciones de acceso, administradores y bloqueo |
+| `local/extendednav:addnodes` | Profesor con permiso de edición, gestor | Añadir nodos propios |
+| `local/extendednav:deletenodes` | Profesor con permiso de edición, gestor | Eliminar los nodos añadidos, o devolver la navegación a lo que fija el sitio |
+| `local/extendednav:personalise` | Usuario autenticado | Organizar y ocultar las opciones de la propia página de preferencias |
+
+Los usuarios que tienen `local/extendednav:manage` encuentran la página de gestión en el mismo lugar que los administradores.
+
+> [!WARNING]
+> Quien tiene `local/extendednav:manage` decide el menú de todos los usuarios y qué páginas están bloqueadas. Concédela solo a personas en las que confiarías la navegación del sitio.
+
+## En una categoría, un curso o una actividad
+
+Quien gestiona la navegación del sitio puede cambiar la navegación de cualquier categoría, curso y actividad, sin estar matriculado en el curso. En una categoría, un curso o una actividad, lo que una persona puede hacer depende de las capacidades que tenga allí; los profesores con permiso de edición y los gestores las tienen todas por defecto.
+
+Un cambio que la persona no puede hacer no se ofrece: su campo no está en el formulario, y su botón en la fila está desactivado. Concede una capacidad a otros roles, como los profesores sin permiso de edición, en un curso o en una categoría con los permisos de Moodle. Consulta [Permisos](page:reference/permissions).

@@ -1,0 +1,21 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Integration" as A_Integration
+
+rectangle "local_extendednav" {
+  package "Integration" {
+    usecase "Change the navigations from another system" as UC_changeNavigations
+  }
+}
+
+A_Integration --> UC_changeNavigations
+
+legend
+  Not drawn: 25 use cases of other packages
+end legend
+
+@enduml

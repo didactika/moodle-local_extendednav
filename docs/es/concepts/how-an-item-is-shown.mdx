@@ -11,20 +11,20 @@ Cada elemento tiene una visibilidad, y también puede limitarse a algunos idioma
 | Visibilidad | En el menú | Con **Bloquear el acceso por URL** |
 |---|---|---|
 | Visible para todos | Se muestra a todo usuario con sesión iniciada, sin límites | No disponible |
-| Restringido | Se muestra a los usuarios a los que está restringido: los que tienen uno de los roles permitidos, en cualquier contexto, los que cumplen sus [restricciones de acceso](page:guides/conditions), o los que cumplen ambas cosas cuando tiene las dos. Necesita al menos una de ellas | Quien no lo ve no puede abrir su URL |
+| Restringido | Se muestra a los usuarios a los que está restringido: los que tienen uno de los roles permitidos, en cualquier contexto, los que cumplen sus [restricciones de acceso](page:guides/administrators/conditions), o los que cumplen ambas cosas cuando tiene las dos. Necesita al menos una de ellas | Quien no lo ve no puede abrir su URL |
 | No visible | Oculto para todos | Nadie puede abrir su URL |
 
-<Screenshot src="asset:node-form-access.webp" alt="La sección Quién lo ve del formulario de un elemento, con su visibilidad, los roles permitidos, los idiomas y la opción de bloquear la URL" caption="Un elemento restringido a dos roles, con su URL bloqueada para todos los demás." url="/local/extendednav/edit.php" />
+<Screenshot src="asset:node-form-access.webp" width={1440} height={900} alt="La sección Quién lo ve del formulario de un elemento, con su visibilidad, los roles permitidos, los idiomas y la opción de bloquear la URL" caption="Un elemento restringido a dos roles, con su URL bloqueada para todos los demás." url="/local/extendednav/edit.php" />
 
 ## Idiomas
 
 Un elemento limitado a **idiomas** solo se muestra a los usuarios cuyo idioma actual es uno de ellos (el español `es` incluye también el español de México `es_mx`). Los idiomas nunca bloquean una URL, porque los usuarios pueden cambiar de idioma por sí mismos.
 
-Para traducir un elemento, cree un elemento por idioma: por ejemplo `help_en` para inglés y `help_es` para español, con la misma URL o con una traducida.
+Para traducir un elemento, crea un elemento por idioma: por ejemplo `help_en` para inglés y `help_es` para español, con la misma URL o con una traducida.
 
 ## Submenús
 
-La navegación principal y el menú de usuario tienen un nivel de submenús. Un **submenú** es un elemento sin URL que contiene enlaces: los abre en lugar de llevar a una página. Establezca el **Padre** de un enlace para mostrarlo en un submenú. Cuando un elemento de Moodle contiene enlaces, los abre en lugar de seguir su URL; su formulario lo indica, y la URL sigue contando para el bloqueo.
+La navegación principal y el menú de usuario tienen un nivel de submenús. Un **submenú** es un elemento sin URL que contiene enlaces: los abre en lugar de llevar a una página. Establece el **Padre** de un enlace para mostrarlo en un submenú. Cuando un elemento de Moodle contiene enlaces, los abre en lugar de seguir su URL; su formulario lo indica, y la URL sigue contando para el bloqueo.
 
 ## El elemento activo
 

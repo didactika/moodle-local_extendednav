@@ -1,0 +1,18 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as M
+participant "observer" as obs
+participant "sync_custom_menu" as task
+participant "menu" as menu
+participant "install.php" as inst
+M -> obs : config_log_created; A1 no es un menú
+obs -> task : queue_adhoc_task()
+M -> task : execute()
+task -> menu : sync_from_config()
+inst -> menu : A2 sync_native_nodes(), sync_from_config()
+
+@enduml

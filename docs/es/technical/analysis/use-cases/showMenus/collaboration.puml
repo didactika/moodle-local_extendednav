@@ -1,18 +1,34 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Moodle" as user <<actor>>
-class "Hooks" as hooks <<control>>
-class "Menu" as menu <<control>>
-class "Node access" as access <<control>>
-class "Node" as node <<entity>>
+actor "Usuario" as actor1
 
-user --> hooks : 1: primary_extend, before_standard_head
-hooks --> menu : 2: inject_nodes, build_config_value
-menu --> node : 3: the nodes of the menu
-menu --> access : 4: is the node shown to this user and language
+package "Presentación" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ShowMenusView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NavigationController" as NavigationController
+    control "RestrictionController" as RestrictionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Navegación" as Navigation
+    entity "Restricción" as Restriction
+    entity "Condición" as Condition
+    entity "Nodo" as Node
+  }
+}
+
+actor1 -down-> view : 1: página
+view -down-> NavigationController : 2: drawMenus(user)
+NavigationController -down-> Navigation : 3: isEnabled() : boolean
+NavigationController -right-> RestrictionController : 4: isShown(node, user) : boolean
+RestrictionController -down-> Restriction : 5: matchRoles(user)
+RestrictionController -down-> Condition : 6: areMet(user) : boolean
+NavigationController -down-> Node : 7: readNodes()
 
 @enduml

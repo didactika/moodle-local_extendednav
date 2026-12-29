@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator or teacher" as A
+participant "list" as list
+participant "change_nodes" as ws
+participant "manager" as mgr
+participant "access_guard" as guard
+A -> list : eye
+list --> A : question; A1 none to show, A4 cancel
+list -> ws : set_visibility(…, hideadmins, blockaccess)
+ws -> ws : require_scope(changevisibility, changeconditions)
+ws -> mgr : set_visibility()
+mgr -> mgr : A2 is_protected() left as it is
+mgr -> guard : check_fallbacks(); A3 not blocked
+ws --> list : count
+list --> A : list drawn again
+
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "resetException" as resetException {
+  state "Nodo con una excepción" as Exception
+  state "Pidiendo confirmación" as Confirming
+  state "El nodo sigue al sitio" as Followed
+  state "Nodo eliminado" as Removed
+  state "Orden heredado" as Order
+  state inherited <<choice>>
+  [*] -down[bold]-> Exception
+  Exception -left[dashed]-> Order : renuncia al orden A2
+  Exception -down[bold]-> Confirming : selecciona Volver
+  Confirming -right[dotted]-> [*] : cancelar A3
+  Confirming -down[bold]-> inherited : confirma
+  inherited -down[dashed]-> Removed : [solo aquí] A1
+  inherited -down[bold]-> Followed : [del entorno]
+  Followed -down[bold]-> [*]
+  Removed -down-> [*]
+  Order -down-> [*]
+}
+
+@enduml

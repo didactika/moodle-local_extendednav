@@ -2,19 +2,21 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as p0
-participant "manage/index.js" as p1
-participant "get_scopes / change_nodes" as p2
-participant "manager" as p3
-database "local_extendednav" as p4
-
-p0 -> p1 : acts on the list
-p1 -> p2 : web-service function
-p2 -> p3 : applies the rules
-p3 -> p4 : reads and writes the rows
-p3 --> p2 : done
-p2 --> p1 : rows and counts
-p1 --> p0 : the list drawn again
+actor "Teacher" as A
+participant "context.php" as page
+participant "context_scope" as scope
+participant "edit.php" as edit
+participant "manager" as mgr
+A -> page : contextid
+page -> scope : require_view(), menus()
+page --> A : list; A1 actions disabled
+A -> edit : change of a node
+edit -> scope : can(), locked_fields()
+scope --> A : A2 not allowed
+edit -> mgr : save_scoped(node)
+mgr -> mgr : ensure_row(), drop_content() (A3)
+edit --> A : list with the exception
 
 @enduml

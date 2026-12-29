@@ -1,0 +1,25 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "Scheduler" as A_Scheduler
+
+rectangle "local_extendednav" {
+  package "Log" {
+    usecase "Clean up the activity log" as UC_cleanActivityLog
+    usecase "See who changed a navigation" as UC_openActivityLog
+  }
+}
+
+A_Administrator --> UC_cleanActivityLog
+A_Scheduler --> UC_cleanActivityLog
+A_Administrator --> UC_openActivityLog
+
+legend
+  Not drawn: 24 use cases of other packages
+end legend
+
+@enduml

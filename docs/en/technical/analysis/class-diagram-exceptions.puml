@@ -1,0 +1,42 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Exceptions" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary SetScopeExceptionView
+    boundary MoodleBackup
+    boundary OpenExceptionsView
+    boundary MoodleRestore
+    boundary ResetExceptionView
+    boundary MoodleEvents
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ScopeController
+    control NodeController
+    control NavigationController
+    control RestrictionController
+  }
+}
+
+SetScopeExceptionView --> ScopeController
+SetScopeExceptionView --> NodeController
+NodeController --> ScopeController
+MoodleBackup --> ScopeController
+OpenExceptionsView --> ScopeController
+ScopeController --> NavigationController
+MoodleRestore --> ScopeController
+ScopeController --> RestrictionController
+ResetExceptionView --> ScopeController
+MoodleEvents --> ScopeController
+MoodleEvents --> NodeController
+NodeController --> RestrictionController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

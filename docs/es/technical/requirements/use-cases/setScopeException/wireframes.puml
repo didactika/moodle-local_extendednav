@@ -1,11 +1,13 @@
 @startsalt
-{
-  {* Navegación del curso, para un curso }
-  ==
+{+
+  <b>Navegación de Curso de historia
   {
-    Navegaciones | Se aplica a: ^Pedagogía digital 101^
-    "Buscar nodos" | ^Visibilidad^
-    Calificaciones | Excepción | No visible | [ Volver ]
+    Navegación | ^Curso^
+  }
+  {#
+    <b>Título | Visibilidad | .
+    Participantes | No visible | Excepción
+    Calificaciones | Visible para todos | Heredado
   }
 }
 @endsalt

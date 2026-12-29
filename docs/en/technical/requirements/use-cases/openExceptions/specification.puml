@@ -1,0 +1,23 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "openExceptions" as openExceptions {
+  state "Scopes that change a navigation" as Scopes
+  state "No exception" as None
+  state "Navigation of the scope" as Scope
+  state any <<choice>>
+  [*] -down[bold]-> any : opens Exceptions
+  any -left[dashed]-> None : [none] A2
+  any -down[bold]-> Scopes : [some]
+  Scopes -right[dashed]-> any : searches or chooses a kind A1
+  Scopes -down[bold]-> Scope : selects one
+  Scope -down[bold]-> [*]
+  None -down-> [*]
+}
+
+@enduml

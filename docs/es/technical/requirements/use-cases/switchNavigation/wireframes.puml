@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Estado de las navegaciones
+  {
+    Navegación ampliada | [X]
+    Principal | [X]
+    Menú de usuario | [ ]
+  }
+}
+@endsalt

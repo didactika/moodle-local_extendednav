@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "changeNavigations" as changeNavigations {
+  state "Function called with a token" as Called
+  state "Navigations returned" as Listed
+  state "Fields merged with the node" as Merged
+  state "Identifier and warnings returned" as Saved
+  state "Error returned" as Refused
+  state allowed <<choice>>
+  state locked <<choice>>
+  state valid <<choice>>
+  [*] -down[bold]-> Called
+  Called -down[bold]-> allowed
+  allowed -right[dashed]-> Refused : error: [no capability] A1
+  allowed -down[bold]-> Listed : [allowed]
+  Listed -down[bold]-> locked : sends a node
+  locked -right[dashed]-> Refused : error: [locked field] A3
+  locked -down[bold]-> Merged : [may change]
+  Merged -down[bold]-> valid
+  valid -right[dashed]-> Refused : error: [not valid] A2
+  valid -down[bold]-> Saved : [valid]
+  Saved -down[bold]-> [*]
+  Refused -down-> [*]
+}
+
+@enduml

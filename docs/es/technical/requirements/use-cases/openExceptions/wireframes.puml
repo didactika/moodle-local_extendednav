@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Excepciones
+  {
+    "Buscar     " | ^Tipo de contexto^
+  }
+  {#
+    Contexto | Cambios
+    Curso de historia | Curso: 2 nodos
+  }
+}
+@endsalt

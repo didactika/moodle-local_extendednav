@@ -1,13 +1,36 @@
 @startuml
-title UC-009 Organizar la página de preferencias — colaboración
-boundary PreferencesPage
-boundary NavigationPage
-control PreferencesInjector
-control ContextScope
-entity Node
-PreferencesPage --> NavigationPage : 1: Organizar mis preferencias
-NavigationPage --> ContextScope : 2: qué puede hacer la persona
-NavigationPage --> Node : 3: guardar el cambio en el contexto del usuario
-PreferencesPage --> PreferencesInjector : 4: construir los ajustes
-PreferencesInjector --> Node : 5: leer el sitio y el usuario
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Usuario" as actor1
+
+package "Preferencias" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ArrangePreferencesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "NodeController" as NodeController
+    control "NavigationController" as NavigationController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Ámbito" as Scope
+    entity "Nodo" as Node
+    entity "Carpeta" as Folder
+    entity "Navegación" as Navigation
+  }
+}
+
+actor1 -down-> view : 1: cambio de una opción
+view -down-> ScopeController : 2: mayPersonalise(user) : boolean
+ScopeController -down-> Scope : 3: readUser()
+view -down-> NodeController : 4: saveException(option, user)
+NodeController -down-> Node : 5: isProtected() : boolean
+NodeController -right-> NavigationController : 6: drawPreferences(user)
+NavigationController -down-> Folder : 7: groupOptions()
+NavigationController -down-> Navigation : 8: readSections()
+
 @enduml

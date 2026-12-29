@@ -1,13 +1,13 @@
 ---
 id: UC-002
 name: reorderNodes
-title: Reorder the items
+title: Order the items
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-002 Reorder the items — design realization
+# UC-002 Order the items — design realization
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,8 +19,10 @@ Analysis: [README](../../../analysis/use-cases/reorderNodes/README.md)
 
 | Design element | Kind | Code target |
 | --- | --- | --- |
-| `reorder_nodes::execute` | service | `classes/external/reorder_nodes.php` |
-| `manager::reorder` | service | `classes/local/node/manager.php` |
+| `change_nodes::place` | web service | `classes/external/change_nodes.php:239` |
+| `change_nodes::move` | web service | `classes/external/change_nodes.php:195` |
+| `manager::save_order` | method | `classes/local/node/manager.php:837` |
+| `reorder_nodes::execute` | web service | `classes/external/reorder_nodes.php:58` |
 
 ## Sequence
 
@@ -30,10 +32,12 @@ Analysis: [README](../../../analysis/use-cases/reorderNodes/README.md)
 
 | Operation | Input | Output | Errors |
 | --- | --- | --- | --- |
-| `local_extendednav_reorder_nodes(menu, ids)` | the menu and the ids in the new order | the result of the change | no capability, invalid menu |
+| `local_extendednav_place_node` | `menu`, `contextid`, `nodekeys`, `beforekey`, `afterkey` | `count` | `invalidparameter`, `nopermissions` |
+| `local_extendednav_move_node` | `menu`, `contextid`, `nodekey`, `direction` | `count` | `invalidparameter` |
+| `local_extendednav_reorder_nodes` | `menu`, `ids` | `success` | `invalidparameter` |
 
 ## Data touched
 
 | Table or entity | Operation |
 | --- | --- |
-| `local_extendednav` | update (position) |
+| `local_extendednav` | update `sortorder`; create the places of a scope |

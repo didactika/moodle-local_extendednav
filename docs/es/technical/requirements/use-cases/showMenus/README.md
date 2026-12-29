@@ -1,72 +1,78 @@
 ---
 id: UC-004
 name: showMenus
-title: Mostrar los menús de un usuario
-actor: System
+title: Ver los menús del sitio
+actor: User
 package: Display
 status: draft
 origin: code
 sourceOfTruth: code
-requirement: RF-004
-includes: 
-extends: 
+requirement: RF-004, RF-009
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-004 Mostrar los menús de un usuario
+# UC-004 Ver los menús del sitio
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/showMenus/README.md) | [Diseño](../../../design/use-cases/showMenus/README.md) | [Implementación](../../../implementation/use-cases/showMenus/README.md) | [Pruebas](../../../implementation/use-cases/showMenus/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/showMenus/README.md) | [Diseño](../../../design/use-cases/showMenus/README.md) | [Implementación](../../../implementation/use-cases/showMenus/README.md) | [Pruebas](../../../implementation/use-cases/showMenus/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Sistema |
-| Paquete | Display |
-| Objetivo | Mostrar a cada usuario los elementos que sus roles e idioma permiten. |
+| Actor | Usuario |
+| Paquete | Presentación |
+| Objetivo | Ver, en la navegación principal y en el menú de usuario, los elementos destinados a uno mismo. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
-| Requisito | RF-004 |
-| Entidades del dominio | Node, Menu, Visibility, Role, Language |
+| Requisito | RF-004, RF-009 |
+| Entidades del dominio | Nodo, Navegación, Restricción, Condición |
 
 ## Contexto
 
-En cada página, Moodle pide a sus ganchos que amplíen la navegación principal y que construyan el menú de usuario. El plugin añade los elementos que el usuario puede ver y deja fuera el resto.
+Los menús se construyen en cada página, así que un cambio se ve al momento.
+
+Cómo se hace: [Cómo se muestra un elemento](page:concepts/how-an-item-is-shown).
 
 ## Precondiciones
 
-- El plugin está activado.
-- El usuario ha iniciado sesión y no es el invitado.
+- La persona ha iniciado sesión y no es un invitado.
+- El tema se basa en Boost.
 
 ## Postcondiciones
 
-- Éxito: la navegación principal y el menú de usuario muestran los elementos del usuario, en orden.
-- Fallo: Moodle muestra su navegación sin cambios.
+- Éxito: Los dos menús tienen los elementos que la persona puede ver, en el orden del sitio.
+- Fallo: Moodle dibuja sus propios menús.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 |  | Recibe el gancho que amplía la navegación principal. |
-| 2 |  | Comprueba que el plugin está activado y que el usuario ha iniciado sesión. |
-| 3 |  | Lee los nodos del menú y conserva los que el usuario puede ver, en el idioma del usuario. |
-| 4 |  | Los añade a la navegación principal y construye el menú de usuario para el usuario. |
+| 1 | Abre una página del sitio. | Lee los nodos de la caché y conserva los que la visibilidad, los roles, las condiciones y el idioma dejan ver a la persona. |
+| 2 |  | Los dibuja con su título, icono, enlace y submenú, y marca el de la página. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 2 | El plugin está desactivado, o el usuario es invitado. | No hace nada. | Fin |
-| A2 | 3 | Un padre está oculto. | Deja fuera su submenú. | Paso 4 |
-| A3 | 4 | La página es una página de ajustes de administración. | Restaura los ajustes reales del menú, para que el formulario los muestre. | Fin |
+| A1 | 1 | El plugin o la navegación están desactivados, o hay una actualización pendiente. | Deja el menú como lo dibuja Moodle. | Fin |
+| A2 | 1 | La persona administra el sitio y el nodo no se oculta a los administradores. | Muestra el nodo digan lo que digan sus reglas. | Paso 2 |
+| A3 | 1 | El padre del nodo está oculto para la persona. | Omite el padre y todo lo que contiene. | Paso 2 |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-001 | Un nodo se muestra cuando su visibilidad y sus idiomas lo permiten al usuario. |
+| RN-001 | Un nodo se muestra a un usuario cuando su visibilidad se lo permite y sus idiomas incluyen el idioma actual del usuario; un padre oculto oculta su submenú. |
 | RN-008 | Un elemento de Moodle con campos vacíos conserva los valores de Moodle. |
+| RN-011 | Un administrador del sitio ve todos los nodos, salvo que el nodo se oculte también a los administradores. |
+| RN-015 | Un nodo visible para todos se muestra a todos. Un nodo restringido necesita roles, restricciones de acceso (la restricción de acceso de Moodle) o ambos, y se muestra solo cuando los que tiene permiten verlo al usuario; un nodo de un curso se comprueba en ese curso. Los roles y las restricciones que un nodo visible para todos conserva de antes no se usan. |
+| RN-016 | Las fechas de las restricciones hacen que un nodo esté programado antes de su inicio y finalizado después de su fin; aparece y desaparece por sí solo. |
+| RN-041 | Mientras la restricción de acceso de Moodle está desactivada, las restricciones de acceso de un nodo dejan pasar a todos, como las de una actividad: un nodo restringido solo por ellas se muestra a todos y su URL no se bloquea, y uno que también tiene roles queda restringido solo por sus roles. Guardar un nodo mientras tanto conserva sus restricciones, que vuelven a aplicarse al activar la restricción de acceso. |
 
 ## Especificación
 

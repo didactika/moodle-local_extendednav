@@ -2,23 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "reorderNodes" as reorderNodes {
-  state " " as List
-  state " " as Moving
-  state " " as Saved
-
-  [*] --> List : Administrator opens the management page
-  List --> Moving : Administrator drags an item or opens its list of positions
-  Moving --> List : System refuses, for instance while a filter is applied
-  Moving --> Saved : System saves the new order of the menu
-  Saved --> List : System shows the list in the new order
-  List --> [*] : Administrator leaves the page
-
-  note on link
-    Administrator: moves an item
-    System: keeps submenus together and saves
-  end note
+  state "Lista con asas" as List
+  state "Nodo sobre su nuevo puesto" as Dragging
+  state "Orden del ámbito guardado" as Kept
+  state "Orden nuevo a la vista" as Saved
+  state siblings <<choice>>
+  state where <<choice>>
+  [*] -down[bold]-> List
+  List -down[bold]-> Dragging : arrastra el asa
+  List -right[dashed]-> where : pulsa una flecha A1
+  Dragging -down[bold]-> siblings : lo suelta
+  siblings -left[dashed]-> List : error: [no es hermano] A2
+  siblings -down[bold]-> where : [hermanos]
+  where -down[bold]-> Saved : [todo el sitio]
+  where -left[dashed]-> Kept : [un ámbito] A3
+  Kept -right-> Saved
+  Saved -down[bold]-> [*]
 }
 
 @enduml

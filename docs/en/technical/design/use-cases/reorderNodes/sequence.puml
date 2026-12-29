@@ -2,19 +2,24 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as actor
-participant "manage/index.js" as js
-participant "reorder_nodes" as service
-participant "manager" as manager
-database "local_extendednav" as table
-
-actor -> js : presses Move up or Move down
-js -> service : menu, ordered ids
-service -> manager : reorder(menu, ids)
-manager -> table : the new position of each item
-manager --> service : done
-service --> js : ok
-js --> actor : the list in the new order
+actor "Administrator or teacher" as A
+participant "list" as list
+participant "change_nodes" as ws
+participant "manager" as mgr
+participant "inheritance" as inh
+A -> list : drags a row
+list -> ws : place()
+A -> list : A1 arrow key
+list -> ws : move()
+ws -> ws : require_scope(changeorder)
+ws -> mgr : place() / move()
+mgr --> list : A2 not a sibling
+opt A3 a scope
+  mgr -> inh : settle(), order_without()
+end
+mgr -> mgr : save_order(), reorder()
+list --> A : new order
 
 @enduml
