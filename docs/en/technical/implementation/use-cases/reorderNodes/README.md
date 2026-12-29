@@ -1,13 +1,13 @@
 ---
 id: UC-002
 name: reorderNodes
-title: Reorder the items
+title: Order the items
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-002 Reorder the items — implementation
+# UC-002 Order the items — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,15 @@ Design: [README](../../../design/use-cases/reorderNodes/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `reorder_nodes` | web service | `classes/external/reorder_nodes.php` | yes |
-| Management screen | React | `js/esm/src/ManageNodes.tsx` | yes |
-| `change_nodes::move` | web service | `classes/external/change_nodes.php` | yes |
-| `manager::move` | method | `classes/local/node/manager.php` | yes |
+| `change_nodes::place` | web service | `classes/external/change_nodes.php:239` | yes |
+| `change_nodes::move` | web service | `classes/external/change_nodes.php:195` | yes |
+| `manager::save_order` | method | `classes/local/node/manager.php:837` | yes |
+| `reorder_nodes::execute` | web service | `classes/external/reorder_nodes.php:58` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Reordering through the service | main flow | `tests/external/reorder_nodes_test.php` |
-| Grouping and positions | RN-007 | `tests/local/node/manager_test.php` |
-| Behat journey of the management page | main flow | `tests/behat/manage_page.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| a_node_is_placed_before_a_sibling | main flow, A2 | `tests/local/node/scope_test.php:139` | passing |
+| A node is moved with the keyboard on its handle | A1 | `tests/behat/manage_page.feature:17` | passing |
+| moving_a_node_changes_only_the_order | A3, RN-013 | `tests/local/node/inheritance_test.php:168` | passing |
