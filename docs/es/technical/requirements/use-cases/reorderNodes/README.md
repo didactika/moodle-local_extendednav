@@ -1,70 +1,73 @@
 ---
 id: UC-002
 name: reorderNodes
-title: Reordenar los elementos
-actor: Administrator
+title: Ordenar los elementos
+actor: Administrator, Teacher
 package: Navigation
 status: draft
 origin: code
 sourceOfTruth: code
 requirement: RF-002
-includes: 
-extends: 
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-002 Reordenar los elementos
+# UC-002 Ordenar los elementos
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/reorderNodes/README.md) | [Diseño](../../../design/use-cases/reorderNodes/README.md) | [Implementación](../../../implementation/use-cases/reorderNodes/README.md) | [Pruebas](../../../implementation/use-cases/reorderNodes/README.md#pruebas) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | **Requisitos** | [Análisis](../../../analysis/use-cases/reorderNodes/README.md) | [Diseño](../../../design/use-cases/reorderNodes/README.md) | [Implementación](../../../implementation/use-cases/reorderNodes/README.md) | [Pruebas](../../../implementation/use-cases/reorderNodes/README.md#pruebas) |
 
 ## Información del caso de uso
 
 | Campo | Valor |
 | --- | --- |
-| Actor | Administrador |
-| Paquete | Navigation |
-| Objetivo | Cambiar la posición de los elementos de un menú. |
+| Actor | Administrador, Docente |
+| Paquete | Navegación |
+| Objetivo | Poner los elementos de una navegación en el orden que conviene a quienes la usan. |
 | Tipo | Primario, esencial |
 | Nivel | Objetivo de usuario |
 | Requisito | RF-002 |
-| Entidades del dominio | Node, Menu, Submenu |
+| Entidades del dominio | Nodo, Navegación, Carpeta, Ámbito |
 
 ## Contexto
 
-El orden de la lista es el orden del menú. La lista muestra todos los elementos, sin páginas. Un administrador arrastra un elemento por su asa, solo o con los elementos seleccionados entre sus hermanos, o lo mueve con las teclas de flecha sobre su asa; los submenús se mantienen juntos.
+Cada fila tiene un asa para arrastrarla, y las teclas de flecha la mueven un puesto. Las asas no están mientras hay una búsqueda o un filtro.
+
+Cómo se hace: [Ordenar los elementos](page:guides/administrators/order-items).
 
 ## Precondiciones
 
-- El administrador tiene `local/extendednav:manage`.
-- No hay ningún filtro aplicado.
+- La persona tiene `local/extendednav:manage`, es administradora del sitio o, en una categoría, un curso o una actividad, tiene `local/extendednav:managecontext` y `local/extendednav:changeorder`.
 
 ## Postcondiciones
 
-- Éxito: el nuevo orden queda guardado y el menú lo muestra.
-- Fallo: el orden no cambia.
+- Éxito: La navegación muestra el orden nuevo al momento.
+- Fallo: El orden queda como estaba.
 
 ## Flujo principal
 
 | Paso | Actor | Sistema |
 | --- | --- | --- |
-| 1 | Arrastra un elemento por su asa y lo suelta encima o debajo de un hermano. | Lleva consigo los elementos seleccionados entre sus hermanos, en su orden, y calcula el nuevo orden. |
-| 2 |  | Guarda el orden mediante la función de servicio web. |
-| 3 |  | Mantiene a un padre con sus elementos de submenú y dibuja la lista de nuevo. |
+| 1 | Arrastra uno o varios elementos y los suelta junto a otro. | Comprueba que son hermanos, guarda el orden y vuelve a dibujar la lista. |
 
 ## Flujos alternativos
 
 | ID | Empieza en el paso | Condición | Comportamiento | Termina |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | Hay una búsqueda o un filtro aplicado, o la pantalla mide menos de 768 px. | Las asas no se muestran. | Paso 1 |
-| A2 | 2 | El servidor rechaza el orden. | Muestra el error y deja la lista como estaba. | Paso 1 |
-| A3 | 1 | El administrador pulsa la tecla de flecha arriba o abajo sobre el asa. | Mueve el elemento un lugar entre sus hermanos. | Paso 2 |
+| A1 | 1 | La persona pulsa la flecha arriba o abajo en el asa. | Mueve el elemento un puesto entre sus hermanos. | Fin |
+| A2 | 1 | Los elementos no son hermanos de aquel junto al que se sueltan. | Rechaza el cambio. | Fin |
+| A3 | 1 | La navegación es la de una categoría, un curso, una actividad o un usuario. | Guarda el orden como propio, sin convertir ningún elemento en excepción. | Fin |
 
 ## Reglas de negocio
 
 | ID | Regla |
 | --- | --- |
-| RN-007 | Un padre se mueve con su submenú; un elemento de submenú solo se mueve entre sus hermanos. |
+| RN-007 | Reordenar mantiene a un padre con su submenú, y un elemento de submenú solo se mueve entre sus hermanos. |
+| RN-013 | Cuando un ámbito mueve un nodo, fija el orden de toda su navegación y nada más: los nodos que no cambia siguen lo que lo rodea. |
+| RN-036 | En una categoría, un curso o una actividad cada tipo de cambio tiene su propia capacidad; un usuario tiene solo las de organizar su propia página. |
 
 ## Especificación
 

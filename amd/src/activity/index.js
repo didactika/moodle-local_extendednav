@@ -56,6 +56,7 @@ export const init = async(selector) => {
     const group = filterGroup(filters);
     const dates = await initDateFilter(root.querySelector('[data-menu="date"]'), {
         state: () => list.state,
+        timezone: config.timezone,
         change: (days) => list.update({page: 0, ...days}),
     });
 

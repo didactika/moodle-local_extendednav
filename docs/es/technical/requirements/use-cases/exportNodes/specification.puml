@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "exportNodes" as exportNodes {
+  state "Menú Exportar abierto" as Menu
+  state "Eligiendo navegaciones y ámbitos" as Choosing
+  state "Escribiendo el archivo" as Writing
+  state "Archivo descargado" as Sent
+  state "Nada que exportar" as None
+  state where <<choice>>
+  state any <<choice>>
+  [*] -down[bold]-> where : selecciona Exportar
+  where -down[dashed]-> Writing : [página de un ámbito] A3
+  where -down[bold]-> Menu : [todo el sitio]
+  Menu -right[dashed]-> Choosing : elige qué A1
+  Choosing -down-> Writing
+  Menu -down[bold]-> Writing : esta o todas
+  Writing -down[bold]-> any
+  any -down[dashed]-> None : [ningún nodo] A2
+  any -down[bold]-> Sent : [nodos escritos]
+  Sent -down[bold]-> [*]
+  None -down-> [*]
+}
+
+@enduml

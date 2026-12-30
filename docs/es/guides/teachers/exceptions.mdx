@@ -1,0 +1,66 @@
+---
+title: Cambiar la navegación de un curso, una actividad o una categoría
+summary: Da a un curso, una actividad o una categoría su propio orden, sus nombres y sus nodos, mientras el resto del sitio conserva la navegación del sitio.
+order: 10
+---
+
+Esta página es para docentes y gestores. Necesitas la capacidad de gestionar la navegación del curso, la actividad o la categoría, que los profesores con permiso de edición y los gestores tienen por defecto. Consulta [Permisos](page:reference/permissions).
+
+<Steps>
+1. Abre el curso, la actividad o la categoría y selecciona **Navegación** en su menú (en **Más** si es un curso).
+2. Elige, encima de la lista, qué navegación cambiar.
+3. Oculta un nodo con su botón de ojo, arrástralo por su asa, edítalo, o añade uno con **Añadir nodo**.
+</Steps>
+
+<Screenshot src="asset:es/context-course.png" width={1440} height={900} alt="La página Navegación de un curso, con la navegación del curso y un nodo cambiado solo para el curso" caption="La navegación de un curso, cambiada desde el curso." url="/local/extendednav/context.php" />
+
+Un nodo que cambias dice **Excepción**, y solo las páginas de ese curso, actividad o categoría muestran el cambio.
+
+| Contexto | Navegaciones que cambia |
+|---|---|
+| Actividad | Su propia navegación, solo para esa actividad |
+| Curso | La navegación del curso y la navegación de cada tipo de actividad que tiene el curso (todos sus foros, todas sus tareas) |
+| Categoría | La navegación de la categoría, la de los cursos que contiene y la de cada tipo de actividad |
+
+<Screenshot src="asset:es/context-activity.png" width={1440} height={900} alt="La página Navegación de un foro, con un elemento oculto solo para ese foro" caption="La navegación de una actividad, cambiada desde la actividad." url="/local/extendednav/context.php" />
+
+Un cambio que no puedes hacer no se ofrece: su campo no está en el formulario y su botón está desactivado.
+
+## Qué se hereda
+
+La lista muestra lo que muestran las páginas de la categoría, el curso o la actividad: los nodos del sitio y los que hereda. Cambia un nodo como lo harías para el sitio: ocúltalo, muévelo o edítalo. Un nodo cambiado muestra **Excepción** y deja de seguir al sitio; un nodo que procede de una categoría superior muestra **Heredado**. Los nodos que no se cambian siguen al sitio: si el sitio renombra u oculta uno, el curso lo refleja.
+
+- Gana el ámbito más cercano: la actividad sobre su curso, el curso sobre su categoría y la categoría sobre el sitio.
+- Cuando una categoría o un curso mueve cualquier nodo, fija el orden de toda su navegación y nada más: ningún nodo pasa a ser una excepción, y la lista indica que el orden es propio.
+- Un nodo que queda como lo tiene el sitio, por ejemplo uno ocultado y vuelto a mostrar, deja de ser una excepción.
+- Un nodo añadido para un curso existe solo allí.
+- **Bloquear el acceso por URL** bloquea solo las páginas que están dentro de la categoría, el curso o la actividad. Consulta [Cómo funciona el bloqueo](page:concepts/how-blocking-works).
+
+## Volver al sitio
+
+<Steps>
+1. Selecciona **Volver**, al final de la fila de la excepción.
+2. Confirma.
+</Steps>
+
+El nodo vuelve a seguir al sitio y conserva su lugar. Para renunciar al orden, selecciona **Volver al orden heredado**, encima de la lista; lo que se cambió en cada nodo se conserva.
+
+## Copias de seguridad y restauraciones
+
+Las excepciones de un **curso** y de sus **actividades** forman parte del curso: van en la copia de seguridad del curso, o de la actividad, y vuelven al restaurarla, también como curso nuevo o en otro curso. Los grupos, las agrupaciones, las fechas, los elementos de calificación y las actividades de sus condiciones se emparejan con los restaurados. Un nodo que el curso o la actividad ya cambia se conserva tal como está. Una copia hecha con una versión anterior a la 2.0, que tenía una sola navegación para todas las actividades, da cada nodo a los tipos de actividad que lo tienen. Las copias de seguridad de las versiones hasta la 2.1.0 contienen una copia de cada nodo de un curso que movió alguno: las que son iguales a los nodos del sitio no se restauran como excepciones.
+
+El sitio decide si van en una copia de seguridad y si vuelven con una restauración. En **Administración del sitio > Cursos > Copias de seguridad**, **Configuración general de copias de seguridad** tiene **Incluir los cambios de la navegación** y **Configuración general de restauración** tiene **Restaurar los cambios de la navegación**; ambas están activadas por defecto.
+
+<Screenshot src="asset:es/backup-defaults.png" width={1440} height={900} alt="La configuración general de copias de seguridad, con la opción Incluir los cambios de la navegación" caption="Si los cambios de un curso van en sus copias de seguridad." url="/admin/settings.php?section=backupgeneralsettings" />
+
+## Reiniciar o eliminar un curso
+
+Reiniciar un curso conserva sus excepciones: forman parte de la configuración del curso, como sus actividades, y no son datos de sus usuarios. Eliminar una categoría, un curso o una actividad elimina sus excepciones y las de todo lo que contiene. Lo que se hizo antes en ellas se conserva en el [registro de actividad](page:guides/administrators/activity-log).
+
+## Excepciones de versiones anteriores
+
+Hasta la versión 2.1.0, mover un nodo de un curso copiaba todos los nodos de su navegación, y las copias dejaban de seguir al sitio. Tras la actualización, una tarea elimina las copias que aún son iguales al nodo del sitio y conserva el orden. Una copia distinta, porque el sitio cambió el nodo después, no se puede distinguir de un cambio hecho a propósito: se queda como excepción, y **Volver** la elimina.
+
+## Exportar e importar
+
+Las excepciones de una **categoría** pertenecen al sitio, ya que Moodle no hace copias de seguridad de las categorías: **Exportar > Esta navegación** y **Exportar > Todas las navegaciones** las incluyen, cada una con su categoría (`scope`). Al importar, la categoría se busca por su nombre completo, con sus padres; una que no existe en el sitio se omite con un aviso. Consulta [Importar y exportar](page:guides/administrators/import-and-export) y [El formato YAML](page:reference/yaml-format).

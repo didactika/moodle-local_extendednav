@@ -1,13 +1,31 @@
 @startuml
-title UC-008 Buscar los elementos — colaboración
-boundary DiscoverTask
-boundary FindItemsButton
-control Discovery
-entity ActivityNavigation
-entity Node
-DiscoverTask --> Discovery : 1: todos los tipos
-FindItemsButton --> Discovery : 1: un tipo
-Discovery --> Discovery : 2: construir la navegación de cada actividad
-Discovery --> ActivityNavigation : 3: registrar los elementos vistos
-ActivityNavigation --> Node : 4: una fila por cada elemento nuevo
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrador / Planificador" as actor1
+
+package "Navegación" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "DiscoverActivityItemsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NavigationController" as NavigationController
+    control "NodeController" as NodeController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Navegación" as Navigation
+    entity "Nodo" as Node
+  }
+}
+
+actor1 -down-> view : 1: tipo de actividad
+view -down-> NavigationController : 2: searchKind(kind)
+NavigationController -down-> Navigation : 3: buildNavigation(activity)
+NavigationController -down-> Navigation : 4: recordItems(items)
+NavigationController -right-> NodeController : 5: addFoundNodes(items)
+NodeController -down-> Node : 6: createRow()
+
 @enduml

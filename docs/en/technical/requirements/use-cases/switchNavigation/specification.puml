@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "switchNavigation" as switchNavigation {
+  state "Navigation status" as Status
+  state "Upgrade pending, nothing applied" as Pending
+  state "Asking about the blocked pages" as AskOne
+  state "Asking about the whole plugin" as AskAll
+  state "Navigation switched" as One
+  state "Plugin switched" as All
+  state up <<choice>>
+  state which <<choice>>
+  [*] -down[bold]-> up
+  up -left[dashed]-> Pending : [upgrade pending] A3
+  up -down[bold]-> Status : [up to date]
+  Status -down[bold]-> which : presses a switch
+  which -right[dashed]-> AskAll : [whole plugin] A2
+  AskAll -down-> All : confirms
+  which -left[dashed]-> AskOne : [it blocks pages] A1
+  AskOne -right-> One : confirms
+  which -down[bold]-> One : [blocks none]
+  One -down[bold]-> [*]
+  All -down-> [*]
+  Pending -down-> [*]
+}
+
+@enduml

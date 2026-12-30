@@ -1,0 +1,42 @@
+---
+title: Ajustes
+summary: Los interruptores de las navegaciones, los ajustes del registro de actividad y de las copias de seguridad, y las tareas programadas.
+order: 10
+---
+
+El plugin no tiene una página de ajustes propia. Sus ajustes están en estos lugares:
+
+| Dónde | Ajuste | Qué hace |
+|---|---|---|
+| **Administración del sitio > Apariencia > Navegación ampliada > Estado de las navegaciones** | **Navegación ampliada** (activado por defecto) | Activa o desactiva todo el plugin |
+| Misma página | Un interruptor por navegación (activado por defecto) | Aplica los cambios de esa navegación, o la deja como la dibuja Moodle |
+| **Administración del sitio > Informes > Navegación ampliada > Ajustes del registro de actividad** | **Depurar el registro de actividad** (desactivado por defecto) | Una tarea programada elimina cada día las entradas del registro de actividad más antiguas que el tiempo indicado debajo. La tarea se activa y se desactiva con este ajuste |
+| Misma página | **Conservar las entradas durante** | Cuánto tiempo se conserva una entrada, en días, semanas o cualquier otra unidad, sin límite superior |
+| **Administración del sitio > Cursos > Copias de seguridad > Configuración general de copias de seguridad** | **Incluir los cambios de la navegación** (activado por defecto) | Si la copia de seguridad de un curso o de una actividad contiene los cambios de su navegación |
+| **Administración del sitio > Cursos > Copias de seguridad > Configuración general de restauración** | **Restaurar los cambios de la navegación** (activado por defecto) | Si al restaurar un curso o una actividad se recuperan esos cambios |
+
+<Screenshot src="asset:es/log-settings.png" width={1440} height={900} alt="Los ajustes del registro de actividad, con el interruptor para depurarlo y el tiempo de conservación de las entradas" caption="Cuánto tiempo conserva el registro de actividad sus entradas." url="/admin/settings.php?section=local_extendednav_logsettings" />
+
+<Screenshot src="asset:es/backup-defaults.png" width={1440} height={900} alt="La configuración general de copias de seguridad, con la opción Incluir los cambios de la navegación" caption="Si los cambios de un curso van en sus copias de seguridad." url="/admin/settings.php?section=backupgeneralsettings" />
+
+Lo que hace cada interruptor está en [Activar o desactivar las navegaciones](page:guides/administrators/turn-navigations-off).
+
+## Tareas programadas
+
+| Tarea | Cuándo | Qué hace |
+|---|---|---|
+| **Buscar los elementos de la navegación de cada tipo de actividad**<br />`discover_nodes` | Una vez al día, por la noche | Construye, como administrador, la navegación de las actividades más recientes de cada tipo y enumera los elementos que Moodle y sus plugins añaden, para poder cambiarlos antes de que alguien abra una actividad así. No envía nada al navegador y no cambia nada en las actividades |
+| **Depurar el registro de actividad de la navegación**<br />`clean_activity_log` | Una vez al día, solo mientras la depuración está activada | Elimina las entradas antiguas del registro de actividad |
+| **Copiar el registro de actividad de la navegación desde el registro de Moodle**<br />`copy_activity_log` | Una sola vez, al actualizar desde una versión sin registro propio | Copia los cambios anteriores un día cada vez, del más reciente al más antiguo, en tantas ejecuciones del cron como necesite. Solo lee el registro de Moodle |
+| **Quitar las excepciones de la navegación que no cambian nada**<br />`settle_exceptions` | Una sola vez, al actualizar desde una versión que copiaba toda la navegación en cada excepción | Quita de las categorías, los cursos y las actividades las copias iguales a la navegación que los rodea |
+| **Importar un ajuste de menú de Moodle en la navegación**<br />`sync_custom_menu` | Bajo demanda | Importa de nuevo los elementos del menú personalizado o del menú de usuario después de que un administrador cambie ese ajuste de Moodle |
+
+Su horario se establece en **Administración del sitio > Servidor > Tareas > Tareas programadas**.
+
+## Recorridos guiados
+
+El plugin añade recorridos guiados: la página **Navegación** de un curso o una actividad, la página Preferencias de un usuario, la página donde un usuario organiza sus preferencias y el formulario de un nodo. Se añaden al instalar o actualizar el plugin, se muestran una sola vez y omiten los pasos cuyo elemento la persona no tiene. Se gestionan como cualquier otro recorrido en **Administración del sitio > Apariencia > Recorridos de usuario**.
+
+## Copia de seguridad
+
+Los nodos del sitio y las excepciones de las categorías son configuración del sitio: utiliza la exportación YAML para copiarlos. Las excepciones de un curso y de sus actividades forman parte de la copia de seguridad del curso y de la de cada actividad.

@@ -2,6 +2,10 @@
   "project": "local_extendednav",
   "outDir": "docs/en/technical",
   "docLanguage": "en",
+  "languages": {
+    "en": "docs/en/technical",
+    "es": "docs/es/technical"
+  },
   "codeRoot": "classes",
   "paths": {
     "domain": "domain",
@@ -58,5 +62,12 @@
     "persistence": "Moodle XMLDB",
     "testing": "PHPUnit, Behat"
   },
-  "traceTag": "@rup"
+  "traceTag": "@rup",
+  "profile": "large",
+  "interface": "screens",
+  "origin": "code",
+  "writtenBy": {
+    "edition": "pro",
+    "version": "2.2.1"
+  }
 }

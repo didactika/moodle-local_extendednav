@@ -2,24 +2,29 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 70
+top to bottom direction
 
-[*] --> Visible : created visible to everyone
-[*] --> Restricted : created with roles
-[*] --> Hidden : created not visible
-Visible --> Restricted : roles chosen
-Restricted --> Visible : roles removed
-Visible --> Hidden : hidden
-Hidden --> Visible : shown
-Visible --> Unavailable : Moodle stops adding it
-Unavailable --> Visible : Moodle adds it again
-Visible --> [*] : deleted
-Restricted --> [*] : deleted
-Hidden --> [*] : deleted
-Unavailable --> [*] : deleted
+state "Visible para todos" as Visible
+state "Restringido por roles o condiciones" as Restricted
+state "No visible" as Hidden
+state "Moodle ya no lo añade" as Unavailable
 
-note right of Unavailable
-  Only an item of Moodle can become unavailable.
-  The plugin does not add it while it is.
-end note
+[*] -down-> Visible : createNode,\ndiscoverActivityItems
+[*] -down-> Restricted : createNode
+Visible -right-> Restricted : editNode
+Restricted -left-> Visible : editNode,\nchangeVisibility
+Visible -down-> Hidden : changeVisibility
+Hidden -up-> Visible : changeVisibility
+Visible -down-> Unavailable : showMenus
+Unavailable -up-> Visible : showMenus
+Hidden -down-> [*] : deleteNodes
+Restricted -down-> [*] : deleteNodes
+Unavailable -down-> [*] : deleteNodes
+
+legend
+  Solo un nodo de Moodle deja de estar disponible.
+  Entonces no se añade a la navegación y se puede eliminar.
+end legend
 
 @enduml

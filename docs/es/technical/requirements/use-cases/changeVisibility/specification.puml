@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "changeVisibility" as changeVisibility {
+  state "Preguntando por los administradores y la URL" as Asking
+  state "Visible para todos" as Visible
+  state "Nodo protegido conservado" as Untouched
+  state "Oculto, página abierta" as Hidden
+  state "Oculto, página bloqueada" as Blocked
+  state now <<choice>>
+  state protected <<choice>>
+  state block <<choice>>
+  [*] -down[bold]-> now : selecciona el ojo
+  now -left[dashed]-> Visible : [estaba oculto] A1
+  now -down[bold]-> Asking : [estaba visible]
+  Asking -right[dotted]-> [*] : cancelar A4
+  Asking -down[bold]-> protected : confirma
+  protected -left[dashed]-> Untouched : [nunca se oculta] A2
+  protected -down[bold]-> block : [se puede ocultar]
+  block -down[dashed]-> Hidden : [no se puede bloquear] A3
+  block -down[bold]-> Blocked : [bloquea la URL]
+  Blocked -down[bold]-> [*]
+  Hidden -down-> [*]
+  Visible -down-> [*]
+  Untouched -down-> [*]
+}
+
+@enduml

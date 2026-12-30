@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Activity log
+  {
+    "Search     " | ^Action^ | ^Date^
+  }
+  {#
+    Time | Node | Action | User
+    10:15 | training | Updated | Ana Ruiz
+  }
+}
+@endsalt

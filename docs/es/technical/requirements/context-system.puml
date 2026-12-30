@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Contexto - Sistema
+
+state "MOODLE_CALLS" as MOODLE_CALLS
+state "BACKUP_READY" as BACKUP_READY
+state "COURSE_RESTORED" as COURSE_RESTORED
+state "DATA_ANSWERED" as DATA_ANSWERED
+state "NODES_UPDATED" as NODES_UPDATED
+
+[*] -down-> MOODLE_CALLS
+MOODLE_CALLS -left-> BACKUP_READY : backUpChanges
+BACKUP_READY -down-> COURSE_RESTORED : restoreChanges
+MOODLE_CALLS -down-> DATA_ANSWERED : exportUserData
+MOODLE_CALLS -down-> DATA_ANSWERED : deleteUserData
+MOODLE_CALLS -right-> NODES_UPDATED : importMenuSettings
+MOODLE_CALLS -right-> NODES_UPDATED : deleteObsoleteChanges
+COURSE_RESTORED -down-> [*]
+DATA_ANSWERED -down-> [*]
+NODES_UPDATED -down-> [*]
+
+@enduml

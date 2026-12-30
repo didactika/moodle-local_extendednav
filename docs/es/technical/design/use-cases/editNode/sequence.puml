@@ -1,0 +1,24 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador o docente" as A
+participant "edit.php" as page
+participant "node_form" as form
+participant "manager" as mgr
+participant "observer" as log
+A -> page : id, menu, contextid
+page -> form : campos bloqueados (A1)
+form --> A : formulario
+A -> form : campos; A5 cancelar
+form --> A : A2 errores
+page -> mgr : prepare(), update()
+opt A3 padre nuevo
+  page -> mgr : place_after_parent_change()
+end
+mgr -> log : node_updated(changes)
+page --> A : lista; A4 aviso
+
+@enduml

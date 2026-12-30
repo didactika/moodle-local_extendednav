@@ -1,33 +1,34 @@
 ---
 id: UC-008
 name: discoverActivityItems
-title: Buscar los elementos de la navegación de cada tipo de actividad
+title: Buscar los elementos de un tipo de actividad
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-008 Buscar los elementos de la navegación de cada tipo de actividad — implementación
+# UC-008 Buscar los elementos de un tipo de actividad — implementación
 
-| Vista general | Requisitos | Análisis | Diseño | Implementación | Pruebas |
+| Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/discoverActivityItems/README.md) | [Análisis](../../../analysis/use-cases/discoverActivityItems/README.md) | [Diseño](../../../design/use-cases/discoverActivityItems/README.md) | **Implementación** | **Pruebas** |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/discoverActivityItems/README.md) | [Análisis](../../../analysis/use-cases/discoverActivityItems/README.md) | [Diseño](../../../design/use-cases/discoverActivityItems/README.md) | **Implementación** | [Pruebas](../../../implementation/use-cases/discoverActivityItems/README.md#pruebas) |
+
+Diseño: [README](../../../design/use-cases/discoverActivityItems/README.md)
 
 ## Código
 
-| Archivo | Papel |
-| --- | --- |
-| `classes/local/navigation/discovery.php` | Construye la navegación de las actividades y registra sus elementos. |
-| `classes/task/discover_nodes.php` | La tarea programada. |
-| `db/tasks.php` | Su programación. |
-| `classes/external/discover_nodes.php` | El servicio web de **Buscar elementos**. |
-| `classes/menu/activity.php` | La navegación de un tipo de actividad. |
-| `classes/menu/secondary.php` | `key_of`, `children_of`, `describe`, `record_seen`. |
+| Elemento | Tipo | Ubicación | Verificado |
+| --- | --- | --- | --- |
+| `discover_nodes::execute` | servicio web | `classes/external/discover_nodes.php:58` | sí |
+| `discovery::kind` | método | `classes/local/navigation/discovery.php:46` | sí |
+| `discovery::all` | método | `classes/local/navigation/discovery.php:84` | sí |
+| `task\discover_nodes` | tarea programada | `classes/task/discover_nodes.php:42` | sí |
 
 ## Pruebas
 
-| Prueba | Qué comprueba |
-| --- | --- |
-| `tests/menu/activity_test.php::test_the_items_are_found_in_the_activities` | Se encuentran los elementos de un foro, y solo los foros los reciben. |
-| `tests/menu/activity_test.php::test_a_numbered_item_is_known_by_its_path` | Un elemento que Moodle numera conserva una clave. |
-| `tests/behat/context_navigation.feature` (The site lists the navigation of each kind of activity) | **Buscar elementos** enumera las suscripciones de un foro. |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| the_items_are_found_in_the_activities | flujo principal | `tests/menu/activity_test.php:80` | pasa |
+| the_search_looks_at_the_most_recent_activities | flujo principal, RN-020 | `tests/menu/activity_test.php:101` | pasa |
+| a_numbered_item_is_known_by_its_path | RN-021 | `tests/menu/activity_test.php:63` | pasa |
+| Sin prueba automática | A1, A2, A3 |  | sin ejecutar |

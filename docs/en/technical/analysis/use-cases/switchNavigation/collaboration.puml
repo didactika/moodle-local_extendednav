@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrator" as actor1
+
+package "Navigation" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "SwitchNavigationView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NavigationController" as NavigationController
+    control "RestrictionController" as RestrictionController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Restriction" as Restriction
+    entity "Navigation" as Navigation
+  }
+}
+
+actor1 -down-> view : 1: switch
+view -down-> NavigationController : 2: switchNavigation(key, on)
+view -down-> NavigationController : 3: switchPlugin(on)
+NavigationController -right-> RestrictionController : 4: countBlocking(key)
+RestrictionController -down-> Restriction : 5: readBlocking()
+NavigationController -down-> Navigation : 6: isUpgradePending() : boolean
+NavigationController -down-> Navigation : 7: saveState(on)
+
+@enduml

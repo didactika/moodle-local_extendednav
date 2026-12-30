@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Add node
+  {
+    Type | (X) Link | () Submenu
+    Node key | "training   " | .
+    <b>Title | "Training   " | .
+    URL | "/course/index.php" | .
+    Visibility | ^Visible to everyone^ | .
+  }
+  {[Save changes] | [Cancel]}
+}
+@endsalt

@@ -1,10 +1,19 @@
 @startuml
-title UC-010 Depurar el registro de actividad — secuencia
-participant "settings" as settings
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador" as A
+participant "settings.php" as set
+participant "cron" as cron
 participant "clean_activity_log" as task
-database "local_extendednav_log" as log
-settings -> task : sync()
-task -> task : activar o desactivar la tarea programada
-...una vez al día...
-task -> log : eliminar las de timecreated anterior al tiempo conservado
+A -> set : interruptor y tiempo
+set -> task : sync()
+task --> set : activada, o desactivada (A1)
+cron -> task : execute()
+task -> task : keeps_from()
+task -> task : clean(before)
+task --> cron : entradas eliminadas, o ninguna (A2)
+
 @enduml

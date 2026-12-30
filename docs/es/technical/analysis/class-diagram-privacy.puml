@@ -1,0 +1,25 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Privacidad" {
+  rectangle "Frontera" <<viewLayer>> {
+    boundary MoodlePrivacy
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ScopeController
+    control ActivityRecordController
+  }
+}
+
+MoodlePrivacy --> ScopeController
+MoodlePrivacy --> ActivityRecordController
+
+legend
+  Sin dibujar: las entidades
+end legend
+
+@enduml

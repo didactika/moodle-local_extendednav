@@ -2,15 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "setScopeException" as setScopeException {
-  [*] --> Sitio
-  state "Sitio" as Sitio : La lista muestra la navegación del sitio
-  state "Ámbito" as mbito : La lista muestra lo que ve el ámbito
-  state "Cambiando" as Cambiando : Se está guardando una excepción
-  Sitio --> mbito
-  mbito --> Cambiando
-  Cambiando --> Sitio
+  state "Lista del ámbito, acciones desactivadas" as Reading
+  state "Lista del ámbito" as Editing
+  state "Nodo marcado como excepción" as Changed
+  state level <<choice>>
+  state kind <<choice>>
+  state same <<choice>>
+  [*] -down[bold]-> level : abre Navegación
+  level -left[dashed]-> Reading : [solo puede mirar] A1
+  level -down[bold]-> Editing : [puede cambiar]
+  Editing -down[bold]-> kind : cambia un nodo
+  kind -left[dashed]-> Editing : error: [tipo de cambio no permitido] A2
+  kind -down[bold]-> same : [permitido]
+  same -right[dashed]-> Editing : [igual que el heredado] A3
+  same -down[bold]-> Changed : [distinto]
+  Changed -down[bold]-> [*]
+  Reading -down-> [*]
 }
 
 @enduml

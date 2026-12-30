@@ -2,23 +2,21 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-actor "Administrator" as actor
+actor "Administrator or teacher" as A
 participant "import.php" as page
 participant "yaml" as yaml
-participant "importer" as importer
-participant "validator" as validator
-database "local_extendednav" as table
-
-actor -> page : file, what to do with existing items
-page -> yaml : parse(content)
-page -> importer : import(items)
-importer -> validator : every item
-alt any error
-  importer --> actor : the list of errors, nothing saved
-else
-  importer -> table : create, update or skip each item
-  importer --> actor : the counts and the warnings
-end
+participant "importer" as imp
+participant "manager" as mgr
+A -> page : file, conflict_action; A4 cancel
+page -> yaml : parse()
+yaml --> A : A1 not readable
+page -> imp : import(nodes)
+imp -> imp : validator, scope::resolve()
+imp --> A : A2 problems, nothing saved
+imp -> mgr : save_many()
+imp --> page : counts, A3 warnings
+page --> A : list with the result
 
 @enduml

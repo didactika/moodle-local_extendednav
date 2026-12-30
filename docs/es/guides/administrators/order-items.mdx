@@ -1,0 +1,35 @@
+---
+title: Ordenar los elementos
+summary: Arrastra un elemento por su asa hasta su nuevo lugar, o muévelo con las flechas del teclado.
+order: 20
+---
+
+Esta página es para quien gestiona la navegación del sitio: los administradores y las personas que tienen `local/extendednav:manage`. En una categoría, un curso o una actividad se hace igual, en su página **Navegación**.
+
+<Steps>
+1. Ve a **Administración del sitio > Apariencia > Navegación ampliada > Gestionar la navegación** y elige la navegación.
+2. Arrastra un elemento por el asa que hay al principio de su fila. Una línea muestra dónde quedará.
+3. Suéltalo.
+</Steps>
+
+<Screenshot src="asset:es/manage-primary.png" width={1440} height={900} alt="La página de gestión, con un asa al principio de cada fila" caption="Cada fila tiene su asa." url="/local/extendednav/manage.php" />
+
+El orden se guarda al momento, y la navegación lo muestra desde la página siguiente.
+
+## Con el teclado
+
+<Steps>
+1. Lleva el foco al asa de un elemento.
+2. Pulsa la **flecha arriba** o la **flecha abajo**: el elemento se mueve un puesto.
+</Steps>
+
+## Qué se mueve con qué
+
+- Un elemento se mueve entre sus hermanos: los elementos con su mismo padre, o las categorías y páginas de su categoría en la administración del sitio.
+- Selecciona varios nodos y arrastra uno de ellos: los nodos seleccionados entre sus hermanos se mueven juntos, en el orden que tienen.
+- Mover un padre mueve consigo a sus elementos de submenú.
+- Las asas no se muestran mientras hay una búsqueda o un filtro aplicado, porque la lista muestra entonces solo una parte de la navegación. Usa el botón que borra los filtros para volver a ordenar.
+- En una pantalla estrecha, como la de un teléfono, las asas no se muestran: ordena la navegación desde una pantalla más ancha.
+- En una categoría o un curso, ordenar un elemento le da el orden de su propia navegación. Consulta [Cambiar una navegación para una categoría o un curso](page:guides/teachers/exceptions).
+
+El orden de la lista es el orden de la navegación, y un archivo exportado lo conserva: cada elemento tiene su posición en el campo `order`.

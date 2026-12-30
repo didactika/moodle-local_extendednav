@@ -1,0 +1,6 @@
+@startsalt
+{+
+  <b>History course
+  {/ <b>Course | Participants | Library | More <&chevron-bottom> }
+}
+@endsalt

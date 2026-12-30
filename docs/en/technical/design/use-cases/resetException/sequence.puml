@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Teacher or user" as A
+participant "list" as list
+participant "change_nodes" as ws
+participant "inheritance" as inh
+A -> list : Go back
+list --> A : question; A3 cancel
+list -> ws : delete(menu, contextid, nodekeys)
+ws -> inh : settle(), drop_content()
+inh --> ws : followed, or deleted (A1)
+A -> list : A2 inherited order
+list -> ws : reset_order(menu, contextid)
+ws -> inh : drop_order()
+list --> A : list drawn again
+
+@enduml

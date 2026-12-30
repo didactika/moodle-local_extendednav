@@ -1,0 +1,7 @@
+@startsalt
+{+
+  <b>Delete nodes
+  Do you want to delete Training?
+  {[Cancel] | [Delete]}
+}
+@endsalt

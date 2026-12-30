@@ -1,35 +1,43 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
-top to bottom direction
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
 
-class "Management page" as manage <<boundary>>
-class "Item form" as form <<boundary>>
-class "Import page" as import <<boundary>>
-class "Restricted page" as restricted <<boundary>>
-class "Node manager" as manager <<control>>
-class "Node validator" as validator <<control>>
-class "Node importer" as importer <<control>>
-class "Hooks" as hooks <<control>>
-class "Menu" as menu <<control>>
-class "Node access" as access <<control>>
-class "Access guard" as guard <<control>>
-class "Node" as node <<entity>>
+package "Navegación ampliada" {
+  rectangle "Control" <<controlLayer>> {
+    control NavigationController
+    control NodeController
+    control ActivityRecordController
+    control ScopeController
+    control NavigationFileController
+    control RestrictionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Navegación" as Navigation
+    entity "Nodo" as Node
+    entity "Entrada del registro" as ActivityRecord
+    entity "Carpeta" as Folder
+    entity "Ámbito" as Scope
+    entity "Archivo de navegación" as NavigationFile
+    entity "Restricción" as Restriction
+    entity "Condición" as Condition
+  }
+}
 
-manage --> form
-form --> validator
-form --> manager
-import --> importer
-importer --> validator
-manager --> node
-importer --> node
-hooks --> menu
-hooks --> guard
-menu --> access
-guard --> access
-guard --> restricted
-menu --> node
-guard --> node
+NavigationController --> Navigation
+NodeController --> Node
+ActivityRecordController --> ActivityRecord
+NodeController --> Folder
+ScopeController --> Scope
+NavigationFileController --> NavigationFile
+RestrictionController --> Restriction
+RestrictionController --> Condition
+
+legend
+  Sin dibujar: las fronteras, en el diagrama de cada paquete,
+y los enlaces de un solo caso de uso, en su colaboración
+end legend
 
 @enduml

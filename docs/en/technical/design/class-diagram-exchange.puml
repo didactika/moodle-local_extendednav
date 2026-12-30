@@ -1,0 +1,42 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class exporter {
+  {static} export_file()
+}
+class importer {
+  import()
+}
+class scope {
+  {static} describe()
+  {static} resolve()
+}
+class yaml
+class nodes {
+  {static} get()
+}
+class exceptions {
+  {static} get()
+}
+class repository
+
+exporter -down-> scope
+importer -down-> scope
+exporter -down-> yaml
+importer -down-> yaml
+exporter -down-> repository
+nodes -down-> repository
+exceptions -down-> repository
+
+legend
+  Not drawn: activity, the list of the log, and
+  clean_activity_log, which use only its table
+end legend
+
+@enduml

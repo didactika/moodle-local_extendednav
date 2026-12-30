@@ -1,0 +1,41 @@
+{
+  "kind": "plugin",
+  "slug": "local-extendednav",
+  "title": { "en": "Extended navigation", "es": "Navegación ampliada" },
+  "summary": {
+    "en": "Shape every navigation of Moodle, from the primary navigation to the site administration, and keep users on the pages meant for them.",
+    "es": "Da forma a todas las navegaciones de Moodle, de la navegación principal a la administración del sitio, y mantén a los usuarios en las páginas que les corresponden."
+  },
+  "directory": { "published": "auto", "url": null },
+  "redirects": {
+    "guides/activity-log": "guides/administrators/activity-log",
+    "guides/add-or-change-items": "guides/administrators/add-or-change-items",
+    "guides/conditions": "guides/administrators/conditions",
+    "guides/exceptions": "guides/teachers/exceptions",
+    "guides/import-and-export": "guides/administrators/import-and-export",
+    "guides/order-items": "guides/administrators/order-items",
+    "guides/other-navigations": "guides/administrators/other-navigations",
+    "guides/site-administration": "guides/administrators/site-administration",
+    "guides/web-services": "guides/developers/web-services",
+    "reference/settings-and-capabilities": "reference/settings",
+    "technical/requirements/use-cases/manageNodes": "technical/requirements/use-cases/createNode",
+    "technical/analysis/use-cases/manageNodes": "technical/analysis/use-cases/createNode",
+    "technical/design/use-cases/manageNodes": "technical/design/use-cases/createNode",
+    "technical/implementation/use-cases/manageNodes": "technical/implementation/use-cases/createNode",
+    "technical/requirements/use-cases/customiseSecondaryNavigation": "technical/requirements/use-cases/showPageNavigation",
+    "technical/analysis/use-cases/customiseSecondaryNavigation": "technical/analysis/use-cases/showPageNavigation",
+    "technical/design/use-cases/customiseSecondaryNavigation": "technical/design/use-cases/showPageNavigation",
+    "technical/implementation/use-cases/customiseSecondaryNavigation": "technical/implementation/use-cases/showPageNavigation",
+    "technical/requirements/use-cases/manageByWebService": "technical/requirements/use-cases/changeNavigations",
+    "technical/analysis/use-cases/manageByWebService": "technical/analysis/use-cases/changeNavigations",
+    "technical/design/use-cases/manageByWebService": "technical/design/use-cases/changeNavigations",
+    "technical/implementation/use-cases/manageByWebService": "technical/implementation/use-cases/changeNavigations"
+  },
+  "standard": {
+    "actors": ["teachers", "administrators", "developers"],
+    "paths": { "getting-started/first-steps": "getting-started/quick-start" },
+    "external": ["technical"],
+    "brand": "didactika",
+    "languages": ["en", "es"]
+  }
+}

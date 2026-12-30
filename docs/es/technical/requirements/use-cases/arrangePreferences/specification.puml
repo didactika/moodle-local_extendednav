@@ -1,17 +1,33 @@
 @startuml
-title UC-009 Organizar la página de preferencias
-start
-:El usuario selecciona Organizar mis preferencias;
-:La página Navegación se abre en el contexto del usuario, con las secciones como carpetas;
-repeat :El usuario abre una sección;
-  if (¿Qué hace el usuario?) then (ocultar o mostrar)
-    :El cambio se guarda como excepción del usuario;
-  elseif (ordenar o mover) then
-    :Se guarda el orden o la sección;
-  else (renombrar)
-    :Se guarda el título;
-  endif
-repeat while (¿Algo más?) is (sí)
-:Preferencias muestra la organización del usuario;
-stop
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "arrangePreferences" as arrangePreferences {
+  state "Sin permiso" as Denied
+  state "Página de preferencias" as Page
+  state "Lista propia de secciones" as Sections
+  state "Cambio guardado para el usuario" as Kept
+  state "Sección que ya no se muestra" as Shorter
+  state may <<choice>>
+  state what <<choice>>
+  state left <<choice>>
+  [*] -down[bold]-> Page
+  Page -down[bold]-> may : selecciona Organizar mis preferencias
+  may -left[dashed]-> Denied : error: [no permitido] A1
+  Denied -down-> [*]
+  may -down[bold]-> Sections : [permitido]
+  Sections -down[bold]-> what : oculta, renombra o mueve una opción
+  what -left[dashed]-> Sections : [la propia entrada] A2
+  what -right[dashed]-> Sections : error: [su URL] A3
+  what -down[bold]-> left : [cualquier otro]
+  left -down[bold]-> Kept : [sección con opciones]
+  left -down[dashed]-> Shorter : [última opción oculta] A4
+  Kept -down[bold]-> [*]
+  Shorter -down-> [*]
+}
+
 @enduml

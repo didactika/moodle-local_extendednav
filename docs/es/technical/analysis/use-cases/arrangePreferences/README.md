@@ -1,17 +1,17 @@
 ---
 id: UC-009
 name: arrangePreferences
-title: Organizar la página de preferencias
+title: Organizar mi página de preferencias
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-009 Organizar la página de preferencias — realización de análisis
+# UC-009 Organizar mi página de preferencias — realización del análisis
 
-| Vista general | Requisitos | Análisis | Diseño | Implementación | Pruebas |
+| Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
-| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/arrangePreferences/README.md) | **Análisis** | [Diseño](../../../design/use-cases/arrangePreferences/README.md) | [Implementación](../../../implementation/use-cases/arrangePreferences/README.md) | [Pruebas](../../../implementation/use-cases/arrangePreferences/README.md#tests) |
+| [Casos de uso](../../../requirements/use-case-overview.svg) | [Requisitos](../../../requirements/use-cases/arrangePreferences/README.md) | **Análisis** | [Diseño](../../../design/use-cases/arrangePreferences/README.md) | [Implementación](../../../implementation/use-cases/arrangePreferences/README.md) | [Pruebas](../../../implementation/use-cases/arrangePreferences/README.md#pruebas) |
 
 Requisitos: [README](../../../requirements/use-cases/arrangePreferences/README.md)
 
@@ -19,16 +19,24 @@ Requisitos: [README](../../../requirements/use-cases/arrangePreferences/README.m
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| PreferencesPage | boundary | La página de preferencias de Moodle, con la sección del plugin. |
-| NavigationPage | boundary | La lista de secciones y opciones, en el contexto del usuario. |
-| PreferencesInjector | control | Lee las secciones y opciones de los ajustes de un usuario y aplica lo que el sitio y el usuario cambiaron. |
-| ContextScope | control | Indica qué puede hacer la persona en el contexto de un usuario. |
-| Node | entity | La fila de una sección o de una opción. |
+| ArrangePreferencesView | frontera | La página que usa el actor. |
+| ScopeController | control | Decide qué se puede cambiar en un ámbito y qué hereda. |
+| NodeController | control | Cambia los nodos y mantiene su orden. |
+| NavigationController | control | Conoce las navegaciones, sus elementos de Moodle y si cada una está activada. |
+| Ámbito | entidad | El lugar donde se aplica un cambio: todo el sitio, una categoría, un curso, una actividad o un usuario. Gana el más cercano a la página. |
+| Nodo | entidad | Un elemento de una navegación, añadido por el plugin o un elemento de Moodle que el plugin cambia. |
+| Carpeta | entidad | Un nodo sin URL que agrupa otros: un submenú, una sección de las preferencias, una categoría o una pestaña de la administración del sitio. |
+| Navegación | entidad | Una de las navegaciones de Moodle: la principal, el menú de usuario, la página de preferencias, las de la página principal del sitio, de un curso, de una categoría y de cada tipo de actividad, y la administración del sitio. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `mayPersonalise` es falso. |
+| A2 | `isProtected` es verdadero. |
+| A3 | `mayChange` es falso para los enlaces. |
+| A4 | `Folder` sin elementos no se dibuja. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-El menú de usuario y el perfil no forman parte de este caso de uso: el perfil lo construye Moodle y conserva sus cuadros.

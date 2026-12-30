@@ -1,47 +1,33 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 50
 top to bottom direction
 
-package "Entry points" {
-  class "manage.php, edit.php, import.php" as pages
-  class reorder_nodes
-  class get_icons
-  class hooks
-  class observer
+package "Puntos de entrada" as entry {
+  rectangle "páginas y formularios" as pages
+  rectangle "external" as ws
+  rectangle "hooks y observer" as hooks
+  rectangle "tareas" as tasks
 }
-package "Services" {
-  class manager
-  class validator
-  class importer
-  class repository
-  class access
-  class access_guard
-  class url_helper
-  class menu_manager
-  class yaml
+package "local_extendednav\\local" as local {
+  rectangle "listing" as listing
+  rectangle "io" as io
+  rectangle "navigation" as navigation
+  rectangle "node" as node
+  rectangle "support" as support
 }
-package "Menus" {
-  class primary
-  class usermenu
-}
+rectangle "menu" as menu
 
-pages --> manager
-pages --> importer
-reorder_nodes --> manager
-hooks --> menu_manager
-hooks --> access_guard
-observer --> manager
-manager --> repository
-manager --> validator
-importer --> validator
-importer --> yaml
-access_guard --> access
-access_guard --> url_helper
-menu_manager --> primary
-menu_manager --> usermenu
-primary --> access
-usermenu --> access
+pages -down-> io
+ws -down-> listing
+hooks -down-> navigation
+tasks -down-> navigation
+listing -down-> node
+io -down-> node
+navigation -down-> node
+node -down-> menu
+navigation -right-> support
 
 @enduml

@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador o docente" as A
+participant "edit.php" as page
+participant "node_form" as form
+participant "manager" as mgr
+participant "observer" as log
+A -> page : menu, contextid
+page --> A : A1 sin permiso
+page -> form : display()
+A -> form : campos; A4 cancelar
+form -> form : validator::validate()
+form --> A : A2, A3 errores
+page -> mgr : prepare(), create()
+mgr -> log : node_created
+page --> A : lista, o la carpeta nueva (A5)
+
+@enduml

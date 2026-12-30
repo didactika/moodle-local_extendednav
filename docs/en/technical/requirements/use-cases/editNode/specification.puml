@@ -1,0 +1,36 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "editNode" as editNode {
+  state "Form with every field" as All
+  state "Form without the locked fields" as Some
+  state "Placed in its new folder" as Moved
+  state "Node changed" as Saved
+  state "Changed, with a warning" as Warned
+  state who <<choice>>
+  state valid <<choice>>
+  state parent <<choice>>
+  state landing <<choice>>
+  [*] -down[bold]-> who : selects the pencil
+  who -left[dashed]-> Some : [only some kinds] A1
+  who -down[bold]-> All : [every kind]
+  Some -right-> All
+  All -right[dotted]-> [*] : cancel A5
+  All -down[bold]-> valid : saves title, url, roles, availability, langs
+  valid -left[dashed]-> All : error: [wrong field] A2
+  valid -down[bold]-> parent : [valid]
+  parent -left[dashed]-> Moved : [new folder] A3
+  parent -down[bold]-> landing : [same folder]
+  Moved -down-> landing
+  landing -down[dashed]-> Warned : [blocked for some] A4
+  landing -down[bold]-> Saved : [free]
+  Saved -down[bold]-> [*]
+  Warned -down-> [*]
+}
+
+@enduml

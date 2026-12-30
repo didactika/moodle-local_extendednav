@@ -1,0 +1,25 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Usuario" as A_User
+
+rectangle "local_extendednav" {
+  package "Presentación" {
+    usecase "Ver los menús del sitio" as UC_showMenus
+    usecase "Abrir una página cuyo elemento está oculto" as UC_blockUrl
+    usecase "Ver la navegación de una página" as UC_showPageNavigation
+  }
+}
+
+A_User --> UC_showMenus
+A_User --> UC_blockUrl
+A_User --> UC_showPageNavigation
+
+legend
+  No dibujados: 23 casos de uso de otros paquetes
+end legend
+
+@enduml

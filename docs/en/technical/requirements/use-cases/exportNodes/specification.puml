@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "exportNodes" as exportNodes {
+  state "Export menu open" as Menu
+  state "Choosing navigations and scopes" as Choosing
+  state "Writing the navigation file" as Writing
+  state "File downloaded" as Sent
+  state "Nothing to export" as None
+  state where <<choice>>
+  state any <<choice>>
+  [*] -down[bold]-> where : selects Export
+  where -down[dashed]-> Writing : [page of a scope] A3
+  where -down[bold]-> Menu : [whole site]
+  Menu -right[dashed]-> Choosing : chooses what A1
+  Choosing -down-> Writing
+  Menu -down[bold]-> Writing : this one or every one
+  Writing -down[bold]-> any
+  any -down[dashed]-> None : [no node] A2
+  any -down[bold]-> Sent : [nodes written]
+  Sent -down[bold]-> [*]
+  None -down-> [*]
+}
+
+@enduml

@@ -1,0 +1,43 @@
+entity,operation,use_case,reason
+Node,list,openNodes,
+Node,open,editNode,
+Node,create,createNode;importNodes;importMenuSettings;discoverActivityItems,
+Node,edit,editNode;changeVisibility;reorderNodes,
+Node,delete,deleteNodes,
+Node,relate Folder,editNode,
+Node,unrelate Folder,editNode;deleteNodes,
+Navigation,list,switchNavigation,
+Navigation,open,openNodes,
+Navigation,create,,Moodle and its activity plugins bring them
+Navigation,edit,switchNavigation,
+Navigation,delete,,Moodle and its activity plugins bring them
+Restriction,list,,Each node shows its own in the list of nodes
+Restriction,open,editNode,
+Restriction,create,createNode,
+Restriction,edit,editNode;changeVisibility,
+Restriction,delete,deleteNodes;deleteObsoleteChanges,
+Scope,list,openExceptions,
+Scope,open,openNodes,
+Scope,create,setScopeException;arrangePreferences;restoreChanges,
+Scope,edit,setScopeException;arrangePreferences,
+Scope,delete,resetException;deleteObsoleteChanges;deleteUserData,
+Folder,list,openNodes,
+Folder,open,openNodes,
+Folder,create,createNode,
+Folder,edit,editNode,
+Folder,delete,deleteNodes,
+Condition,list,,Shown with the restriction of the node
+Condition,open,editNode,
+Condition,create,createNode;editNode,
+Condition,edit,editNode,
+Condition,delete,editNode;deleteNodes,
+ActivityRecord,list,openActivityLog,
+ActivityRecord,open,openActivityLog,
+ActivityRecord,create,createNode;editNode;deleteNodes,
+ActivityRecord,edit,deleteUserData,
+ActivityRecord,delete,cleanActivityLog,
+NavigationFile,list,,The plugin does not store the files
+NavigationFile,open,importNodes,
+NavigationFile,create,exportNodes,
+NavigationFile,edit,,A file is changed outside Moodle
+NavigationFile,delete,,The plugin does not store the files

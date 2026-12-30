@@ -1,0 +1,41 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Docente" as A_Teacher
+
+rectangle "local_extendednav" {
+  package "Navegación" {
+    usecase "Añadir un elemento" as UC_createNode
+    usecase "Ordenar los elementos" as UC_reorderNodes
+    usecase "Ver los elementos de una navegación" as UC_openNodes
+    usecase "Cambiar un elemento" as UC_editNode
+    usecase "Mostrar u ocultar elementos" as UC_changeVisibility
+  }
+  package "Intercambio" {
+    usecase "Importar navegaciones de un archivo" as UC_importNodes
+    usecase "Exportar navegaciones a un archivo" as UC_exportNodes
+  }
+  package "Excepciones" {
+    usecase "Cambiar la navegación de una categoría, un curso o una actividad" as UC_setScopeException
+    usecase "Devolver un elemento a lo que establece el sitio" as UC_resetException
+  }
+}
+
+A_Teacher --> UC_createNode
+A_Teacher --> UC_reorderNodes
+A_Teacher --> UC_importNodes
+A_Teacher --> UC_setScopeException
+A_Teacher --> UC_openNodes
+A_Teacher --> UC_editNode
+A_Teacher --> UC_changeVisibility
+A_Teacher --> UC_exportNodes
+A_Teacher --> UC_resetException
+
+legend
+  No dibujados: 17 casos de uso de otros actores
+end legend
+
+@enduml

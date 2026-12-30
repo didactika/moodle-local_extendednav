@@ -1,18 +1,20 @@
 ---
 id: UC-009
 name: arrangePreferences
-title: Arrange the Preferences page
+title: Arrange my Preferences page
 actor: User
-package: Navigation
+package: Preferences
 status: draft
 origin: code
 sourceOfTruth: code
-requirement: RF-015
-includes: 
-extends: 
+requirement: RF-015, RF-022
+includes:
+extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-009 Arrange the Preferences page
+# UC-009 Arrange my Preferences page
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -22,48 +24,44 @@ extends:
 
 | Field | Value |
 | --- | --- |
-| Actor | User; an administrator, for the page of another user |
-| Package | Navigation |
-| Goal | Hide, order, rename and move the sections and options of the page Preferences, for the whole site or for one user. |
-| Type | Primary, real |
+| Actor | User |
+| Package | Preferences |
+| Goal | Have on the own Preferences page only the options one uses, in one's own order. |
+| Type | Primary, essential |
 | Level | User goal |
-| Requirement | RF-015 |
-| Domain entities | Menu, Node, Scope |
+| Requirement | RF-015, RF-022 |
+| Domain entities | Scope, Node, Navigation, Folder |
 
 ## Context
 
-The page Preferences of Moodle shows sections (User account, Badges, Blogs...) that hold options (Edit profile, Change password...). Moodle has no list of them: they depend on the user and on the plugins installed. The plugin records the sections and options it sees and lists them as folders, as the site administration is listed. The site arranges them for everyone from the management page; each user arranges their own page in the same list, opened on their own context, and an administrator arranges the page of any user from the Preferences of that user.
+The page keeps following the site in everything the person does not change. An administrator arranges the page of another person from that person's preferences.
+
+How it is done: [Arrange your Preferences page](page:guides/preferences).
 
 ## Preconditions
 
-- The plugin and the navigation of the preferences are on.
-- The person holds local/extendednav:personalise (every user has it by default), or manages the navigation of the site.
+- The person holds `local/extendednav:personalise`, or manages the navigation of the site.
 
 ## Postconditions
 
-- Success: The page Preferences of that user shows the sections and options as arranged; whatever is not changed follows the site.
-- Failure: The page is left as it was.
+- Success: The Preferences page of the person shows the change; nobody else sees it.
+- Failure: The page stays as it was.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | The user opens Preferences and selects **Arrange my preferences**, in the section Extended navigation. |  |
-| 2 |  | Opens the Navigation page in the context of the user, which lists the sections as folders. |
-| 3 | The user selects the name of a section. | Lists the options of the section. |
-| 4 | The user hides an option with its eye button, or shows it again. | Saves the change as an exception of the context of the user and draws the list again. |
-| 5 | The user drags a row to change its place, or edits an option to choose another section or to rename it. | Saves the order, the section or the name. |
-| 6 | The user opens Preferences again. | Draws the page with the arrangement of the user. |
+| 1 | Selects **Arrange my preferences** on the Preferences page. | Lists the sections and, inside each, its options. |
+| 2 | Hides, renames, moves or orders an option. | Keeps the change for that person only. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | An administrator opens the Preferences of another user. | The section Extended navigation offers **Arrange the preferences of** that user, and the same flow changes that user's page. | Step 6 |
-| A2 | 4 | The person may not make that kind of change. | The button is not shown, and the service refuses the change. | Step 4 |
-| A3 | 4 | The option is the way to arrange the page. | It cannot be hidden. | Step 4 |
-| A4 | 5 | The user deletes a change. | The option follows the site again. | Step 6 |
-| A5 | 1 | The person lacks local/extendednav:personalise. | The section Extended navigation is not offered and the page follows the site. | Step 6 |
+| A1 | 1 | The person may not arrange their page. | Does not offer the option. | End |
+| A2 | 2 | The option is the way to arrange the page. | Leaves it visible. | Step 1 |
+| A3 | 2 | The change is to the address of an option. | Does not offer it and refuses it. | Step 1 |
+| A4 | 2 | The last option of a section is hidden. | Stops showing the section. | End |
 
 ## Business rules
 

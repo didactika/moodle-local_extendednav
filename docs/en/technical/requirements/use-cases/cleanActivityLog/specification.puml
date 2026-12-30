@@ -1,9 +1,27 @@
 @startuml
-title UC-010 Clean up the activity log
-start
-:An administrator turns on the clean-up and sets the time;
-:The task is turned on;
-:Once a day the task starts;
-:Delete the entries older than the time kept;
-stop
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "cleanActivityLog" as cleanActivityLog {
+  state "Settings of the log" as Settings
+  state "Task turned off" as Off
+  state "Task waiting for its time" as Waiting
+  state "Old records deleted" as Deleted
+  state wanted <<choice>>
+  state old <<choice>>
+  [*] -down[bold]-> Settings
+  Settings -down[bold]-> wanted : saves the time to keep
+  wanted -left[dashed]-> Off : [off or no time] A1
+  wanted -down[bold]-> Waiting : [on with a time]
+  Waiting -down[bold]-> old : cron
+  old -right[dashed]-> Waiting : [none is old] A2
+  old -down[bold]-> Deleted : [older ones]
+  Deleted -down[bold]-> [*]
+  Off -down-> [*]
+}
+
 @enduml

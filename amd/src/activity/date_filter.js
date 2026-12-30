@@ -34,12 +34,34 @@ const iso = (date) => [date.getFullYear(), String(date.getMonth() + 1).padStart(
     .join('-');
 
 /**
+ * The current day in a time zone, as a date whose local year, month and day are those of that day. A zone the browser does not
+ * know gives the day of the browser.
+ *
+ * @param {string} timezone The name of the zone.
+ * @returns {Date} The day.
+ */
+const today = (timezone) => {
+    const now = new Date();
+    try {
+        const parts = new Intl.DateTimeFormat('en-CA', {timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'})
+            .formatToParts(now);
+        const part = (type) => Number(parts.find((item) => item.type === type).value);
+        return new Date(part('year'), part('month') - 1, part('day'));
+    } catch (error) {
+        if (error instanceof RangeError) {
+            return now;
+        }
+        throw error;
+    }
+};
+
+/**
  * The usual periods, counted from today.
  *
+ * @param {Date} today The day they are counted from.
  * @returns {Object<string, string[]>} The first and the last day of each period.
  */
-const periods = () => {
-    const today = new Date();
+const periods = (today) => {
     const back = (days) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
     return {
         today: [iso(today), iso(today)],
@@ -72,9 +94,10 @@ const orderedDays = (from, to, changed) => {
  * @param {Object} options What it works on.
  * @param {Function} options.state Returns the state of the list, with datefrom and dateto.
  * @param {Function} options.change Called with the days chosen: {datefrom, dateto}.
+ * @param {string} options.timezone The time zone the usual periods are counted in.
  * @returns {Promise<{paint: Function}>} Draws the menu for the state, and returns whether it narrows the list.
  */
-export const init = async(menu, {state, change}) => {
+export const init = async(menu, {state, change, timezone}) => {
     const toggle = menu.querySelector(Selectors.menu.toggle);
     const panel = menu.querySelector(Selectors.menu.panel);
     const clear = menu.querySelector(Selectors.menu.clear);
@@ -100,7 +123,7 @@ export const init = async(menu, {state, change}) => {
     menu.addEventListener('click', (event) => {
         const preset = event.target.closest('[data-preset]');
         if (preset) {
-            const [datefrom, dateto] = periods()[preset.dataset.preset];
+            const [datefrom, dateto] = periods(today(timezone))[preset.dataset.preset];
             open(false);
             change({datefrom, dateto});
         }
@@ -137,7 +160,7 @@ export const init = async(menu, {state, change}) => {
         // The button says the period chosen, the two days or one of them, tinted and with its cross while it narrows the list.
         paint: () => {
             const {datefrom, dateto} = state();
-            const found = Object.entries(periods()).find(([, days]) => days[0] === datefrom && days[1] === dateto);
+            const found = Object.entries(periods(today(timezone))).find(([, days]) => days[0] === datefrom && days[1] === dateto);
             const label = toggle.querySelector(Selectors.menu.label);
             let text = label.dataset.label;
             if (found) {

@@ -2,15 +2,27 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "setScopeException" as setScopeException {
-  [*] --> Site
-  state "Site" as Site : The list shows the navigation of the site
-  state "Scope" as Scope : The list shows what the scope sees
-  state "Changing" as Changing : An exception is being saved
-  Site --> Scope
-  Scope --> Changing
-  Changing --> Site
+  state "List of the scope, actions disabled" as Reading
+  state "List of the scope" as Editing
+  state "Node marked as an exception" as Changed
+  state level <<choice>>
+  state kind <<choice>>
+  state same <<choice>>
+  [*] -down[bold]-> level : opens Navigation
+  level -left[dashed]-> Reading : [may only look] A1
+  level -down[bold]-> Editing : [may change]
+  Editing -down[bold]-> kind : changes a node
+  kind -left[dashed]-> Editing : error: [kind of change not allowed] A2
+  kind -down[bold]-> same : [allowed]
+  same -right[dashed]-> Editing : [as inherited] A3
+  same -down[bold]-> Changed : [different]
+  Changed -down[bold]-> [*]
+  Reading -down-> [*]
 }
 
 @enduml

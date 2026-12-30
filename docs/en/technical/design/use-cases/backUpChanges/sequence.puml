@@ -1,12 +1,17 @@
 @startuml
-title UC-011 Back up and restore — sequence
-participant "backup plugin" as backup
-participant "restore plugin" as restore
-database "local_extendednav" as table
-backup -> table : nodes of the context
-backup --> backup : the backup
-restore -> table : keys the context already sets (one query)
-restore -> restore : keep the new ones
-restore -> restore : map grades, activities and groups
-restore -> table : insert_records (all at once)
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as M
+participant "backup_local_extendednav_plugin" as plug
+database "local_extendednav" as db
+M -> plug : define_course_plugin_structure()
+M -> plug : define_module_plugin_structure()
+plug -> plug : backup_navigation; A1 nothing
+plug -> db : rows of the context
+db --> plug : rows, or none (A2)
+plug --> M : navigation_node
+
 @enduml

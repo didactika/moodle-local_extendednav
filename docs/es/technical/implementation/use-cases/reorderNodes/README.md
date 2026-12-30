@@ -1,13 +1,13 @@
 ---
 id: UC-002
 name: reorderNodes
-title: Reordenar los elementos
+title: Ordenar los elementos
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-002 Reordenar los elementos — implementación
+# UC-002 Ordenar los elementos — implementación
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,15 @@ Diseño: [README](../../../design/use-cases/reorderNodes/README.md)
 
 | Elemento | Tipo | Ubicación | Verificado |
 | --- | --- | --- | --- |
-| `reorder_nodes` | servicio web | `classes/external/reorder_nodes.php` | sí |
-| Pantalla de gestión | AMD | `amd/src/manage/index.js` | sí |
-| `change_nodes::move` | servicio web | `classes/external/change_nodes.php` | sí |
-| `manager::move` | método | `classes/local/node/manager.php` | sí |
+| `change_nodes::place` | servicio web | `classes/external/change_nodes.php:239` | sí |
+| `change_nodes::move` | servicio web | `classes/external/change_nodes.php:195` | sí |
+| `manager::save_order` | método | `classes/local/node/manager.php:837` | sí |
+| `reorder_nodes::execute` | servicio web | `classes/external/reorder_nodes.php:58` | sí |
 
 ## Pruebas
 
-| Prueba | Cubre | Ubicación |
-| --- | --- | --- |
-| Reordenar mediante el servicio | flujo principal | `tests/external/reorder_nodes_test.php` |
-| Agrupación y posiciones | RN-007 | `tests/local/node/manager_test.php` |
-| Recorrido Behat de la página de gestión | flujo principal | `tests/behat/manage_page.feature` |
+| Prueba | Cubre | Ubicación | Resultado |
+| --- | --- | --- | --- |
+| a_node_is_placed_before_a_sibling | flujo principal, A2 | `tests/local/node/scope_test.php:136` | pasa |
+| A node is moved with the keyboard on its handle | A1 | `tests/behat/manage_page.feature:17` | pasa |
+| moving_a_node_changes_only_the_order | A3, RN-013 | `tests/local/node/inheritance_test.php:168` | pasa |

@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "openActivityLog" as openActivityLog {
+  state "Changes in pages" as Log
+  state "Changes, with a notice" as Copying
+  state "Values before and after" as Detail
+  state "Matching changes" as Filtered
+  state "Nothing matches" as Nothing
+  state copy <<choice>>
+  state found <<choice>>
+  [*] -down[bold]-> copy : chooses a navigation
+  copy -left[dashed]-> Copying : [copy pending] A2
+  copy -down[bold]-> Log : [complete]
+  Copying -down-> Log
+  Log -left[dashed]-> Detail : opens the fields A1
+  Detail -up-> Log
+  Log -down[bold]-> found : searches, or filters by action or date
+  found -right[dashed]-> Nothing : [none] A3
+  Nothing -up-> Log
+  found -down[bold]-> Filtered : [some]
+  Filtered -down[bold]-> [*]
+}
+
+@enduml

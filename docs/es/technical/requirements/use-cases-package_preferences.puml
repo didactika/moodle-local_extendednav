@@ -1,0 +1,21 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Usuario" as A_User
+
+rectangle "local_extendednav" {
+  package "Preferencias" {
+    usecase "Organizar mi página de preferencias" as UC_arrangePreferences
+  }
+}
+
+A_User --> UC_arrangePreferences
+
+legend
+  No dibujados: 25 casos de uso de otros paquetes
+end legend
+
+@enduml

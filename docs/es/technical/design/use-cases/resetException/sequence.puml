@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Docente o usuario" as A
+participant "lista" as list
+participant "change_nodes" as ws
+participant "inheritance" as inh
+A -> list : Volver
+list --> A : pregunta; A3 cancelar
+list -> ws : delete(menu, contextid, nodekeys)
+ws -> inh : settle(), drop_content()
+inh --> ws : sigue al sitio, o eliminado (A1)
+A -> list : A2 orden heredado
+list -> ws : reset_order(menu, contextid)
+ws -> inh : drop_order()
+list --> A : lista redibujada
+
+@enduml

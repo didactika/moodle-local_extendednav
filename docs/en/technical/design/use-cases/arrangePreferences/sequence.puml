@@ -1,18 +1,20 @@
 @startuml
-title UC-009 Arrange the Preferences page — sequence
-actor User as user
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "User" as A
+participant "Preferences" as pref
+participant "preferences_injector" as inj
 participant "context.php" as page
-participant "context_scope" as scope
-participant "manager" as manager
-participant "preferences_injector" as injector
-user -> page : open the list
-page -> scope : from_id(context of the user), require_view()
-user -> page : hide an option
-page -> scope : require_scope(changevisibility)
-page -> manager : set_visibility(menu preferences, context)
-manager --> page : exception saved
-user -> injector : open Preferences
-injector -> injector : read() the sections of Moodle
-injector -> injector : apply() the site and the user
-injector --> user : the page arranged
+participant "manager" as mgr
+A -> pref : opens
+pref -> inj : apply(settings, user)
+inj --> A : sections; A1 no way in, A4 empty ones left out
+A -> page : own context
+page -> mgr : set_visibility(), save_scoped()
+mgr --> page : A2 way in kept, A3 link refused
+page --> A : own list
+
 @enduml

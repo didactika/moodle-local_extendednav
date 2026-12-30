@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Navigation status
+  {
+    Extended navigation | [X]
+    Primary | [X]
+    User menu | [ ]
+  }
+}
+@endsalt

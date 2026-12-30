@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator or teacher" as A
+participant "manage.php" as page
+participant "get_nodes" as ws
+participant "nodes" as list
+A -> page : menu
+page --> A : A2 kinds of activity, page by page
+page -> ws : menu, contextid, search, visibility, parent
+ws -> ws : require_scope(view)
+ws -> list : get()
+list --> ws : rows and counts; A1 one level of a folder
+ws --> page : rows, counts, total
+page --> A : list; A3 nothing matches, A4 Find the nodes
+
+@enduml

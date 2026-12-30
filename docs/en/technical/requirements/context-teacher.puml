@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Context - Teacher
+
+state "COURSE_OPEN" as COURSE_OPEN
+state "NAVIGATION_OPEN" as NAVIGATION_OPEN
+state "EXCEPTION_SAVED" as EXCEPTION_SAVED
+state "FILE_READY" as FILE_READY
+
+[*] -down-> COURSE_OPEN
+COURSE_OPEN -down-> NAVIGATION_OPEN : openNodes
+NAVIGATION_OPEN -down-> EXCEPTION_SAVED : setScopeException
+NAVIGATION_OPEN -down-> EXCEPTION_SAVED : createNode
+NAVIGATION_OPEN -down-> EXCEPTION_SAVED : editNode
+EXCEPTION_SAVED -right-> EXCEPTION_SAVED : reorderNodes
+NAVIGATION_OPEN -down-> EXCEPTION_SAVED : changeVisibility
+EXCEPTION_SAVED -up-> NAVIGATION_OPEN : resetException
+NAVIGATION_OPEN -right-> FILE_READY : exportNodes
+FILE_READY -left-> NAVIGATION_OPEN : importNodes
+EXCEPTION_SAVED -down-> [*]
+
+@enduml

@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Registro de actividad
+  {
+    "Buscar     " | ^Acción^ | ^Fecha^
+  }
+  {#
+    Fecha | Nodo | Acción | Usuario
+    10:15 | training | Actualizado | Ana Ruiz
+  }
+}
+@endsalt

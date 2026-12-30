@@ -1,0 +1,28 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteNodes" as deleteNodes {
+  state "Pidiendo confirmación" as Asking
+  state "Nodo de Moodle conservado" as Kept
+  state "Lo que contenía, en el nivel superior" as Freed
+  state "Nodos y excepciones eliminados" as Gone
+  state may <<choice>>
+  state holds <<choice>>
+  [*] -down[bold]-> may : selecciona la papelera
+  may -left[dashed]-> Kept : error: [Moodle lo añade] A1
+  may -down[bold]-> Asking : [se puede eliminar]
+  Asking -right[dotted]-> [*] : cancelar A2
+  Asking -down[bold]-> holds : confirma
+  holds -left[dashed]-> Freed : [contiene nodos] A3
+  Freed -right-> Gone
+  holds -down[bold]-> Gone : [no contiene]
+  Gone -down[bold]-> [*]
+  Kept -down-> [*]
+}
+
+@enduml

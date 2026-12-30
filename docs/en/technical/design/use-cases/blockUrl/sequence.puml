@@ -2,23 +2,22 @@
 !theme plain
 skinparam linetype polyline
 skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
 
-participant "Moodle" as moodle
-participant "hooks" as hooks
+actor "User" as A
+participant "page of Moodle" as page
 participant "access_guard" as guard
-participant "access" as access
-database "local_extendednav" as table
-
-moodle -> hooks : before_http_headers
-hooks -> guard : check(page)
-guard -> guard : to_site_path(url), is_immune()
-guard -> table : get_all()
-guard -> access : get_user_rules(nodes, user)
-alt the page is not blocked
-  guard --> moodle : nothing to do
-else
-  guard -> guard : the first fallback that is allowed
-  guard --> moodle : redirect (or restricted.php)
-end
+participant "repository" as repo
+participant "restricted.php" as stop
+A -> page : URL
+page -> guard : check(page)
+guard --> page : A1 never blocked
+guard -> repo : get_all(), get_blocking_contexts()
+guard -> guard : get_user_rules(), is_blocked()
+guard --> page : A2 allowed by another node
+guard -> guard : get_fallbacks()
+guard --> A : redirect to the first allowed
+guard -> stop : A3 none allowed
+stop --> A : explanation
 
 @enduml

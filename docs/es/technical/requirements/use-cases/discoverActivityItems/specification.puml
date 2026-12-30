@@ -1,20 +1,28 @@
 @startuml
-title UC-008 Buscar los elementos de la navegación de cada tipo de actividad
-start
-:La tarea se inicia por la noche, o un administrador selecciona Buscar elementos;
-repeat :Tomar un tipo de actividad activado;
-  if (¿El sitio tiene actividades del tipo?) then (sí)
-    repeat :Tomar una de las actividades más recientes;
-      :Construir su navegación secundaria como lo haría su página;
-      if (¿Construida?) then (sí)
-        :Dar clave a cada elemento (la suya, o la ruta de su dirección);
-      else (no)
-        :No aportar elementos;
-      endif
-    repeat while (¿Más actividades y queda tiempo?) is (sí)
-    :Registrar los elementos nuevos en la navegación del tipo;
-  else (no)
-  endif
-repeat while (¿Más tipos?) is (sí)
-stop
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "discoverActivityItems" as discoverActivityItems {
+  state "Eligiendo los tipos en uso" as Kinds
+  state "Construyendo la navegación de una actividad" as Looking
+  state "Registrando los elementos nuevos" as Recording
+  state "Actividades y elementos contados" as Told
+  state time <<choice>>
+  state built <<choice>>
+  [*] -down[bold]-> Looking : selecciona Buscar elementos
+  [*] -down[dashed]-> Kinds : tarea programada A1
+  Kinds -down-> Looking
+  Looking -down[bold]-> built
+  built -left[dashed]-> time : [no se puede construir] A2
+  built -down[bold]-> time
+  time -right[dashed]-> Recording : [sin tiempo] A3
+  time -down[bold]-> Recording : [última actividad]
+  Recording -down[bold]-> Told
+  Told -down[bold]-> [*]
+}
+
 @enduml

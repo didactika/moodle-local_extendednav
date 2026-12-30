@@ -1,8 +1,8 @@
 ---
 id: UC-008
 name: discoverActivityItems
-title: Find the items of the navigation of each kind of activity
-actor: System
+title: Find the items of a kind of activity
+actor: Administrator, Scheduler
 package: Navigation
 status: draft
 origin: code
@@ -10,9 +10,11 @@ sourceOfTruth: code
 requirement: RF-012
 includes:
 extends:
+entryPoints:
+interface: screens
 ---
 
-# UC-008 Find the items of the navigation of each kind of activity
+# UC-008 Find the items of a kind of activity
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -22,55 +24,50 @@ extends:
 
 | Field | Value |
 | --- | --- |
-| Actor | System (the scheduled task); an administrator from the list of a kind of activity |
+| Actor | Administrator, Scheduler |
 | Package | Navigation |
-| Goal | List the items Moodle and its plugins add to the navigation of each kind of activity, so they can be changed before anyone opens such an activity. |
-| Type | Secondary, essential |
-| Level | Subfunction |
+| Goal | Have in the list the items that Moodle and its plugins add to each kind of activity, before anyone opens one. |
+| Type | Primary, essential |
+| Level | User goal |
 | Requirement | RF-012 |
-| Domain entities | Menu, Node |
+| Domain entities | Navigation, Node |
 
 ## Context
 
-Moodle has no list of the items of the navigation of an activity: they depend on the kind of activity, on the plugins installed and, for some plugins, on how each activity is set up. A report that a plugin adds only to the assignments that use it appears in those assignments alone. The pages record what they show, but an item nobody has opened yet cannot be changed. This use case builds the navigation of the activities of the site, as their pages would, and lists what it finds.
+The scheduled task does it every night for every kind; **Find items** does it at once for one.
+
+How it is done: [Change the other navigations](page:guides/administrators/other-navigations).
 
 ## Preconditions
 
-- The plugin is on.
-- The kind of activity is turned on in the site.
+- The site has activities of that kind.
 
 ## Postconditions
 
-- Success: every item found in an activity of the kind is in the list of its navigation, with its text and its address, and has a row that can be changed.
-- Failure: an activity whose navigation cannot be built gives no items; the others are still looked through.
+- Success: The new items are in the navigation of the kind.
+- Failure: The items found until then stay in the list.
 
 ## Main flow
 
 | Step | Actor | System |
 | --- | --- | --- |
-| 1 | The scheduled task starts, once a day, as an administrator. | |
-| 2 | | Takes each kind of activity that is turned on. |
-| 3 | | Takes the most recent activities of the kind, up to 50. |
-| 4 | | Builds the secondary navigation of each activity, with the page of the activity as the page being built. |
-| 5 | | Gives each item its key: the key Moodle gives it or, for an item Moodle numbers, the path of its address. |
-| 6 | | Records the items new to the navigation of the kind and gives each a row. |
+| 1 | Selects **Find items** in the navigation of a kind of activity. | Builds the navigation of its most recent activities, records the new items and says how many activities it looked at and how many items it found. |
 
 ## Alternative flows
 
 | ID | Starts at step | Condition | Behaviour | Ends |
 | --- | --- | --- | --- | --- |
-| A1 | 1 | An administrator selects **Find items** on the list of a kind of activity. | The same flow runs for that kind only, with the 30 most recent activities and 8 seconds at most, and the list is drawn again with the number of activities reviewed and of items found. | Step 6 |
-| A2 | 3 | The kind has no activity on the site. | Nothing is looked through; the page says that the site has no activity of the kind. | Step 3 |
-| A3 | 4 | The navigation of an activity cannot be built. | The activity gives no items and the next one is taken. | Step 4 |
-| A4 | 4 | The time of the task is spent. | The remaining activities wait for the next run. | Step 6 |
+| A1 | 1 | The scheduled task starts it. | Goes through every kind the site uses. | End |
+| A2 | 1 | The navigation of an activity cannot be built. | Skips it and goes on with the next. | Step 1 |
+| A3 | 1 | The time allowed runs out. | Records what it has and stops. | End |
 
 ## Business rules
 
 | ID | Rule |
 | --- | --- |
-| RN-019 | Each kind of activity has its own navigation. |
-| RN-020 | An item is listed as soon as one activity of its kind shows it. |
-| RN-021 | An item that Moodle numbers is known by the path of its address. |
+| RN-019 | Each kind of activity has its own navigation: a change made in it applies to every activity of that kind and to no other kind. |
+| RN-020 | An item of the navigation of a kind of activity is listed as soon as one activity of that kind shows it, on a page or when the activities are looked through. |
+| RN-021 | An item that Moodle numbers is known by the path of its address, so it has the same key on every page. |
 
 ## Specification
 

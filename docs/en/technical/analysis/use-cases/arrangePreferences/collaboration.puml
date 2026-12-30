@@ -1,13 +1,36 @@
 @startuml
-title UC-009 Arrange the Preferences page — collaboration
-boundary PreferencesPage
-boundary NavigationPage
-control PreferencesInjector
-control ContextScope
-entity Node
-PreferencesPage --> NavigationPage : 1: Arrange my preferences
-NavigationPage --> ContextScope : 2: what may the person do
-NavigationPage --> Node : 3: save the change in the context of the user
-PreferencesPage --> PreferencesInjector : 4: build the settings
-PreferencesInjector --> Node : 5: read the site and the user
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "User" as actor1
+
+package "Preferences" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ArrangePreferencesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "NodeController" as NodeController
+    control "NavigationController" as NavigationController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Scope" as Scope
+    entity "Node" as Node
+    entity "Folder" as Folder
+    entity "Navigation" as Navigation
+  }
+}
+
+actor1 -down-> view : 1: change of an option
+view -down-> ScopeController : 2: mayPersonalise(user) : boolean
+ScopeController -down-> Scope : 3: readUser()
+view -down-> NodeController : 4: saveException(option, user)
+NodeController -down-> Node : 5: isProtected() : boolean
+NodeController -right-> NavigationController : 6: drawPreferences(user)
+NavigationController -down-> Folder : 7: groupOptions()
+NavigationController -down-> Navigation : 8: readSections()
+
 @enduml

@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "openNodes" as openNodes {
+  state "Navigations to choose from" as Origins
+  state "Kinds of activity in pages" as Kinds
+  state "Nodes listed" as Nodes
+  state "No node recorded" as Empty
+  state "Inside a folder" as Inside
+  state "Matching nodes" as Matches
+  state "Nothing matches" as Nothing
+  state which <<choice>>
+  state found <<choice>>
+  [*] -down[bold]-> Origins
+  Origins -down[bold]-> which : chooses one
+  which -left[dashed]-> Kinds : [activities] A2
+  Kinds -right-> Nodes
+  which -down[dashed]-> Empty : [empty] A4
+  Empty -up-> Origins
+  which -down[bold]-> Nodes : [with nodes]
+  Nodes -left[dashed]-> Inside : folder A1
+  Inside -up-> Nodes
+  Nodes -down[bold]-> found : search or filter
+  found -right[dashed]-> Nothing : [none] A3
+  Nothing -up-> Nodes
+  found -down[bold]-> Matches : [some]
+  Matches -down[bold]-> [*]
+}
+
+@enduml

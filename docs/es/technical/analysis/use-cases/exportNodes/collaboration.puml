@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrador / Docente" as actor1
+
+package "Intercambio" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ExportNodesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NavigationFileController" as NavigationFileController
+    control "NavigationController" as NavigationController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Navegación" as Navigation
+    entity "Ámbito" as Scope
+    entity "Nodo" as Node
+    entity "Archivo de navegación" as NavigationFile
+  }
+}
+
+actor1 -down-> view : 1: qué exportar
+view -down-> NavigationFileController : 2: searchChoices(text)
+view -down-> NavigationFileController : 3: writeNodes(navigations, scopes)
+NavigationFileController -right-> NavigationController : 4: readState(key)
+NavigationController -down-> Navigation : 5: isEnabled() : boolean
+NavigationFileController -down-> Scope : 6: describeContext()
+NavigationFileController -down-> Node : 7: readChanges()
+NavigationFileController -down-> NavigationFile : 8: writeFile()
+
+@enduml

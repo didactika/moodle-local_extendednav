@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: importNodes
-title: Importar y exportar elementos
+title: Importar navegaciones de un archivo
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Importar y exportar elementos — realización del análisis
+# UC-003 Importar navegaciones de un archivo — realización del análisis
 
 | Resumen | Requisitos | Análisis | Diseño | Implementación | Pruebas |
 | --- | --- | --- | --- | --- | --- |
@@ -19,17 +19,23 @@ Requisitos: [README](../../../requirements/use-cases/importNodes/README.md)
 
 | Clase | Estereotipo | Responsabilidad |
 | --- | --- | --- |
-| Página de importación | frontera | Recoge el archivo y la elección. |
-| Página de exportación | frontera | Descarga el archivo. |
-| YAML | control | Lee y escribe el formato. |
-| Importador de nodos | control | Valida e importa, o exporta. |
-| Validador de nodos | control | Rechaza los elementos no válidos. |
-| Nodo | entidad | El elemento que se crea o se actualiza. |
+| ImportNodesView | frontera | La página que usa el actor. |
+| NavigationFileController | control | Escribe un archivo con las navegaciones y lee uno. |
+| ScopeController | control | Decide qué se puede cambiar en un ámbito y qué hereda. |
+| NodeController | control | Cambia los nodos y mantiene su orden. |
+| Archivo de navegación | entidad | Un archivo YAML que lleva navegaciones, con sus nodos y sus excepciones, entre sitios. |
+| Ámbito | entidad | El lugar donde se aplica un cambio: todo el sitio, una categoría, un curso, una actividad o un usuario. Gana el más cercano a la página. |
+| Nodo | entidad | Un elemento de una navegación, añadido por el plugin o un elemento de Moodle que el plugin cambia. |
+
+## Flujos alternativos
+
+| ID | Clases y mensajes que lo atienden |
+| --- | --- |
+| A1 | `readFile` falla. |
+| A2 | `checkNodes` devuelve los problemas. |
+| A3 | `findScope` no devuelve nada. |
+| A4 | La vista no envía nada. |
 
 ## Colaboración
 
 ![Colaboración](./collaboration.svg)
-
-## Notas
-
-La misma descripción de los campos se muestra en la página de importación y ofrece un archivo de ejemplo.

@@ -2,23 +2,32 @@
 !theme plain
 skinparam linetype polyline
 hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
 
 state "importNodes" as importNodes {
-  state " " as Choosing
-  state " " as Checking
-  state " " as Done
-
-  [*] --> Choosing : Administrator chooses Export or Import
-  Choosing --> Done : Administrator exports and System writes a YAML file
-  Choosing --> Checking : Administrator uploads a file and chooses what to do with existing items
-  Checking --> Choosing : System lists the invalid items and imports nothing
-  Checking --> Done : System creates, updates or skips each item
-  Done --> [*] : System shows the counts
-
-  note on link
-    Administrator: uploads a file
-    System: checks the whole file before saving
-  end note
+  state "Eligiendo el archivo" as Upload
+  state "Comprobando los nodos" as Checking
+  state "Problemas a la vista, sin guardar" as Problems
+  state "Nodos importados" as Done
+  state "Importado con avisos" as Partial
+  state format <<choice>>
+  state valid <<choice>>
+  state known <<choice>>
+  [*] -down[bold]-> Upload : selecciona Importar
+  Upload -right[dotted]-> [*] : cancelar A4
+  Upload -down[bold]-> format : envía archivo y acción ante conflictos
+  format -left[dashed]-> Problems : error: [ilegible] A1
+  format -down[bold]-> Checking : [YAML]
+  Checking -down[bold]-> valid
+  valid -left[dashed]-> Problems : error: [nodo no válido] A2
+  Problems -up-> Upload
+  valid -down[bold]-> known : [todos válidos]
+  known -down[dashed]-> Partial : [contexto desconocido] A3
+  known -down[bold]-> Done : [todo conocido]
+  Done -down[bold]-> [*]
+  Partial -down-> [*]
 }
 
 @enduml

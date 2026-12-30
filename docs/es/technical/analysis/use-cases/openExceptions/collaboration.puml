@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrador" as actor1
+
+package "Excepciones" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenExceptionsView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "NavigationController" as NavigationController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Ámbito" as Scope
+    entity "Navegación" as Navigation
+  }
+}
+
+actor1 -down-> view : 1: búsqueda
+view -down-> ScopeController : 2: listScopes(search, kind)
+ScopeController -down-> Scope : 3: countChanges()
+ScopeController -right-> NavigationController : 4: readName(key)
+NavigationController -down-> Navigation : 5: readNames()
+
+@enduml

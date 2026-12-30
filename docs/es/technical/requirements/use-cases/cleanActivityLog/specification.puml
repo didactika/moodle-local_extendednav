@@ -1,9 +1,27 @@
 @startuml
-title UC-010 Depurar el registro de actividad
-start
-:Un administrador activa la depuración y establece el tiempo;
-:La tarea se activa;
-:Una vez al día la tarea se inicia;
-:Eliminar las entradas más antiguas que el tiempo conservado;
-stop
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "cleanActivityLog" as cleanActivityLog {
+  state "Ajustes del registro" as Settings
+  state "Tarea desactivada" as Off
+  state "Tarea a la espera de su hora" as Waiting
+  state "Entradas antiguas eliminadas" as Deleted
+  state wanted <<choice>>
+  state old <<choice>>
+  [*] -down[bold]-> Settings
+  Settings -down[bold]-> wanted : guarda el tiempo que conserva
+  wanted -left[dashed]-> Off : [desactivada o sin tiempo] A1
+  wanted -down[bold]-> Waiting : [activada con un tiempo]
+  Waiting -down[bold]-> old : cron
+  old -right[dashed]-> Waiting : [ninguna antigua] A2
+  old -down[bold]-> Deleted : [hay antiguas]
+  Deleted -down[bold]-> [*]
+  Off -down-> [*]
+}
+
 @enduml

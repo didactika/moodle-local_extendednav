@@ -1,0 +1,10 @@
+@startsalt
+{+
+  <b>Hide nodes
+  {
+    [ ] Hide from administrators too
+    [X] Block the URL too
+  }
+  {[Cancel] | [Hide]}
+}
+@endsalt

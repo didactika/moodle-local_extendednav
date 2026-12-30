@@ -1,0 +1,19 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "exceptions.php" as page
+participant "get_exceptions" as ws
+participant "exceptions" as list
+A -> page : opens
+page -> ws : search, kind (A1), page
+ws -> list : get()
+list --> ws : rows, total
+ws --> A : contexts, or none (A2)
+A -> page : selects one
+page --> A : context.php
+
+@enduml

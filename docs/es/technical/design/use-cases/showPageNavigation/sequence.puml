@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Usuario" as A
+participant "página de Moodle" as page
+participant "injector" as inj
+participant "secondary" as sec
+participant "repository" as repo
+participant "admintree" as tree
+A -> page : URL
+page -> tree : A2 apply(), A3 carpetas vacías omitidas
+page -> inj : apply()
+inj --> page : A1 desactivada
+inj -> sec : record_seen(items)
+inj -> repo : get_scoped_nodes(menu, context)
+inj -> inj : inject()
+page --> A : navegación
+
+@enduml

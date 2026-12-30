@@ -1,8 +1,6 @@
 @startsalt
-{
-  Page not available
-  ==
-  This page is not available to you.
-  [ Go to the Dashboard ]
+{+
+  <b>Page not available
+  You cannot open this page.
 }
 @endsalt

@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Exchange" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary ImportNodesView
+    boundary ExportNodesView
+    boundary MoodleSettings
+  }
+  rectangle "Control" <<controlLayer>> {
+    control NavigationFileController
+    control ScopeController
+    control NodeController
+    control NavigationController
+  }
+}
+
+ImportNodesView --> NavigationFileController
+NavigationFileController --> ScopeController
+NavigationFileController --> NodeController
+ExportNodesView --> NavigationFileController
+NavigationFileController --> NavigationController
+MoodleSettings --> NavigationController
+NavigationController --> NodeController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

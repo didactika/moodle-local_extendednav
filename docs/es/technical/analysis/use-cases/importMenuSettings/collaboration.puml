@@ -1,0 +1,30 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Sistema" as actor1
+
+package "Intercambio" as pkg {
+  rectangle "Entrada" <<externalLayer>> {
+    boundary "MoodleSettings" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NavigationController" as NavigationController
+    control "NodeController" as NodeController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Navegación" as Navigation
+    entity "Nodo" as Node
+  }
+}
+
+actor1 -down-> view : 1: ajuste
+view -down-> NavigationController : 2: isMenuSetting(name) : boolean
+NavigationController -down-> Navigation : 3: readSetting()
+NavigationController -right-> NodeController : 4: saveNodes(lines)
+NodeController -down-> Node : 5: updateNodes()
+
+@enduml

@@ -1,0 +1,12 @@
+@startsalt
+{+
+  {
+    ^Principal^ | "Buscar nodos  " | ^Visibilidad^ | ^Restricción^
+  }
+  {#
+    <b>Título | Visibilidad | URL
+    Guías <&folder> | Visible para todos | .
+    Sala de docentes | Restringido | /mod/forum/view.php?id=4
+  }
+}
+@endsalt

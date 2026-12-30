@@ -1,0 +1,17 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 70
+skinparam ranksep 45
+top to bottom direction
+title Context - Integration
+
+state "TOKEN_READY" as TOKEN_READY
+state "NAVIGATION_CHANGED" as NAVIGATION_CHANGED
+
+[*] -down-> TOKEN_READY
+TOKEN_READY -down-> NAVIGATION_CHANGED : changeNavigations
+NAVIGATION_CHANGED -down-> [*]
+
+@enduml

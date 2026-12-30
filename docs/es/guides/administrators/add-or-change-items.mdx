@@ -1,0 +1,63 @@
+---
+title: Añadir o cambiar elementos
+summary: Crea un elemento, o cambia uno de Moodle, en la navegación principal o en el menú de usuario, como enlace o como submenú.
+order: 10
+---
+
+Esta página es para quien gestiona la navegación del sitio: los administradores y las personas que tienen `local/extendednav:manage`.
+
+## Añadir un elemento
+
+<Steps>
+1. Ve a **Administración del sitio > Apariencia > Navegación ampliada > Gestionar la navegación** y elige **Principal** o **Menú de usuario** en la columna de la izquierda.
+2. Selecciona **Añadir nodo** y elige el **Tipo**: **Enlace**, que lleva a una URL, o **Submenú**, que contiene enlaces.
+3. Escribe la **Clave del nodo** y el **Título** y, si es un enlace, la **URL**.
+4. Decide quién lo ve en **Quién lo ve**.
+5. Guarda.
+</Steps>
+
+<Screenshot src="asset:es/node-form.png" width={1440} height={900} alt="El formulario de un elemento, con el Tipo elegido" caption="El formulario de un elemento." url="/local/extendednav/edit.php" />
+
+El elemento queda al final de su menú, y el menú lo muestra al momento.
+
+## Cambiar un elemento
+
+<Steps>
+1. Selecciona el icono de edición en la fila del elemento.
+2. Cambia solo lo que necesites. En un elemento de Moodle, un campo vacío conserva el valor de Moodle, que el formulario muestra en gris.
+3. Guarda.
+</Steps>
+
+<Screenshot src="asset:es/manage-usermenu.png" width={1440} height={900} alt="La lista del menú de usuario, con los elementos de Moodle y los elementos añadidos por el plugin" caption="La lista del menú de usuario." url="/local/extendednav/manage.php?menu=usermenu" />
+
+## Los campos
+
+El formulario está en secciones. Un valor que no es válido se explica bajo su campo al guardar. La primera vez que lo abres, un recorrido guiado explica cada campo.
+
+| Sección | Campos |
+|---|---|
+| **Nodo** | El **Tipo** de un elemento nuevo: **Enlace**, que lleva a una URL, o **Submenú**, que no tiene URL y contiene enlaces. Después la **Clave del nodo** (letras, números, guiones bajos y guiones) y su **Título**. En un elemento de Moodle, un aviso al principio de la sección lo indica: cambia solo lo necesario, ya que los campos vacíos conservan los valores de Moodle, que el título muestra en gris como texto de ejemplo en el idioma de la página |
+| **Enlace** | La **URL**: una ruta del sitio, como `/course/view.php?id=2`, o una URL completa de otro sitio. Un submenú no tiene ninguna |
+| **Aspecto y apertura** | Un **Texto de ayuda**, un **Icono** y cómo se abre con **Visualización**: **Ventana actual**, **Ventana nueva** o **Ventana emergente**, con su anchura y su altura. El icono solo está en la navegación principal y en el menú de usuario: **Elegir icono** abre una lista con búsqueda de iconos de Moodle y FontAwesome |
+| **Quién lo ve** | **Visibilidad**: todos, sin límites; **Restringido**, por algunos **Roles**, por **Restricciones de acceso** con las mismas condiciones que una actividad, o por ambos; o nadie. Los **Idiomas** se aplican a todos y a un nodo restringido. Un nodo restringido u oculto ofrece además **Bloquear el acceso por URL** y, justo debajo, **Ocultar también a los administradores**. Un nodo **No visible** no pide idiomas ni restricciones, ya que nadie lo ve |
+| **Dónde va** | El **Padre**, para mostrar el elemento en un submenú. Solo se ofrece un submenú; si el menú no tiene ninguno, el campo no se muestra. Un submenú queda en el nivel superior. La sección no aparece cuando no tiene nada que elegir |
+
+## Submenús
+
+Un submenú no tiene URL propia: agrupa enlaces, que se abren desde él. En la navegación principal es un menú con sus elementos debajo; en el menú de usuario abre un panel con sus elementos. Un submenú aparece en las listas como una carpeta: una pequeña carpeta tras su nombre lo marca y su nombre lo abre, para añadir enlaces dentro. Establece el **Padre** de un enlace en un submenú para moverlo dentro, o edite un submenú para cambiar su título.
+
+## Eliminar un elemento
+
+Selecciona el icono de eliminar de un elemento. Un elemento de Moodle que se elimina vuelve como un elemento nuevo si Moodle lo añade de nuevo. Consulta [Los elementos de Moodle](page:concepts/moodles-own-items).
+
+## Qué rechaza el formulario
+
+El formulario rechaza los cambios que dejarían a todos los usuarios sin una página de destino, y la Administración del sitio nunca puede ocultarse ni anidarse. Un enlace necesita su URL; un enlace dentro de un submenú también.
+
+## Comprobar el resultado
+
+La navegación principal y el menú de usuario muestran el cambio al instante. Un elemento limitado a idiomas aparece solo a los usuarios de esos idiomas.
+
+<Screenshot src="asset:es/user-menu.png" width={1440} height={900} alt="El menú de usuario con un elemento añadido por el plugin" caption="El menú de usuario con el elemento Soporte." url="/my/" />
+
+Para que el elemento lo vean solo algunas personas, consulta [Mostrar un nodo a algunas personas o durante un tiempo](page:guides/administrators/conditions).

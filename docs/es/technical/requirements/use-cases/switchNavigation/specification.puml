@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "switchNavigation" as switchNavigation {
+  state "Estado de las navegaciones" as Status
+  state "Actualización pendiente, nada se aplica" as Pending
+  state "Preguntando por las páginas bloqueadas" as AskOne
+  state "Preguntando por todo el plugin" as AskAll
+  state "Navegación cambiada" as One
+  state "Plugin cambiado" as All
+  state up <<choice>>
+  state which <<choice>>
+  [*] -down[bold]-> up
+  up -left[dashed]-> Pending : [actualización pendiente] A3
+  up -down[bold]-> Status : [al día]
+  Status -down[bold]-> which : pulsa un interruptor
+  which -right[dashed]-> AskAll : [todo el plugin] A2
+  AskAll -down-> All : confirma
+  which -left[dashed]-> AskOne : [bloquea páginas] A1
+  AskOne -right-> One : confirma
+  which -down[bold]-> One : [no bloquea]
+  One -down[bold]-> [*]
+  All -down-> [*]
+  Pending -down-> [*]
+}
+
+@enduml

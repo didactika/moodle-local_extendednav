@@ -1,0 +1,34 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "createNode" as createNode {
+  state "Rellenando el nodo nuevo" as Form
+  state "Sin permiso" as Denied
+  state "Nodo rechazado" as Refused
+  state "Nodo en la lista" as Listed
+  state "Carpeta vacía abierta" as Folder
+  state may <<choice>>
+  state valid <<choice>>
+  state kind <<choice>>
+  [*] -down[bold]-> may : selecciona Añadir nodo
+  may -left[dashed]-> Denied : error: [no puede añadir] A1
+  Denied -down-> [*]
+  may -down[bold]-> Form : [puede añadir]
+  Form -down[bold]-> valid : guarda clave, título, URL y visibilidad
+  Form -right[dotted]-> [*] : cancelar A4
+  valid -left[dashed]-> Form : error: [campo no válido] A2
+  valid -down[dashed]-> Refused : error: [sin página de destino] A3
+  Refused -up-> Form
+  valid -down[bold]-> kind : [válido]
+  kind -down[bold]-> Listed : [enlace o grupo]
+  kind -down[dashed]-> Folder : [pestaña o categoría] A5
+  Listed -down[bold]-> [*]
+  Folder -down-> [*]
+}
+
+@enduml

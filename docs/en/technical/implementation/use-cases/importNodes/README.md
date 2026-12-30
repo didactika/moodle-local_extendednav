@@ -1,13 +1,13 @@
 ---
 id: UC-003
 name: importNodes
-title: Import and export items
+title: Import navigations from a file
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-003 Import and export items — implementation
+# UC-003 Import navigations from a file — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,15 +19,18 @@ Design: [README](../../../design/use-cases/importNodes/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `importer` | service | `classes/local/io/importer.php` | yes |
-| `yaml` | service | `classes/yaml.php` | yes |
-| Import and export pages | pages | `import.php`, `export.php` | yes |
-| `import_form` | form | `classes/form/import_form.php` | yes |
+| `import.php` | page | `import.php:36` | yes |
+| `yaml::parse` | method | `classes/yaml.php:61` | yes |
+| `importer::import` | method | `classes/local/io/importer.php:67` | yes |
+| `manager::save_many` | method | `classes/local/node/manager.php:152` | yes |
+| `manage_navigation::import_navigations` | web service | `classes/external/manage_navigation.php:289` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| Importing and exporting nodes | main flow | `tests/local/io/importer_test.php` |
-| The YAML reader and writer | main flow | `tests/yaml_test.php` |
-| Behat journey of import and export | main flow | `tests/behat/import_export.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| A valid file is imported | main flow | `tests/behat/import_export.feature:13` | passing |
+| import_is_all_or_nothing | A2, RN-006 | `tests/local/io/importer_test.php:154` | passing |
+| the_scope_is_checked | A3 | `tests/local/io/importer_scope_test.php:134` | passing |
+| conflicts | main flow | `tests/local/io/importer_test.php:174` | passing |
+| No automated test | A1, A4 |  | not run |

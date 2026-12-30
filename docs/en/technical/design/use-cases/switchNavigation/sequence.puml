@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrator" as A
+participant "status.php" as page
+participant "menu_manager" as mm
+participant "change_nodes" as ws
+A -> page : opens
+page -> mm : get_status_context()
+mm --> A : switches; A3 upgrade pending
+A -> page : switch
+page --> A : A1 pages it blocks, A2 whole plugin: question
+page -> ws : set_enabled() / set_plugin_enabled()
+ws -> ws : set_config(), purge()
+ws --> A : new state
+
+@enduml

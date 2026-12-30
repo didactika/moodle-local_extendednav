@@ -1,0 +1,20 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Administrador o docente" as A
+participant "export.php" as page
+participant "export_form" as form
+participant "exporter" as exp
+A -> page : menu, everything, choose o contextid (A3)
+opt A1 elegir
+  page -> form : search_export, de diez en diez
+  form --> page : menus, contexts
+end
+page -> exp : export_file(menus, contexts)
+exp --> page : YAML, o nada (A2)
+page --> A : archivo, o un aviso
+
+@enduml

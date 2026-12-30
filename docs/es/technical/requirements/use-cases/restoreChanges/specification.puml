@@ -1,0 +1,32 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "restoreChanges" as restoreChanges {
+  state "Leyendo los nodos de la copia" as Reading
+  state "Restaurado sin navegación" as Without
+  state "Ajustando grupos, fechas y actividades" as Matching
+  state "Descartando las copias iguales" as Settling
+  state "Excepciones restauradas" as Restored
+  state wanted <<choice>>
+  state own <<choice>>
+  state old <<choice>>
+  [*] -down[bold]-> wanted : empieza la restauración
+  wanted -left[dashed]-> Without : [excluidos por el sitio] A1
+  wanted -down[bold]-> Reading : [incluidos]
+  Reading -down[bold]-> own
+  own -left[dashed]-> Reading : [ya cambiado] A2
+  own -down[bold]-> Matching : [nuevo]
+  Matching -down[bold]-> old
+  old -right[dashed]-> Settling : [copia antigua] A3
+  Settling -left-> Restored
+  old -down[bold]-> Restored : [actual]
+  Restored -down[bold]-> [*]
+  Without -down-> [*]
+}
+
+@enduml

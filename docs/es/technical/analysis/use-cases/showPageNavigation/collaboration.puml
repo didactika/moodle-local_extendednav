@@ -1,0 +1,38 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Usuario" as actor1
+
+package "Presentación" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ShowPageNavigationView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NavigationController" as NavigationController
+    control "ScopeController" as ScopeController
+    control "RestrictionController" as RestrictionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Navegación" as Navigation
+    entity "Ámbito" as Scope
+    entity "Restricción" as Restriction
+    entity "Carpeta" as Folder
+    entity "Nodo" as Node
+  }
+}
+
+actor1 -down-> view : 1: página
+view -down-> NavigationController : 2: shapeNavigation(page)
+NavigationController -down-> Navigation : 3: recordItems(items)
+NavigationController -right-> ScopeController : 4: findNearestChanges(context)
+ScopeController -down-> Scope : 5: readChanges()
+NavigationController -right-> RestrictionController : 6: isShown(node, user) : boolean
+RestrictionController -down-> Restriction : 7: matchUser(user)
+NavigationController -down-> Folder : 8: shapeTree()
+NavigationController -down-> Node : 9: orderNodes()
+
+@enduml

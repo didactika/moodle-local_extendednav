@@ -1,36 +1,37 @@
 ---
 title: Navegación ampliada
-summary: Dé forma a todas las navegaciones de Moodle, de la navegación principal a la administración del sitio, y mantenga a los usuarios en las páginas que les corresponden.
+summary: Da forma a todas las navegaciones de Moodle, de la navegación principal a la administración del sitio, y mantén a los usuarios en las páginas que les corresponden.
 order: 1
 ---
 
-Navegación ampliada (`local_extendednav`, Extended navigation en inglés) es un plugin local de Moodle que permite a los administradores gestionar las navegaciones que ve todo usuario: la navegación principal, en la parte superior de la página, el menú de usuario, bajo la imagen del usuario, las navegaciones de los cursos y de las actividades, la administración del sitio y la página Preferencias. Añada elementos, cámbieles el nombre o el enlace, reordénelos, anídelos u oculte los elementos de Moodle, muestre elementos solo a algunos roles o idiomas, e impida que los usuarios abran las páginas de los elementos que no pueden ver.
+Navegación ampliada (`local_extendednav`, Extended navigation en inglés) es un plugin local de Moodle que permite a los administradores gestionar las navegaciones que ve todo usuario: la navegación principal, en la parte superior de la página, el menú de usuario, bajo la imagen del usuario, las navegaciones de los cursos y de las actividades, la administración del sitio y la página Preferencias. Añade elementos, cámbiales el nombre o el enlace, reordénalos, anídalos u oculta los elementos de Moodle, muestra elementos solo a algunos roles o idiomas, e impide que los usuarios abran las páginas de los elementos que no pueden ver.
 
-<Screenshot src="asset:manage-primary.webp" alt="La página que gestiona la navegación principal, con una fila por elemento, su visibilidad, icono, clave de nodo, URL y acciones" caption="La página de gestión: cada elemento de la navegación principal, con su visibilidad y sus acciones." url="/local/extendednav/manage.php" />
+<Screenshot src="asset:es/manage-primary.png" width={1440} height={900} alt="La página que gestiona la navegación principal, con una fila por elemento, su visibilidad, icono, clave de nodo, URL y acciones" caption="La página de gestión: cada elemento de la navegación principal, con su visibilidad y sus acciones." url="/local/extendednav/manage.php" />
 
 > [!IMPORTANT]
 > **El sitio necesita un tema basado en Boost.** El plugin cambia la navegación principal y el menú de usuario que muestran Boost y sus temas hijos. Los temas que no los usan, como Classic, no muestran cambios.
 
 > [!NOTE]
-> Los elementos de Moodle siguen traducidos. Deje vacíos el título y la URL de un elemento de Moodle y el plugin sigue usando los valores de Moodle; el formulario los muestra como texto de ejemplo.
+> Los elementos de Moodle siguen traducidos. Deja vacíos el título y la URL de un elemento de Moodle y el plugin sigue usando los valores de Moodle; el formulario los muestra como texto de ejemplo.
 
-## Encuentre su camino
+## Encuentra tu camino
 
-Elija la ruta que corresponda a lo que desea hacer. Cada una enumera las páginas que debe leer, en orden, con su propósito.
+Elige la ruta que corresponda a lo que quieres hacer. Cada una enumera las páginas que debes leer, en orden, con su propósito.
 
 <div class="d-paths">
-<Path title="Administro el sitio" icon="admin-panel-settings-rounded" time="20 min" goal="Instalar el plugin, añadir los primeros elementos y decidir quién ve cada uno." pages={['getting-started/installation', 'getting-started/quick-start', 'guides/add-or-change-items', 'guides/order-items', 'guides/preferences']} />
-<Path title="Traslado una navegación entre sitios" icon="sync-alt-rounded" time="10 min" goal="Exportar los elementos de un sitio, importarlos en otro y revisar quién cambió qué." pages={['guides/import-and-export', 'reference/yaml-format', 'guides/web-services', 'guides/activity-log']} />
-<Path title="Desarrollo sobre él o lo reviso" icon="code-rounded" time="45 min" goal="Entender cómo se muestra un elemento y cómo se bloquea una URL, y cómo está construido el plugin." pages={['concepts/how-an-item-is-shown', 'concepts/how-blocking-works', 'technical/index', 'reference/settings-and-capabilities']} />
+<Path title="Administro el sitio" icon="admin-panel-settings-rounded" time="20 min" goal="Instalar el plugin, añadir los primeros elementos y decidir quién ve cada uno." pages={['getting-started/installation', 'getting-started/quick-start', 'guides/administrators/add-or-change-items', 'guides/administrators/order-items', 'guides/administrators/arrange-preferences']} />
+<Path title="Traslado una navegación entre sitios" icon="sync-alt-rounded" time="10 min" goal="Exportar los elementos de un sitio, importarlos en otro y revisar quién cambió qué." pages={['guides/administrators/import-and-export', 'reference/yaml-format', 'guides/developers/web-services', 'guides/administrators/activity-log']} />
+<Path title="Desarrollo sobre él o lo reviso" icon="code-rounded" time="45 min" goal="Entender cómo se muestra un elemento y cómo se bloquea una URL, y cómo está construido el plugin." pages={['concepts/how-an-item-is-shown', 'concepts/how-blocking-works', 'technical/index', 'reference/settings']} />
+<Path title="Doy clase" icon="school-rounded" time="10 min" goal="Cambiar la navegación de tu curso o de una actividad, y organizar tu página de preferencias." pages={['guides/teachers/exceptions', 'guides/preferences', 'concepts/how-an-item-is-shown']} />
 </div>
 
 ## Cómo se organiza esta documentación
 
 <FeatureGrid>
-  <Feature icon="rocket-launch-rounded" title="Primeros pasos" href="page:getting-started/installation">Instale el plugin y cambie un primer elemento.</Feature>
+  <Feature icon="rocket-launch-rounded" title="Primeros pasos" href="page:getting-started/installation">Instala el plugin y cambia un primer elemento.</Feature>
   <Feature icon="lightbulb-rounded" title="Conceptos" href="page:concepts/how-an-item-is-shown">Visibilidad, idiomas, bloqueo y los elementos de Moodle.</Feature>
-  <Feature icon="task-alt-rounded" title="Guías" href="page:guides/add-or-change-items">Una tarea por página, con las pantallas que verá.</Feature>
-  <Feature icon="menu-book-rounded" title="Referencia" href="page:reference/settings-and-capabilities">Los ajustes, las capacidades y el formato YAML.</Feature>
+  <Feature icon="task-alt-rounded" title="Guías" href="page:guides/administrators/add-or-change-items">Una tarea por página, con las pantallas que verás.</Feature>
+  <Feature icon="menu-book-rounded" title="Referencia" href="page:reference/settings">Los ajustes, las capacidades y el formato YAML.</Feature>
   <Feature icon="schema-rounded" title="Documentación técnica" href="page:technical">El modelo de dominio, los casos de uso, el análisis, el diseño y un mapa del código.</Feature>
 </FeatureGrid>
 
@@ -45,7 +46,7 @@ Los menús de Moodle son iguales para todos y solo se pueden configurar en parte
   <Feature icon="account-tree-rounded" title="Submenús y carpetas">Submenús en ambos menús, pestañas y categorías en la administración del sitio y secciones en Preferencias, como carpetas de una misma lista.</Feature>
   <Feature icon="manage-accounts-rounded" title="Preferencias de cada usuario">Cada persona organiza su propia página Preferencias, y el sitio la organiza para todos.</Feature>
   <Feature icon="api-rounded" title="Servicios web">Todo lo que hace la página de gestión, desde otro sistema, con su propio servicio.</Feature>
-  <Feature icon="drag-indicator-rounded" title="Arrastrar y soltar">Arrastre un nodo por su asa, o muévalo con las teclas de flecha.</Feature>
+  <Feature icon="drag-indicator-rounded" title="Arrastrar y soltar">Arrastra un nodo por su asa, o muévelo con las teclas de flecha.</Feature>
   <Feature icon="tune-rounded" title="Opciones de cada elemento">Título, ayuda emergente, URL, icono, y cómo se abre el enlace: en la ventana actual, en una ventana nueva o en una ventana emergente.</Feature>
   <Feature icon="verified-user-rounded" title="Comprobaciones de seguridad">El formulario rechaza los cambios que dejarían a todos los usuarios sin una página de destino.</Feature>
   <Feature icon="schedule-rounded" title="Condiciones y fechas">La restricción de acceso de Moodle en cualquier nodo: grupos, campos del perfil, y nodos que aparecen y terminan en sus propias fechas.</Feature>

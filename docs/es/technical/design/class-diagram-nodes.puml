@@ -1,0 +1,51 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 30
+skinparam ranksep 50
+top to bottom direction
+
+class node_service {
+  {static} require_scope()
+}
+class context_scope {
+  {static} from_id()
+  menus()
+  can()
+  locked_fields()
+}
+class manager {
+  {static} prepare()
+  {static} create()
+  {static} update()
+  {static} delete()
+  {static} save_scoped()
+  {static} save_order()
+}
+class validator {
+  {static} validate()
+}
+class inheritance {
+  {static} apply()
+  {static} drop_content()
+  {static} drop_order()
+  {static} settle()
+}
+class repository {
+  {static} get_menu_nodes()
+  {static} get_scoped_nodes()
+}
+class log {
+  {static} record()
+}
+
+node_service -down-> context_scope
+node_service -down-> manager
+manager -down-> validator
+manager -down-> inheritance
+inheritance -down-> repository
+manager -right-> log : eventos
+
+@enduml

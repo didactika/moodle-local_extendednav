@@ -1,0 +1,22 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+actor "Otro sistema" as A
+participant "manage_navigation" as ws
+participant "context_scope" as scope
+participant "validator" as val
+participant "manager" as mgr
+A -> ws : get_navigations()
+ws --> A : navigations
+A -> ws : save_node(menu, contextid, nodekey, fields)
+ws -> scope : require_scope(), locked_fields()
+scope --> A : A1 sin capacidad, A3 campos bloqueados
+ws -> val : validate()
+val --> A : A2 errores
+ws -> mgr : create() / update() / save_scoped()
+ws --> A : id, created, warnings
+
+@enduml

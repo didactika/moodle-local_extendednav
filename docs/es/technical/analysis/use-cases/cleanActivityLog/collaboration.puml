@@ -1,8 +1,28 @@
 @startuml
-title UC-010 Depurar el registro de actividad — colaboración
-boundary LogSettings
-control CleanTask
-entity ActivityLog
-LogSettings --> CleanTask : 1: activar o desactivar
-CleanTask --> ActivityLog : 2: eliminar por tiempo
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrador / Planificador" as actor1
+
+package "Registro" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "CleanActivityLogView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ActivityRecordController" as ActivityRecordController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Entrada del registro" as ActivityRecord
+  }
+}
+
+actor1 -down-> view : 1: tiempo que conservar, o la hora de la tarea
+view -down-> ActivityRecordController : 2: isWanted() : boolean
+view -down-> ActivityRecordController : 3: cleanLog(before)
+ActivityRecordController -down-> ActivityRecord : 4: countOlder(before)
+ActivityRecordController -down-> ActivityRecord : 5: deleteOlder(before)
+
 @enduml

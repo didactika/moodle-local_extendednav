@@ -1,0 +1,12 @@
+@startsalt
+{+
+  <b>Exceptions
+  {
+    "Search     " | ^Kind of context^
+  }
+  {#
+    Context | Changes
+    History course | Course: 2 nodes
+  }
+}
+@endsalt

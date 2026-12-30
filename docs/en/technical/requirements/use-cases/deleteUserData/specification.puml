@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 40
+skinparam ranksep 45
+top to bottom direction
+
+state "deleteUserData" as deleteUserData {
+  state "Deleting the preferences" as Preferences
+  state "Taking the person off the log" as One
+  state "Taking everyone off the log" as All
+  state "Entries without a person" as Done
+  state why <<choice>>
+  state who <<choice>>
+  [*] -down[bold]-> Preferences : deletion approved, or user deleted
+  Preferences -down[bold]-> why
+  why -right[dashed]-> [*] : [user deleted] A2
+  why -down[bold]-> who : [data request]
+  who -left[dashed]-> All : [everyone] A1
+  who -down[bold]-> One : [one person]
+  One -down[bold]-> Done
+  All -down-> Done
+  Done -down[bold]-> [*]
+}
+
+@enduml

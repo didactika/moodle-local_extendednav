@@ -1,13 +1,13 @@
 ---
 id: UC-004
 name: showMenus
-title: Show the menus of a user
+title: See the menus of the site
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-004 Show the menus of a user — implementation
+# UC-004 See the menus of the site — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,16 +19,18 @@ Design: [README](../../../design/use-cases/showMenus/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `hooks` | hook callbacks | `classes/hooks.php` | yes |
-| `primary` | menu | `classes/menu/primary.php` | yes |
-| `usermenu` | menu | `classes/menu/usermenu.php` | yes |
-| Hook registration | file | `db/hooks.php` | yes |
+| `hooks::extend_primary_navigation` | method | `classes/hooks.php:77` | yes |
+| `primary::inject_nodes` | method | `classes/menu/primary.php:288` | yes |
+| `usermenu::build_config_value` | method | `classes/menu/usermenu.php:148` | yes |
+| `access::is_shown` | method | `classes/local/node/access.php:237` | yes |
+| `availability::allows` | method | `classes/local/node/availability.php:62` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The primary navigation | main flow | `tests/menu/primary_test.php` |
-| The user menu | main flow | `tests/menu/usermenu_test.php` |
-| Who sees a node | RN-001 | `tests/local/node/access_test.php` |
-| Behat journeys of the menus | main flow | `tests/behat/primary_navigation.feature`, `tests/behat/user_menu.feature` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| Hidden and restricted items are only shown to the right users | main flow | `tests/behat/primary_navigation.feature:70` | passing |
+| Nothing changes while the primary navigation is turned off | A1 | `tests/behat/primary_navigation.feature:100` | passing |
+| an_administrator_sees_every_node | A2 | `tests/local/node/admin_access_test.php:42` | passing |
+| submenus | A3 | `tests/menu/primary_test.php:137` | passing |
+| dates_decide_who_sees_a_node | RN-016 | `tests/local/node/availability_test.php:58` | passing |

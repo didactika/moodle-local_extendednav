@@ -1,18 +1,32 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Management page" as screen <<boundary>>
-class "Reorder service" as service <<control>>
-class "Node manager" as manager <<control>>
-class "Node" as node <<entity>>
+actor "Administrator / Teacher" as actor1
 
-user --> screen : 1: drags an item
-screen --> service : 2: menu, ordered ids
-service --> manager : 3: reorder(menu, ids)
-manager --> node : 4: new positions, parents kept with their submenus
+package "Navigation" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "ReorderNodesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NodeController" as NodeController
+    control "ScopeController" as ScopeController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Folder" as Folder
+    entity "Scope" as Scope
+    entity "Node" as Node
+  }
+}
+
+actor1 -down-> view : 1: new place
+view -down-> NodeController : 2: placeNodes(keys, sibling)
+NodeController -down-> Folder : 3: areSiblings(keys) : boolean
+NodeController -right-> ScopeController : 4: keepOrder(scope, keys)
+ScopeController -down-> Scope : 5: setPlaces(keys)
+NodeController -down-> Node : 6: numberNodes(keys)
 
 @enduml

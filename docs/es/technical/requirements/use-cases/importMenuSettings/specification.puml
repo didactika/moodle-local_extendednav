@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+hide empty description
+skinparam nodesep 90
+skinparam ranksep 45
+top to bottom direction
+
+state "importMenuSettings" as importMenuSettings {
+  state "Nada que importar" as Ignored
+  state "Importación en cola" as Queued
+  state "Leyendo las líneas del ajuste" as Reading
+  state "Nodos como dice el ajuste" as Synced
+  state event <<choice>>
+  state setting <<choice>>
+  [*] -down[bold]-> event
+  event -down[dashed]-> Reading : [instalación] A2
+  event -down[bold]-> setting : [ajuste guardado]
+  setting -left[dashed]-> Ignored : [no es un menú] A1
+  Ignored -down-> [*]
+  setting -down[bold]-> Queued : [un menú]
+  Queued -down[bold]-> Reading : cron
+  Reading -down[bold]-> Synced
+  Synced -down[bold]-> [*]
+}
+
+@enduml

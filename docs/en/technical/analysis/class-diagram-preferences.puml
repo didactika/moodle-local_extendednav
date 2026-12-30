@@ -1,0 +1,27 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 90
+left to right direction
+
+package "Preferences" {
+  rectangle "Boundary" <<viewLayer>> {
+    boundary ArrangePreferencesView
+  }
+  rectangle "Control" <<controlLayer>> {
+    control ScopeController
+    control NodeController
+    control NavigationController
+  }
+}
+
+ArrangePreferencesView --> ScopeController
+ArrangePreferencesView --> NodeController
+NodeController --> NavigationController
+
+legend
+  Not drawn: the entities
+end legend
+
+@enduml

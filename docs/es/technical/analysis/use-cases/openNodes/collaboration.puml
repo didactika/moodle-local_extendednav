@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrador / Docente" as actor1
+
+package "Navegación" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "OpenNodesView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NavigationController" as NavigationController
+    control "NodeController" as NodeController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Navegación" as Navigation
+    entity "Carpeta" as Folder
+    entity "Nodo" as Node
+    entity "Restricción" as Restriction
+  }
+}
+
+actor1 -down-> view : 1: navegación, búsqueda y filtros
+view -down-> NavigationController : 2: listKinds()
+view -down-> NodeController : 3: listNodes(navigation, search)
+NodeController -left-> NavigationController : 4: findSamplePage(key)
+NavigationController -down-> Navigation : 5: readNavigation(key)
+NodeController -down-> Folder : 6: openFolder(key)
+NodeController -down-> Node : 7: countByVisibility()
+NodeController -down-> Restriction : 8: describeRules(node)
+
+@enduml

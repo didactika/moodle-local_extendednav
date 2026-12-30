@@ -1,0 +1,35 @@
+@startuml
+' generated (index); edit the use-case cards, not this file
+!theme plain
+skinparam linetype polyline
+left to right direction
+
+actor "Administrator" as A_Administrator
+actor "System" as A_System
+actor "Teacher" as A_Teacher
+actor "User" as A_User
+
+rectangle "local_extendednav" {
+  package "Exceptions" {
+    usecase "Change the navigation of a category, a course or an activity" as UC_setScopeException
+    usecase "Back up the changes of a course" as UC_backUpChanges
+    usecase "See every exception of the site" as UC_openExceptions
+    usecase "Restore the changes of a course" as UC_restoreChanges
+    usecase "Return an item to what the site sets" as UC_resetException
+    usecase "Forget what no longer exists" as UC_deleteObsoleteChanges
+  }
+}
+
+A_Teacher --> UC_setScopeException
+A_System --> UC_backUpChanges
+A_Administrator --> UC_openExceptions
+A_System --> UC_restoreChanges
+A_Teacher --> UC_resetException
+A_User --> UC_resetException
+A_System --> UC_deleteObsoleteChanges
+
+legend
+  Not drawn: 20 use cases of other packages
+end legend
+
+@enduml

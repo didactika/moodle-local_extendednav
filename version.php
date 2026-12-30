@@ -25,9 +25,9 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026112619;
+$plugin->version   = 2026112620;
 $plugin->requires  = 2024100700; // Moodle 4.5.
 $plugin->component = 'local_extendednav';
-$plugin->release   = '2.2.2-m405';
+$plugin->release   = '2.2.3-m405';
 $plugin->supported = [405, 502];
 $plugin->maturity  = MATURITY_STABLE;

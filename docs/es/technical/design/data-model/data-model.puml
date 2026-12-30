@@ -1,47 +1,64 @@
 @startuml
 !theme plain
-hide circle
 skinparam linetype polyline
+hide empty members
+hide circle
+skinparam nodesep 30
+skinparam ranksep 60
+top to bottom direction
 
-entity local_extendednav {
-  * id : int
+entity "local_extendednav" as n {
+  * id : int <<PK>>
   --
-  nodekey : char
-  menu : char
-  contextid : int
-  parentkey : char
-  title : text
-  tooltip : text
+  * menu : char(50)
+  * contextid : int
+  * nodekey : char(50)
+  parentkey : char(50)
+  {field} title : char(255)
+  tooltip : char(255)
   url : text
-  icon : char
-  visibility : int
+  icon : char(100)
+  * visibility : int
   roles : text
-  blockaccess : bool
+  availability : text
   langs : text
-  display : int
+  * blockaccess : int
+  * hideadmins : int
+  * display : int
   popupwidth : int
   popupheight : int
-  placement : int
-  hideadmins : bool
-  inherits : int
-  sortorder : int
-  timecreated : int
-  timemodified : int
+  * placement : int
+  * inherits : int
+  * sortorder : int
+  * timecreated : int
+  * timemodified : int
 }
-
-entity local_extendednav_log {
-  * id : int
+entity "local_extendednav_log" as l {
+  * id : int <<PK>>
   --
-  menu : char
-  nodekey : char
-  nodeid : int
-  action : char
-  userid : int
-  ip : char
+  * menu : char(50)
+  * nodekey : char(50)
+  * nodeid : int
+  * action : char(10)
+  * userid : int <<FK>>
+  ip : char(45)
   changes : text
-  timecreated : int
+  * timecreated : int
+}
+entity "context (de Moodle)" as c {
+  * id : int <<PK>>
+}
+entity "user (de Moodle)" as u {
+  * id : int <<PK>>
 }
 
-local_extendednav |o..o{ local_extendednav_log : nodeid
+c |o-down-o{ n : cambia
+u |o-down-o{ l : hizo
+n |o-right-o{ l : se registra en
+
+note bottom of n
+  Único: menu, nodekey, contextid
+  contextid 0: todo el sitio
+end note
 
 @enduml

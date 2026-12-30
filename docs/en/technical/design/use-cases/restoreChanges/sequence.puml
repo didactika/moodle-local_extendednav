@@ -1,0 +1,21 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam responseMessageBelowArrow true
+skinparam BoxPadding 4
+
+participant "Moodle" as M
+participant "restore_local_extendednav_plugin" as plug
+participant "inheritance" as inh
+database "local_extendednav" as db
+M -> plug : define paths; A1 none
+loop navigation_node
+  M -> plug : process_navigation_node()
+  plug -> plug : restore_conditions(); A2 already there
+end
+M -> plug : after_restore_course()
+plug -> plug : map_activity_conditions()
+plug -> db : insert_records()
+plug -> inh : A3 settle()
+
+@enduml

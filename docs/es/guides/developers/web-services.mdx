@@ -1,0 +1,34 @@
+---
+title: Cambiar las navegaciones desde otro sistema
+summary: Activa el servicio externo y lee o cambia una navegación con una llamada.
+order: 10
+---
+
+Esta página es para desarrolladores de integraciones. Un administrador activa el servicio; el usuario del token necesita las mismas capacidades que la página que hace lo mismo.
+
+## Activar el servicio
+
+1. Ve a **Administración del sitio > Servidor > Servicios web > Servicios externos** y habilita **Navegación ampliada**. El servicio es solo para usuarios autorizados.
+2. Añade el usuario que lo llamará y crea un token para ese usuario.
+3. Concede al usuario las capacidades que necesitan las funciones. El usuario necesita las mismas capacidades que la página que hace lo mismo: `local/extendednav:manage` para las navegaciones del sitio y las capacidades del contexto para una categoría, un curso, una actividad o un usuario. Consulta [Permisos](page:reference/permissions).
+
+## Cambiar un nodo
+
+1. Llama a `local_extendednav_get_navigations` para conocer las claves de las navegaciones.
+2. Llama a `local_extendednav_get_nodes` con la navegación en `menu`, para conocer las claves de sus nodos.
+3. Llama a `local_extendednav_save_node` con la clave del nodo y los campos que cambian. Los campos no enviados conservan su valor.
+
+Para ocultar una opción de la página Preferencias de un usuario, llama a `local_extendednav_save_node` con la navegación `preferences`, el contexto del usuario, la clave de la opción y el campo que se cambia:
+
+```json
+{
+  "menu": "preferences",
+  "contextid": 5,
+  "nodekey": "forumpreferences",
+  "fields": {"visibility": 0}
+}
+```
+
+La respuesta contiene el identificador de la fila, si se creó y los avisos.
+
+Todas las funciones están en [Servicios web](page:reference/web-services).

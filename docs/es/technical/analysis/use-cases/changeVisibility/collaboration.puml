@@ -1,0 +1,35 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
+top to bottom direction
+
+actor "Administrador / Docente" as actor1
+
+package "Navegación" as pkg {
+  rectangle "Vista" <<viewLayer>> {
+    boundary "ChangeVisibilityView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "NodeController" as NodeController
+    control "ScopeController" as ScopeController
+    control "RestrictionController" as RestrictionController
+  }
+  rectangle "Modelo" <<modelLayer>> {
+    entity "Ámbito" as Scope
+    entity "Restricción" as Restriction
+    entity "Nodo" as Node
+  }
+}
+
+actor1 -down-> view : 1: nodos y visibilidad
+view -down-> NodeController : 2: hideNodes(keys, options)
+view -down-> NodeController : 3: showNodes(keys)
+NodeController -right-> ScopeController : 4: copyForScope(node)
+ScopeController -down-> Scope : 5: addException(node)
+NodeController -right-> RestrictionController : 6: canBlock(node) : boolean
+RestrictionController -down-> Restriction : 7: setVisibility(node)
+NodeController -down-> Node : 8: isProtected() : boolean
+
+@enduml

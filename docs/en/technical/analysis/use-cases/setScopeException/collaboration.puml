@@ -1,22 +1,33 @@
 @startuml
 !theme plain
-hide empty members
 skinparam linetype polyline
+skinparam nodesep 40
+skinparam ranksep 55
 top to bottom direction
 
-class "Administrator" as user <<actor>>
-class "Management page" as c0 <<boundary>>
-class "Get scopes service" as c1 <<control>>
-class "Node repository" as c2 <<control>>
-class "Node manager" as c3 <<control>>
-class "Scope" as c4 <<entity>>
-class "Node" as c5 <<entity>>
+actor "Teacher" as actor1
 
-user --> c0 : 1: searches a category, a course or an activity
-c0 --> c1
-c1 --> c2
-c2 --> c3
-c3 --> c4
-c4 --> c5
+package "Exceptions" as pkg {
+  rectangle "View" <<viewLayer>> {
+    boundary "SetScopeExceptionView" as view
+  }
+  rectangle "Control" <<controlLayer>> {
+    control "ScopeController" as ScopeController
+    control "NodeController" as NodeController
+  }
+  rectangle "Model" <<modelLayer>> {
+    entity "Scope" as Scope
+    entity "Node" as Node
+    entity "Restriction" as Restriction
+  }
+}
+
+actor1 -down-> view : 1: change of a node
+view -down-> ScopeController : 2: mayChange(kind) : boolean
+ScopeController -down-> Scope : 3: readContext()
+view -down-> NodeController : 4: saveException(node, scope)
+NodeController -left-> ScopeController : 5: isSameAsInherited(node) : boolean
+NodeController -down-> Node : 6: copyForScope(node)
+NodeController -down-> Restriction : 7: applyChange()
 
 @enduml

@@ -1,9 +1,10 @@
 @startsalt
-{
-  Import nodes
-  ==
-  YAML file | [ Choose a file... ]
-  Existing nodes | ^Keep them^
-  [ Import ] | [ Cancel ]
+{+
+  <b>Importar navegación
+  {
+    Archivo | [Elegir un archivo]
+    Acción ante conflictos | ^Conservar los nodos existentes^
+  }
+  {[Importar] | [Cancelar]}
 }
 @endsalt
