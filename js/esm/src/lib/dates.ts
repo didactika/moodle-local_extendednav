@@ -42,13 +42,35 @@ const iso = (date: Date): string =>
     [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
 
 /**
+ * The current day in a time zone, as a date whose local year, month and day are those of that day. A zone the browser
+ * does not know gives the day of the browser.
+ *
+ * @param timezone The name of the zone.
+ * @returns The day.
+ */
+export const today = (timezone: string): Date => {
+    const now = new Date();
+    try {
+        const parts = new Intl.DateTimeFormat('en-CA', {timeZone: timezone, year: 'numeric', month: '2-digit', day: '2-digit'})
+            .formatToParts(now);
+        const part = (type: Intl.DateTimeFormatPartTypes): number => Number(parts.find((item) => item.type === type)?.value);
+        return new Date(part('year'), part('month') - 1, part('day'));
+    } catch (error) {
+        if (error instanceof RangeError) {
+            return now;
+        }
+        throw error;
+    }
+};
+
+/**
  * The days of a usual period.
  *
  * @param preset The period.
  * @param today The day it is counted from.
  * @returns Its first and its last day.
  */
-export const presetPeriod = (preset: Preset, today = new Date()): Period => {
+export const presetPeriod = (preset: Preset, today: Date): Period => {
     const back = (days: number): Date => new Date(today.getFullYear(), today.getMonth(), today.getDate() - days);
     const first = {
         today,
@@ -66,7 +88,7 @@ export const presetPeriod = (preset: Preset, today = new Date()): Period => {
  * @param today The day the periods are counted from.
  * @returns The period, or undefined when they are none of them.
  */
-export const findPreset = ({datefrom, dateto}: Period, today = new Date()): Preset | undefined => PRESETS.find((preset) => {
+export const findPreset = ({datefrom, dateto}: Period, today: Date): Preset | undefined => PRESETS.find((preset) => {
     const days = presetPeriod(preset, today);
     return days.datefrom === datefrom && days.dateto === dateto;
 });

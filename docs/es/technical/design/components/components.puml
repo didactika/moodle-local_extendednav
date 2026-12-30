@@ -1,0 +1,40 @@
+@startuml
+!theme plain
+skinparam linetype polyline
+skinparam nodesep 25
+skinparam ranksep 55
+top to bottom direction
+
+package "local_extendednav" {
+  component "Pantallas\njs/esm/src" as ui
+  component "Integración\nclasses/external" as Integration
+  component "Navegación\nclasses/local/node" as Navigation
+  component "Excepciones\ncontext_scope, inheritance" as Exceptions
+  component "Preferencias\npreferences_injector" as Preferences
+  component "Presentación\ninjector, access_guard" as Display
+  component "Intercambio\nclasses/local/io, backup" as Exchange
+  component "Registro\nlog, clean_activity_log" as Log
+  component "Privacidad\nprivacy/provider" as Privacy
+}
+package "Moodle" {
+  component "Hooks y eventos" as events
+  component "Restricciones de acceso" as availability
+  database "Base de datos y caché" as db
+}
+
+ui -down-> Integration
+Integration -down-> Navigation
+Integration -down-> Exceptions
+Exchange -down-> Navigation
+events -down-> Display
+Display -down-> Navigation
+Display -left-> Preferences
+Display -down-> availability
+Preferences -down-> Exceptions
+Exceptions -down-> Navigation
+Navigation -right-> Log
+Navigation -down-> db
+Log -down-> db
+Privacy -down-> db
+
+@enduml

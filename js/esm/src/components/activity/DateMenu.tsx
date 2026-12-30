@@ -22,7 +22,7 @@
  */
 
 import {useId} from 'react';
-import {changeDay, findPreset, presetPeriod, PRESETS} from '../../lib/dates';
+import {changeDay, findPreset, presetPeriod, PRESETS, today} from '../../lib/dates';
 import type {Period} from '../../lib/dates';
 import {useText} from '../../text';
 import type {Text} from '../../types';
@@ -33,11 +33,12 @@ import Menu from '../common/Menu';
  *
  * @param period The days.
  * @param text The texts of the screen.
+ * @param timezone The time zone the usual periods are counted in.
  * @returns The words.
  */
-const describe = (period: Period, text: Text): string => {
+const describe = (period: Period, text: Text, timezone: string): string => {
     const {datefrom, dateto} = period;
-    const preset = findPreset(period);
+    const preset = findPreset(period, today(timezone));
     if (preset) {
         return text(`filter_date_${preset}`);
     }
@@ -53,10 +54,14 @@ const describe = (period: Period, text: Text): string => {
 /**
  * Draws the menu.
  *
- * @param props The days that bound the list and what to do with others.
+ * @param props The days that bound the list, the time zone they are read in and what to do with others.
  * @returns The menu.
  */
-export default function DateMenu({period, onChange}: {period: Period; onChange: (period: Period) => void}) {
+export default function DateMenu({period, timezone, onChange}: {
+    period: Period;
+    timezone: string;
+    onChange: (period: Period) => void;
+}) {
     const text = useText();
     const id = useId();
     const days = [
@@ -66,7 +71,7 @@ export default function DateMenu({period, onChange}: {period: Period; onChange: 
     return <Menu
         name="date"
         label={text('activity_filter_date')}
-        button={<span data-region="menu-label">{describe(period, text)}</span>}
+        button={<span data-region="menu-label">{describe(period, text, timezone)}</span>}
         active={period.datefrom !== '' || period.dateto !== ''}
         onClear={() => onChange({datefrom: '', dateto: ''})}
     >
@@ -78,7 +83,7 @@ export default function DateMenu({period, onChange}: {period: Period; onChange: 
                 data-preset={preset}
                 onClick={() => {
                     close();
-                    onChange(presetPeriod(preset));
+                    onChange(presetPeriod(preset, today(timezone)));
                 }}
             >{text(`filter_date_${preset}`)}</button>)}
             <span className="dropdown-divider d-block" />

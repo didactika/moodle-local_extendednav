@@ -22,7 +22,7 @@
  */
 
 import {readState, writeState} from '../src/lib/address';
-import {changeDay, findPreset, presetPeriod} from '../src/lib/dates';
+import {changeDay, findPreset, presetPeriod, today as todayIn} from '../src/lib/dates';
 import {canDrop, movingWith, withParams} from '../src/lib/nodes';
 import {offeredSizes, pageRange, shownSize} from '../src/lib/paging';
 import {splitValues, toggleValue} from '../src/lib/values';
@@ -89,6 +89,14 @@ describe('dates', () => {
     it('know a usual period by its days', () => {
         expect(findPreset(presetPeriod('last30', today), today)).toBe('last30');
         expect(findPreset({datefrom: '2026-03-02', dateto: ''}, today)).toBeUndefined();
+    });
+
+    it('are counted from the current day in the time zone they are read in', () => {
+        jest.useFakeTimers({now: new Date('2026-12-28T18:47:00Z')});
+        expect(presetPeriod('today', todayIn('Australia/Perth'))).toEqual({datefrom: '2026-12-29', dateto: '2026-12-29'});
+        expect(presetPeriod('today', todayIn('America/New_York'))).toEqual({datefrom: '2026-12-28', dateto: '2026-12-28'});
+        expect(todayIn('Not/AZone')).toEqual(new Date());
+        jest.useRealTimers();
     });
 
     it('never go the wrong way round', () => {

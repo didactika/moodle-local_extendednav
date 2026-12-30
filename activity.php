@@ -67,5 +67,6 @@ echo (new screen('ActivityLog', [
     'origins' => menu_manager::get_origins($menukey, '/local/extendednav/activity.php'),
     // After an upgrade, a task copies the entries from before the plugin kept its own log.
     'copying' => \local_extendednav\task\copy_activity_log::is_pending(),
+    'timezone' => core_date::get_user_timezone(),
 ], ['region' => 'activity']))->render();
 echo $OUTPUT->footer();

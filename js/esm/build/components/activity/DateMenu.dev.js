@@ -9,12 +9,12 @@ import { Fragment, jsxDEV } from "react/jsx-dev-runtime";
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useId } from "react";
-import { changeDay, findPreset, presetPeriod, PRESETS } from "../../lib/dates";
+import { changeDay, findPreset, presetPeriod, PRESETS, today } from "../../lib/dates";
 import { useText } from "../../text";
 import Menu from "../common/Menu";
-const describe = /* @__PURE__ */ __name((period, text) => {
+const describe = /* @__PURE__ */ __name((period, text, timezone) => {
   const { datefrom, dateto } = period;
-  const preset = findPreset(period);
+  const preset = findPreset(period, today(timezone));
   if (preset) {
     return text(`filter_date_${preset}`);
   }
@@ -26,7 +26,7 @@ const describe = /* @__PURE__ */ __name((period, text) => {
   }
   return dateto ? text("filter_date_until", dateto) : text("activity_filter_date");
 }, "describe");
-function DateMenu({ period, onChange }) {
+function DateMenu({ period, timezone, onChange }) {
   const text = useText();
   const id = useId();
   const days = [
@@ -38,9 +38,9 @@ function DateMenu({ period, onChange }) {
     {
       name: "date",
       label: text("activity_filter_date"),
-      button: /* @__PURE__ */ jsxDEV("span", { "data-region": "menu-label", children: describe(period, text) }, void 0, false, {
+      button: /* @__PURE__ */ jsxDEV("span", { "data-region": "menu-label", children: describe(period, text, timezone) }, void 0, false, {
         fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-        lineNumber: 69,
+        lineNumber: 74,
         columnNumber: 17
       }, this),
       active: period.datefrom !== "" || period.dateto !== "",
@@ -54,7 +54,7 @@ function DateMenu({ period, onChange }) {
             "data-preset": preset,
             onClick: () => {
               close();
-              onChange(presetPeriod(preset));
+              onChange(presetPeriod(preset, today(timezone)));
             },
             children: text(`filter_date_${preset}`)
           },
@@ -62,20 +62,20 @@ function DateMenu({ period, onChange }) {
           false,
           {
             fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-            lineNumber: 74,
+            lineNumber: 79,
             columnNumber: 38
           },
           this
         )),
         /* @__PURE__ */ jsxDEV("span", { className: "dropdown-divider d-block" }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-          lineNumber: 84,
+          lineNumber: 89,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ jsxDEV("span", { className: "d-flex gap-2 px-3 pt-1 pb-2", children: days.map(({ name, label }) => /* @__PURE__ */ jsxDEV("span", { className: "d-block flex-fill", children: [
           /* @__PURE__ */ jsxDEV("label", { className: "small mb-1", htmlFor: `${id}-${name}`, children: label }, void 0, false, {
             fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-            lineNumber: 87,
+            lineNumber: 92,
             columnNumber: 21
           }, this),
           /* @__PURE__ */ jsxDEV(
@@ -92,23 +92,23 @@ function DateMenu({ period, onChange }) {
             false,
             {
               fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-              lineNumber: 88,
+              lineNumber: 93,
               columnNumber: 21
             },
             this
           )
         ] }, name, true, {
           fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-          lineNumber: 86,
+          lineNumber: 91,
           columnNumber: 46
         }, this)) }, void 0, false, {
           fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-          lineNumber: 85,
+          lineNumber: 90,
           columnNumber: 13
         }, this)
       ] }, void 0, true, {
         fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-        lineNumber: 73,
+        lineNumber: 78,
         columnNumber: 21
       }, this)
     },
@@ -116,7 +116,7 @@ function DateMenu({ period, onChange }) {
     false,
     {
       fileName: "public/local/extendednav/js/esm/src/components/activity/DateMenu.tsx",
-      lineNumber: 66,
+      lineNumber: 71,
       columnNumber: 12
     },
     this

@@ -1,13 +1,13 @@
 ---
 id: UC-007
 name: setScopeException
-title: Change a navigation for a category, a course or an activity
+title: Change the navigation of a category, a course or an activity
 status: draft
 origin: code
 sourceOfTruth: code
 ---
 
-# UC-007 Change a navigation for a category, a course or an activity — implementation
+# UC-007 Change the navigation of a category, a course or an activity — implementation
 
 | Overview | Requirements | Analysis | Design | Implementation | Tests |
 | --- | --- | --- | --- | --- | --- |
@@ -19,24 +19,17 @@ Design: [README](../../../design/use-cases/setScopeException/README.md)
 
 | Element | Kind | Location | Verified |
 | --- | --- | --- | --- |
-| `get_scopes` | web service | `classes/external/get_scopes.php` | yes |
-| `repository` | class | `classes/local/node/repository.php` | yes |
-| `manager` | class | `classes/local/node/manager.php` | yes |
-| `inheritance` | class | `classes/local/node/inheritance.php` | yes |
-| `settle_exceptions` | task | `classes/task/settle_exceptions.php` | yes |
-| Scope menu | React | `js/esm/src/ManageNodes.tsx` | yes |
+| `context.php` | page | `context.php:34` | yes |
+| `context_scope::can` | method | `classes/local/navigation/context_scope.php:273` | yes |
+| `context_scope::menus` | method | `classes/local/navigation/context_scope.php:198` | yes |
+| `manager::save_scoped` | method | `classes/local/node/manager.php:704` | yes |
+| `local_extendednav_extend_navigation_course` | function | `lib.php:34` | yes |
 
 ## Tests
 
-| Test | Covers | Location |
-| --- | --- | --- |
-| The nearest scope wins | RN-012 | `tests/local/node/scope_test.php` |
-| An exception leaves the site alone | main flow | `tests/local/node/scope_test.php` |
-| Moving in a scope | RN-013 | `tests/local/node/scope_test.php` |
-| Deleting a node | RN-014 | `tests/local/node/scope_test.php` |
-| What changes nothing is no exception | RN-013, RN-039 | `tests/local/node/inheritance_test.php` |
-| The copies of earlier versions | RN-039 | `tests/local/node/inheritance_test.php` |
-| The contexts deleted | RN-040 | `tests/observer_test.php` |
-| The order in a backup | RN-017 | `tests/backup_test.php` |
-| The scopes of a navigation | main flow | `tests/external/node_services_test.php` |
-| Export and import of an exception | main flow | `tests/local/io/importer_scope_test.php` |
+| Test | Covers | Location | Result |
+| --- | --- | --- | --- |
+| A teacher hides a node of their course from the page of the course | main flow | `tests/behat/context_navigation.feature:27` | passing |
+| The page of a course is only for whoever may see or manage its navigation | A1 | `tests/behat/context_navigation.feature:38` | passing |
+| each_change_takes_its_capability | A2, RN-036 | `tests/external/node_services_test.php:202` | passing |
+| a_node_shown_again_is_no_exception | A3, RN-039 | `tests/local/node/inheritance_test.php:136` | passing |
